@@ -25,7 +25,7 @@ python -m venv .venv
 
 On Windows you can also double-click **Start Dashboard.bat** after generating the demo.
 
-`make_demo.py` is a seeded generator: it writes a fictional mid-size company's portfolio (74 tracker titles across 45 vendors) as source files in the same formats the loaders read, with every date placed relative to the day you run it, so the demo always looks current. Run it again any time; it rewrites only `demo/`, its own snapshot history under `data/snapshots/` and `tools/demo/portfolio.json` (below). Options: `--today YYYY-MM-DD`, `--seed N`, `--out DIR`, `--no-snapshots`.
+`make_demo.py` is a seeded generator: it writes a fictional mid-size company's portfolio (74 tracker titles across 44 vendors) as source files in the same formats the loaders read, with every date placed relative to the day you run it, so the demo always looks current. Run it again any time; it rewrites only `demo/`, its own snapshot history under `data/snapshots/` and `tools/demo/portfolio.json` (below). Options: `--today YYYY-MM-DD`, `--seed N`, `--out DIR`, `--no-snapshots`.
 
 ### One story across the SAM family
 
