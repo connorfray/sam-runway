@@ -1,0 +1,33 @@
+name: CI
+
+# The smoke tests generate the invented demo into a temp folder and load it, so no real data is needed.
+# Windows with Python 3.12 is the platform the app is built on; Linux with 3.10 checks the oldest Python
+# the README names.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python ${{ matrix.python }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            python: "3.12"
+          - os: ubuntu-latest
+            python: "3.10"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install openpyxl pytest
+      - run: python -m pytest -q
