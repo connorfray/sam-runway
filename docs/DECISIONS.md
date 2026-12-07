@@ -4,8 +4,9 @@ Decisions made while turning a private, single-team dashboard into the public SA
 
 ## Identity
 
-- **Name.** The product is "SAM Runway". The name lives in `server/util.py` (`APP_NAME`, `APP_SLUG`, `SNAPSHOT_STEM`) and in `config/dashboard.json` (`title`). The web app falls back to the same name when the config has no title. The repository folder keeps its working name.
+- **Name.** The product is "SAM Runway". The name lives in `server/util.py` (`APP_NAME`, `APP_SLUG`, `SNAPSHOT_STEM`) and in `config/dashboard.json` (`title`). The web app falls back to the same name when the config has no title. The local folder keeps its working name, `renewal-runway`; the repository is published as `sam-runway` (github.com/connorfray/sam-runway).
 - **`SAM` stays as the JavaScript namespace.** The browser global `SAM`, the `sam.*` localStorage keys, `sam:` DOM events, the "SAM Pixel" font and the quokka mascot "Sam" are kept. SAM (software asset management) is a neutral industry term and the family name; renaming the global would touch thousands of lines for no gain.
+- **License.** MIT, copyright Connor Fray; see `LICENSE`.
 - **`sam_owner` stays** as a tracker field (the asset manager assigned to a row). The owner bucket is now the first name in the cell, or "Unassigned", with no built-in names.
 
 ## What was removed
@@ -30,6 +31,7 @@ Decisions made while turning a private, single-team dashboard into the public SA
 - **Relative paths.** `util.expand` resolves relative paths against the app folder, so the shipped config points at `demo/` and works from any location. `roots` may be relative too.
 - **Snapshots carry relative paths** for anything inside the app folder, in addition to the existing removal of the local user name, so a published demo snapshot says nothing about the machine that built it.
 - **Two small model fixes found while building the demo:** a price point's `executed` accepts true/false as well as "yes"/"no" (the documented form was being ranked as an unsigned quote), and the "passed since as-of" counts now include a date that falls on the as-of day, matching the browser's rule.
+- **Service Owner is not tracked in the "what changed" list.** The privacy pass masks person names, so a change to that column showed as "(name) to (name)" and told the reader nothing. `service_owner` is out of `snapshots.renewals.fields` in `config/dashboard.json` and in the built-in default in `server/snapshots.py`. Older snapshots that still hold the field are compared without it.
 - **A fiscal helper bug fixed:** `util.fiscal_year` returned the following year for every month when the fiscal year starts in January.
 
 ## The demo
@@ -46,7 +48,7 @@ An integration check found that SAM Daybook's demo and this one named the same 1
 - **The date rules travel with the facts.** `tools/demo/portfolio_resolve.py` (standard library only) turns the facts into one day's tracker rows and cells. Other demos carry an unchanged copy of it rather than their own reading of the rules, and a test here checks it against the generator's own tracker cells on those fourteen days.
 - **Generated tracker notes are not shared.** About half the titles get a routine note picked at random ("Renewal quote requested from the vendor..."). Only the fixed, story-bearing notes are in `portfolio.json`; a copy built from the file leaves the other Notes cells empty. Dates, amounts and statuses are unaffected.
 - **`portfolio.json` is written only by a default run** (default seed, output into `demo/`). SAM Daybook's tests run this generator into a temp folder, and a test must not write into a sibling repository.
-- **`company.json` lists every product either demo uses**, including the three department contracts as `<product> (<department>)`, and is byte-identical in `tools/demo/`, in SAM Daybook's `scripts/demo/` and in the shared `sam-demo-company` folder. A test fails when a tracker title is not a product of its vendor, or a product is neither on the tracker nor on the deliberate off-tracker list.
+- **`company.json` lists every product either demo uses**, including the three department contracts as `<product> (<department>)`, and is byte-identical in `tools/demo/`, in SAM Daybook's `scripts/demo/` and in the shared `sam-demo-company` repository (github.com/connorfray/sam-demo-company), which holds the master. A test fails when a tracker title is not a product of its vendor, or a product is neither on the tracker nor on the deliberate off-tracker list.
 - **`GET /api/ping`** answers `{"app": "sam-runway", "version", "profile"}` with no file read, so a sibling can tell which program holds a port. `profile` is `demo` only when every configured source path (enabled or not, `also_paths` too) sits inside the app's own `demo/` folder; anything else, or no path at all, is `real`, so a real config is never mistaken for the demo.
 - **SAM Daybook's tracker headers are aliases.** `Quarter Due`, `Business Owner`, `Buyer`, `Contract Owner` and `Ticket Updated?` are extra spellings of this app's columns; `Renewal $` stands for the year's dollars only when there is no `FY<yy> $` header, and the basis label then reads "Renewal $" because the header names no year. This app's own header wins when a sheet has both.
 - **`.gitignore` is anchored.** It said `demo/`, which also ignored `tools/demo/` and `docs/demo/`, so the first commit left out the demo generator and the demo snapshot and a fresh clone could not build the demo. It now ignores `/demo/`, `/data/` and `/snapshot/` at the top only.
@@ -60,10 +62,6 @@ An integration check found that SAM Daybook's demo and this one named the same 1
 
 ## Open for the owner
 
-- **License.** None chosen; no LICENSE file is included.
-- **Repository name.** The folder is still the working name.
-- **Changes list and the privacy pass.** In the "what changed" list, a change to a person-valued field shows as "(name) to (name)". Either add `old` and `new` to `redact_keep_fields` or stop tracking `service_owner` in `snapshots`.
 - **Spend treemap grouping.** Two Spend widgets group by the tracker's reseller column under the label "Vendor", so resellers and the purchasing-card label appear next to vendors. This matches the original; a `vendor_group` field exists if a cleaner grouping is wanted.
 - **Sweep column names.** The notice-sweep workbook keeps terse headers ("J after", "K after", "Basis (paper)") that refer to tracker columns. Renaming them needs the generator and the config changed together.
 - **Other platforms.** Only Windows was tested.
-- **The shared company folder has no history.** `sam-demo-company/company.json` is the family's master copy but is not in any repository; the copies in the two demos are. Consider putting it under version control or naming one demo's copy the master.

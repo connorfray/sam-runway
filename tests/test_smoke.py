@@ -250,6 +250,23 @@ def test_changes_between_snapshots(run):
     kinds = {(c["dataset"], c["field"]) for c in changes}
     assert {("renewals", "po_issued"), ("renewals", "end_date"), ("renewals", "fy_dollars"), ("renewals", "notes"),
             ("renewals", "(row)"), ("sn", "(row)")} <= kinds
+    assert ("renewals", "service_owner") not in kinds
+
+
+def test_service_owner_is_not_tracked_in_changes(run):
+    """A person-valued field only shows as "(name) to (name)" after the privacy pass, so the Service Owner column
+    stays out of the "what changed" list: not in the shipped config, not in the built-in default."""
+    from server import snapshots
+
+    for config in (run.config, {}):
+        spec = snapshots._spec(config)["renewals"]
+        assert "service_owner" not in spec["fields"]
+        old = {"as_of": "2027-02-03", "fields": spec["fields"] + ["service_owner"],
+               "records": [{"_key": "Tessaly CRM", "notes": "a", "service_owner": "One Person"}]}
+        new = {"as_of": "2027-02-10", "fields": spec["fields"] + ["service_owner"],
+               "records": [{"_key": "Tessaly CRM", "notes": "a", "service_owner": "Another Person"}]}
+        out, fields, skipped = snapshots._diff_pair("renewals", "Renewals tracker", spec, old, new)
+        assert out == [] and "service_owner" not in fields and "service_owner" in skipped
 
 
 def test_findings_have_a_spread(run):
@@ -319,6 +336,20 @@ def test_generator_is_deterministic(demo, today, run):
             with open(os.path.join(demo.out, rel), encoding="utf-8") as fh:
                 text = fh.read()
             assert chr(0x2014) not in text and chr(0x2013) not in text, rel
+
+
+def test_write_features_are_off_in_the_shipped_config(monkeypatch):
+    """Tracker write-back and publishing both stay off unless a user turns them on in config/dashboard.json."""
+    import types
+
+    from server import app, tracker_sync
+
+    shipped = json.load(open(os.path.join(APP_DIR, "config", "dashboard.json"), encoding="utf-8"))
+    monkeypatch.delenv(app.NO_PUBLISH_ENV, raising=False)
+    for config in (shipped, {}):
+        assert not tracker_sync.write_enabled(config)
+        assert not app._publish_wanted(types.SimpleNamespace(config=config))
+    assert shipped["tracker_write"] == {"enabled": False} and "publish" not in shipped
 
 
 # ---------------------------------------------------------------- (g) the family: ping, and a sibling's tracker

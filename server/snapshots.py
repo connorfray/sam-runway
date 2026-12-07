@@ -35,7 +35,7 @@ SNAP_DIR = os.path.join(util.DATA_DIR, "snapshots")
 DEFAULT_SPEC = {
     "renewals": {"key": "title", "label": "Renewals sheet",
                  "fields": ["po_issued", "end_date", "notice_by", "fy_dollars", "sam_owner",
-                            "procurement_assignee", "service_owner", "notes", "po_current", "reseller",
+                            "procurement_assignee", "notes", "po_current", "reseller",
                             "intake_ticket", "notice_required", "start_date"]},
     "sn": {"key": "key", "label": "ServiceNow export", "fields": ["state", "ends", "starts", "vendor"]},
 }

@@ -255,8 +255,8 @@ data/, snapshot/, demo/   written at run time (git-ignored)
 
 ## About the code
 
-The code in this repository was written by Claude Code (Anthropic's coding agent) under the owner's direction and specification. Decisions made while preparing the public version are recorded in `docs/DECISIONS.md`.
+The code in this repository was written by Claude Code (Anthropic's coding agent) under the direction and to the specification of Connor Fray. Decisions made while preparing the public version are recorded in `docs/DECISIONS.md`.
 
 ## License
 
-No license has been chosen yet, so no LICENSE file is included. Until one is added, default copyright applies: you may read the code, but reuse is not granted.
+MIT, copyright Connor Fray. See [LICENSE](LICENSE).
