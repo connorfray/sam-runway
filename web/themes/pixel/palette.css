@@ -1,0 +1,146 @@
+/* Pixel style palette for SAM Runway.
+   DAY (warm paper / handheld screen) and NIGHT (8-bit night scene).
+   Every categorical slot and sequential step is a 12-bit hex (each channel a doubled hex
+   digit, e.g. #3366cc): the limited 8-bit flavored set. Values validated with the palette validator (validate_palette.py);
+   see palette.md beside this file for the tables and validator outputs.
+   Variable names match web/styles.css one to one, so loading this file after styles.css
+   and setting data-style="pixel" on <html> recolors the whole app.
+   Status steps are the app's fixed scale (unchanged), always paired with icon + label. */
+
+/* DAY */
+:root[data-style="pixel"] {
+  color-scheme: light;
+  --page: #f7f0da;
+  --surface-1: #fffdf3;
+  --surface-2: #f8f1dd;
+  --text-primary: #0c0d1a;
+  --text-secondary: #2c2940;
+  --text-muted: #4a4458;
+  --grid: #e8dec0;
+  --baseline: #b8a77f;
+  --ring: #8a7d66;
+  --ring-strong: #0c0d1a;
+  --shadow: 4px 4px 0 0 #c2ae84;
+  --series-1: #009977;       /* teal */
+  --series-2: #aa2222;       /* red */
+  --series-3: #6633cc;       /* violet */
+  --series-4: #bb7700;       /* amber */
+  --series-5: #dd2299;       /* magenta */
+  --series-6: #ee5500;       /* orange */
+  --series-7: #3366cc;       /* blue */
+  --series-8: #448833;       /* green */
+  --req: var(--series-3);   /* REQ in Progress: this theme's violet */
+  --series-other: #a89c86;
+  --seq-100: #ccddff;
+  --seq-250: #88aaee;
+  --seq-450: #3366cc;
+  --seq-600: #224499;
+  --seq-700: #112266;
+  --status-good: #0ca30c;
+  --status-warning: #fab219;
+  --status-serious: #ec835a;
+  --status-critical: #d03b3b;
+  --status-neutral: #8a7d66;
+  --success-text: #116611;
+  --focus: #3366cc;
+  /* pixel-only additions (not in styles.css; used by the pixel theme stylesheet) */
+  --px-outline: #1b1d30;
+  --px-shadow-color: #c2ae84;
+  --px-link: #006666;
+  --px-on-accent: #1b1d30;
+  --px-tab-text: #fbf6e6;      /* title-tab text on the --px-outline tab */
+  --px-icon-ink: #1b1d30;      /* outline ink of the cursor sprite */
+  --px-hover: var(--surface-2);
+}
+
+/* NIGHT: explicit toggle */
+:root[data-style="pixel"][data-theme="dark"] {
+  color-scheme: dark;
+  --page: #141629;
+  --surface-1: #21243b;
+  --surface-2: #2c3049;
+  --text-primary: #fffbf0;
+  --text-secondary: #c8cde3;
+  --text-muted: #a9afcc;
+  --grid: #2e3150;
+  --baseline: #4d5170;
+  --ring: #626890;
+  --ring-strong: #c8cde3;
+  --shadow: 4px 4px 0 0 #05060d;
+  --series-1: #0099aa;       /* teal */
+  --series-2: #ff0044;       /* red */
+  --series-3: #9966ee;       /* violet */
+  --series-4: #bb8800;       /* amber */
+  --series-5: #dd2299;       /* magenta */
+  --series-6: #ee5500;       /* orange */
+  --series-7: #3388ee;       /* blue */
+  --series-8: #448833;       /* green */
+  --series-other: #565b7e;
+  --seq-100: #223366;
+  --seq-250: #3355aa;
+  --seq-450: #3388ee;
+  --seq-600: #88bbff;
+  --seq-700: #ccddff;
+  --status-good: #0ca30c;
+  --status-warning: #fab219;
+  --status-serious: #ec835a;
+  --status-critical: #d03b3b;
+  --status-neutral: #8088aa;
+  --success-text: #55bb44;
+  --focus: #66ccff;
+  /* pixel-only additions (not in styles.css; used by the pixel theme stylesheet) */
+  --px-outline: #a9b0cc;
+  --px-shadow-color: #05060d;
+  --px-link: #11aabb;
+  --px-on-accent: #10111e;
+  --px-tab-text: #10111e;
+  --px-icon-ink: #10111e;
+  --px-hover: var(--surface-2);
+}
+
+/* NIGHT: OS dark preference, unless the viewer picked light */
+@media (prefers-color-scheme: dark) {
+  :root[data-style="pixel"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #141629;
+    --surface-1: #21243b;
+    --surface-2: #2c3049;
+    --text-primary: #fffbf0;
+    --text-secondary: #c8cde3;
+    --text-muted: #a9afcc;
+    --grid: #2e3150;
+    --baseline: #4d5170;
+    --ring: #626890;
+    --ring-strong: #c8cde3;
+    --shadow: 4px 4px 0 0 #05060d;
+    --series-1: #0099aa;       /* teal */
+    --series-2: #ff0044;       /* red */
+    --series-3: #9966ee;       /* violet */
+    --series-4: #bb8800;       /* amber */
+    --series-5: #dd2299;       /* magenta */
+    --series-6: #ee5500;       /* orange */
+    --series-7: #3388ee;       /* blue */
+    --series-8: #448833;       /* green */
+    --series-other: #565b7e;
+    --seq-100: #223366;
+    --seq-250: #3355aa;
+    --seq-450: #3388ee;
+    --seq-600: #88bbff;
+    --seq-700: #ccddff;
+    --status-good: #0ca30c;
+    --status-warning: #fab219;
+    --status-serious: #ec835a;
+    --status-critical: #d03b3b;
+    --status-neutral: #8088aa;
+    --success-text: #55bb44;
+    --focus: #66ccff;
+    /* pixel-only additions (not in styles.css; used by the pixel theme stylesheet) */
+    --px-outline: #a9b0cc;
+    --px-shadow-color: #05060d;
+    --px-link: #11aabb;
+    --px-on-accent: #10111e;
+    --px-tab-text: #10111e;
+    --px-icon-ink: #10111e;
+    --px-hover: var(--surface-2);
+  }
+}

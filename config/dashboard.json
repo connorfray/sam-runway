@@ -1,0 +1,5474 @@
+{
+  "title": "SAM Runway",
+  "subtitle": "Software renewals and contracts, Larkfield Group demo",
+  "style": "vivid",
+  "fiscal_year_start_month": 7,
+  "entity_view": "title",
+  "thresholds": {
+    "soon_days": 30,
+    "near_days": 90,
+    "runway_days": 120,
+    "stale_after_days": 30
+  },
+  "resellers": [
+    "Corvane Licensing",
+    "Meridian Stack Partners",
+    "Fennick Software Supply"
+  ],
+  "payment_method_labels": [
+    "Purchasing card",
+    "P-Card",
+    "Credit card"
+  ],
+  "own_name_words": [
+    "larkfield"
+  ],
+  "redact_first_names": [
+    "Amara",
+    "Bram",
+    "Caleb",
+    "Dana",
+    "Elena",
+    "Hannah",
+    "Ingrid",
+    "Joon-ho",
+    "Marcus",
+    "Priya",
+    "Rafael",
+    "Sofia",
+    "Tomas",
+    "Yuki"
+  ],
+  "redact_keep_terms": [],
+  "seat_cost": {
+    "product_name": "Ostrava Assistant Enterprise",
+    "standard_rate": 24,
+    "premium_rate": 60,
+    "standard_rate_proposed": 20,
+    "billing_start": "{FY_START}",
+    "term_end": "{FY_END}",
+    "nte": 520000,
+    "change_order_trigger": 468000,
+    "invoiced_standard": 1100,
+    "invoiced_premium": 120,
+    "invoiced_to_date": 403200,
+    "extra_usage": 0,
+    "about": "Invented demo values for the fictional Larkfield Group: monthly rates per seat, a purchase order with a not-to-exceed amount and a change order trigger at 90 percent, and an upfront invoice for the first seats for the whole fiscal year. {FY_START} and {FY_END} are the first and last day of the current fiscal year. Replace all of it with your own terms."
+  },
+  "tracker_write": {
+    "enabled": false
+  },
+  "tracker_sync": {
+    "drastic_pct": 25,
+    "drastic_min_usd": 2500
+  },
+  "auto_refresh": {
+    "enabled": true,
+    "check_seconds": 30,
+    "folders_minutes": 10,
+    "max_age_hours": 6
+  },
+  "snapshots": {
+    "renewals": {
+      "enabled": true,
+      "key": "title",
+      "label": "Renewals tracker",
+      "fields": [
+        "po_issued",
+        "end_date",
+        "notice_by",
+        "fy_dollars",
+        "service_owner",
+        "notes",
+        "po_current",
+        "reseller",
+        "intake_ticket",
+        "notice_required",
+        "start_date"
+      ],
+      "window_days": 14,
+      "labels": {
+        "po_issued": "PO issued?",
+        "end_date": "End date",
+        "notice_by": "Non-renewal notice by",
+        "fy_dollars": "FY $",
+        "service_owner": "Service owner",
+        "notes": "Notes / next steps",
+        "po_current": "PO",
+        "reseller": "Reseller",
+        "intake_ticket": "Intake ticket",
+        "notice_required": "Notice required?",
+        "start_date": "Start date"
+      }
+    },
+    "sn": {
+      "enabled": true,
+      "key": "key",
+      "label": "ServiceNow export",
+      "fields": [
+        "state",
+        "ends",
+        "starts",
+        "vendor"
+      ],
+      "window_days": 14,
+      "labels": {
+        "state": "State",
+        "ends": "End date",
+        "starts": "Start date",
+        "vendor": "Vendor"
+      }
+    }
+  },
+  "search": {
+    "datasets": [
+      {
+        "dataset": "entities",
+        "fields": [
+          "name",
+          "vendor",
+          "aliases",
+          "search_text"
+        ],
+        "title": "name",
+        "sub": "vendor",
+        "label": "Titles"
+      },
+      {
+        "dataset": "sn",
+        "fields": [
+          "title",
+          "vendor",
+          "number"
+        ],
+        "title": "title",
+        "sub": "number",
+        "label": "ServiceNow"
+      },
+      {
+        "dataset": "vendors",
+        "fields": [
+          "folder",
+          "aliases"
+        ],
+        "title": "folder",
+        "sub": "kind",
+        "label": "Vendor folders"
+      },
+      {
+        "dataset": "matrix.agreements",
+        "fields": [
+          "agreement_id",
+          "title",
+          "vendor",
+          "quote_number",
+          "agreement_number"
+        ],
+        "title": "agreement_id",
+        "sub": "title",
+        "label": "Contract matrix"
+      },
+      {
+        "dataset": "files.additions",
+        "fields": [
+          "suggested_name",
+          "vendor",
+          "product"
+        ],
+        "title": "suggested_name",
+        "sub": "vendor",
+        "label": "Untracked contracts"
+      }
+    ]
+  },
+  "show_freshness_strip": false,
+  "show_widget_sources": false,
+  "views": [
+    {
+      "id": "today",
+      "title": "Today",
+      "icon": "☀️",
+      "accent": "c1",
+      "description": "Upcoming dates, open items, and recent changes",
+      "widgets": [
+        {
+          "id": "today_hero",
+          "type": "hero",
+          "title": "Portfolio at a glance",
+          "width": 12,
+          "headline": "Renewals as of {weekday}, {today}",
+          "sub": "Due dates, notice windows, open spend, and items to confirm. Select any figure for the detail.",
+          "tiles": [
+            {
+              "label": "Due within 30 days",
+              "dataset": "events",
+              "query": {
+                "where": [
+                  {
+                    "field": "type",
+                    "op": "in",
+                    "value": [
+                      "term end",
+                      "non-renewal notice",
+                      "quote expiry",
+                      "PO cut",
+                      "option exercise"
+                    ]
+                  },
+                  {
+                    "field": "date",
+                    "op": "within_days",
+                    "value": [
+                      0,
+                      30
+                    ]
+                  },
+                  {
+                    "field": "status",
+                    "op": "not_in",
+                    "value": [
+                      "Done"
+                    ]
+                  },
+                  {
+                    "field": "ann_handled",
+                    "op": "ne",
+                    "value": "Yes"
+                  }
+                ]
+              },
+              "metric": {
+                "fn": "count"
+              },
+              "severity": [
+                {
+                  "gte": 1,
+                  "level": "warning"
+                },
+                {
+                  "level": "good"
+                }
+              ],
+              "sub": "dated obligations, all sources",
+              "link": {
+                "view": "register",
+                "filters": {
+                  "days": "30"
+                }
+              }
+            },
+            {
+              "label": "Notices within 45 days",
+              "dataset": "events",
+              "query": {
+                "where": [
+                  {
+                    "field": "type",
+                    "op": "eq",
+                    "value": "non-renewal notice"
+                  },
+                  {
+                    "field": "date",
+                    "op": "within_days",
+                    "value": [
+                      0,
+                      45
+                    ]
+                  },
+                  {
+                    "field": "status",
+                    "op": "not_in",
+                    "value": [
+                      "Done"
+                    ]
+                  },
+                  {
+                    "field": "ann_handled",
+                    "op": "ne",
+                    "value": "Yes"
+                  }
+                ]
+              },
+              "metric": {
+                "fn": "count"
+              },
+              "severity": [
+                {
+                  "gte": 1,
+                  "level": "critical"
+                },
+                {
+                  "level": "good"
+                }
+              ],
+              "sub": "a missed window forces a full renewal",
+              "link": {
+                "view": "register",
+                "filters": {
+                  "type": "non-renewal notice"
+                }
+              }
+            },
+            {
+              "label": "Open {FY} $, next 90 days",
+              "dataset": "renewals",
+              "hero": true,
+              "query": {
+                "where": [
+                  {
+                    "field": "open",
+                    "op": "eq",
+                    "value": "Yes"
+                  },
+                  {
+                    "field": "end_date",
+                    "op": "within_days",
+                    "value": [
+                      0,
+                      90
+                    ]
+                  }
+                ]
+              },
+              "metric": {
+                "fn": "sum",
+                "field": "fy_dollars_est"
+              },
+              "format": "money",
+              "sub": {
+                "metric": {
+                  "fn": "count"
+                },
+                "format": "number",
+                "suffix": " open renewals; blank {FY} $ uses Previous $ ({FY-1})"
+              },
+              "link": {
+                "view": "spend"
+              }
+            },
+            {
+              "label": "Past end date, still open",
+              "dataset": "entities",
+              "query": {
+                "where": [
+                  {
+                    "field": "open",
+                    "op": "eq",
+                    "value": "Yes"
+                  },
+                  {
+                    "field": "end_date",
+                    "op": "before_today"
+                  },
+                  {
+                    "field": "ann_handled",
+                    "op": "ne",
+                    "value": "Yes"
+                  }
+                ]
+              },
+              "metric": {
+                "fn": "count"
+              },
+              "severity": [
+                {
+                  "gte": 1,
+                  "level": "serious"
+                },
+                {
+                  "level": "good"
+                }
+              ],
+              "sub": "no PO and not marked Not Renewing"
+            },
+            {
+              "label": "Contracts not on the tracker",
+              "dataset": "files.additions",
+              "query": {
+                "where": [
+                  {
+                    "field": "live",
+                    "op": "eq",
+                    "value": "Yes"
+                  }
+                ]
+              },
+              "metric": {
+                "fn": "count"
+              },
+              "hide_zero": true,
+              "severity": [
+                {
+                  "gte": 1,
+                  "level": "warning"
+                }
+              ],
+              "sub": "software found in the vendor folders",
+              "link": {
+                "view": "files"
+              }
+            },
+            {
+              "label": "High hygiene findings",
+              "dataset": "quality",
+              "query": {
+                "where": [
+                  {
+                    "field": "severity",
+                    "op": "eq",
+                    "value": "high"
+                  }
+                ]
+              },
+              "metric": {
+                "fn": "count"
+              },
+              "severity": [
+                {
+                  "gte": 1,
+                  "level": "critical"
+                },
+                {
+                  "level": "good"
+                }
+              ],
+              "sub": "fix these first",
+              "link": {
+                "view": "hygiene",
+                "filters": {
+                  "severity": "high"
+                }
+              }
+            }
+          ],
+          "callouts": [
+            {
+              "label": "Next big renewal",
+              "dataset": "entities",
+              "query": {
+                "where": [
+                  {
+                    "field": "open",
+                    "op": "eq",
+                    "value": "Yes"
+                  },
+                  {
+                    "field": "end_date",
+                    "op": "within_days",
+                    "value": [
+                      0,
+                      180
+                    ]
+                  },
+                  {
+                    "field": "annual_current",
+                    "op": "gte",
+                    "value": 100000
+                  }
+                ],
+                "sort": [
+                  {
+                    "field": "end_date",
+                    "dir": "asc"
+                  }
+                ],
+                "limit": 1
+              },
+              "template": "{name}: {annual_current:money_compact} a year, ends {end_date:date} ({end_date:days})",
+              "link": {
+                "view": "title",
+                "param": "entity",
+                "field": "id"
+              }
+            },
+            {
+              "label": "Next notice deadline",
+              "dataset": "events",
+              "query": {
+                "where": [
+                  {
+                    "field": "type",
+                    "op": "eq",
+                    "value": "non-renewal notice"
+                  },
+                  {
+                    "field": "date",
+                    "op": "within_days",
+                    "value": [
+                      0,
+                      180
+                    ]
+                  },
+                  {
+                    "field": "status",
+                    "op": "not_in",
+                    "value": [
+                      "Done"
+                    ]
+                  },
+                  {
+                    "field": "ann_handled",
+                    "op": "ne",
+                    "value": "Yes"
+                  }
+                ],
+                "sort": [
+                  {
+                    "field": "date",
+                    "dir": "asc"
+                  }
+                ],
+                "limit": 1
+              },
+              "template": "{entity_name}: notice by {date:date} ({date:days})",
+              "link": {
+                "view": "title",
+                "param": "entity",
+                "field": "entity_id"
+              }
+            },
+            {
+              "label": "Largest contract not on the tracker",
+              "dataset": "entities",
+              "query": {
+                "where": [
+                  {
+                    "field": "kind",
+                    "op": "eq",
+                    "value": "untracked"
+                  },
+                  {
+                    "field": "annual_current",
+                    "op": "not_null"
+                  }
+                ],
+                "sort": [
+                  {
+                    "field": "annual_current",
+                    "dir": "desc"
+                  }
+                ],
+                "limit": 1
+              },
+              "template": "{name}: {annual_current:money_compact} a year",
+              "link": {
+                "view": "title",
+                "param": "entity",
+                "field": "id"
+              }
+            }
+          ],
+          "eyebrow": false
+        },
+        {
+          "id": "today_riskmap",
+          "type": "riskmap",
+          "title": "Open renewals by days to term end and annual cost",
+          "description": "Upper left: large and soon. Color shows the documentation behind each title.",
+          "width": 8,
+          "dataset": "entities",
+          "query": {
+            "derive": {
+              "readiness": {
+                "fn": "map",
+                "field": "evidence",
+                "values": {
+                  "Tracker": "Tracker only",
+                  "Candidate": "Contract found, not yet confirmed",
+                  "Validated": "Executed contract on file"
+                },
+                "default": "Tracker only"
+              }
+            },
+            "where": [],
+            "any": [
+              {
+                "field": "open",
+                "op": "eq",
+                "value": "Yes"
+              },
+              {
+                "field": "kind",
+                "op": "eq",
+                "value": "untracked"
+              }
+            ]
+          },
+          "x_field": "days_to_end",
+          "x_range": [
+            -30,
+            365
+          ],
+          "date_field": "end_date",
+          "y_field": "annual_current",
+          "y_scale": "log",
+          "y_label": "annual cost",
+          "label_field": "name",
+          "label_title": "Title",
+          "color_by": "readiness",
+          "color_label": "Documentation",
+          "colors": {
+            "Tracker only": "s-serious",
+            "Contract found, not yet confirmed": "s-warning",
+            "Executed contract on file": "s-good"
+          },
+          "order": [
+            "Tracker only",
+            "Contract found, not yet confirmed",
+            "Executed contract on file"
+          ],
+          "zone": {
+            "x_max": 90,
+            "y_min": 100000,
+            "label": "Act now"
+          },
+          "label_top": 6,
+          "click": {
+            "entity": true
+          },
+          "height": 380,
+          "point_size": 9
+        },
+        {
+          "id": "today_queue",
+          "type": "list",
+          "title": "Action queue",
+          "description": "Renewal dates, upcoming notices, PO cuts and your next actions. Clear an item when it is handled.",
+          "width": 4,
+          "dataset": "events",
+          "title_field": "label",
+          "sub_fields": [
+            "type",
+            "source_label"
+          ],
+          "date_field": "date",
+          "amount_field": "amount",
+          "badge_field": "evidence",
+          "query": {
+            "derive": {
+              "open_now": {
+                "fn": "lookup",
+                "dataset": "entities",
+                "field": "entity_id",
+                "match_field": "id",
+                "return_field": "open"
+              }
+            },
+            "where": [
+              {
+                "field": "date",
+                "op": "within_days",
+                "value": [
+                  -45,
+                  60
+                ]
+              },
+              {
+                "field": "status",
+                "op": "not_in",
+                "value": [
+                  "Done"
+                ]
+              },
+              {
+                "field": "open_now",
+                "op": "ne",
+                "value": "No"
+              },
+              {
+                "field": "type",
+                "op": "in",
+                "value": [
+                  "term end",
+                  "non-renewal notice",
+                  "PO cut",
+                  "next action"
+                ]
+              }
+            ],
+            "any": [
+              {
+                "field": "type",
+                "op": "ne",
+                "value": "non-renewal notice"
+              },
+              {
+                "field": "date",
+                "op": "within_days",
+                "value": [
+                  0,
+                  3650
+                ]
+              }
+            ],
+            "sort": [
+              {
+                "field": "date",
+                "dir": "asc"
+              }
+            ]
+          },
+          "limit": 6,
+          "hide_handled": true,
+          "group_by_status": true,
+          "actions": true,
+          "more_text": "The Register view lists every date."
+        },
+        {
+          "id": "today_runway",
+          "type": "runway",
+          "title": "Renewal runway",
+          "description": "Term ends of open titles, 30 days back to 120 days ahead",
+          "width": 8,
+          "dataset": "events",
+          "date_field": "date",
+          "label_field": "label",
+          "sublabel_field": "source_label",
+          "type_field": "type",
+          "amount_field": "amount",
+          "query": {
+            "derive": {
+              "open_now": {
+                "fn": "lookup",
+                "dataset": "entities",
+                "field": "entity_id",
+                "match_field": "id",
+                "return_field": "open"
+              }
+            },
+            "where": [
+              {
+                "field": "type",
+                "op": "eq",
+                "value": "term end"
+              },
+              {
+                "field": "status",
+                "op": "not_in",
+                "value": [
+                  "Done"
+                ]
+              },
+              {
+                "field": "open_now",
+                "op": "ne",
+                "value": "No"
+              },
+              {
+                "field": "ann_not_overdue",
+                "op": "ne",
+                "value": "Yes"
+              }
+            ],
+            "sort": [
+              {
+                "field": "date",
+                "dir": "asc"
+              }
+            ]
+          },
+          "window": [
+            -30,
+            120
+          ],
+          "max_rows": 30,
+          "hide_handled": true,
+          "label_width": 260
+        },
+        {
+          "id": "today_notices",
+          "type": "list",
+          "title": "Notice deadlines",
+          "description": "Last day to give non-renewal notice, next 120 days",
+          "width": 4,
+          "dataset": "events",
+          "title_field": "entity_name",
+          "sub_fields": [
+            "source_label"
+          ],
+          "date_field": "date",
+          "amount_field": "amount",
+          "query": {
+            "derive": {
+              "open_now": {
+                "fn": "lookup",
+                "dataset": "entities",
+                "field": "entity_id",
+                "match_field": "id",
+                "return_field": "open"
+              }
+            },
+            "where": [
+              {
+                "field": "type",
+                "op": "eq",
+                "value": "non-renewal notice"
+              },
+              {
+                "field": "date",
+                "op": "within_days",
+                "value": [
+                  0,
+                  120
+                ]
+              },
+              {
+                "field": "status",
+                "op": "not_in",
+                "value": [
+                  "Done"
+                ]
+              },
+              {
+                "field": "open_now",
+                "op": "ne",
+                "value": "No"
+              }
+            ],
+            "sort": [
+              {
+                "field": "date",
+                "dir": "asc"
+              }
+            ]
+          },
+          "limit": 10,
+          "hide_handled": true,
+          "actions": true,
+          "show_status": true,
+          "empty_text": "No notice deadlines in the next 120 days.",
+          "more_text": "The Register view lists every date."
+        },
+        {
+          "id": "today_positions",
+          "type": "table",
+          "title": "Titles with a date in the next 45 days",
+          "description": "Validated: executed contract or quote. Candidate: unconfirmed. Tracker: renewals tracker only.",
+          "width": 7,
+          "dataset": "entities",
+          "query": {
+            "where": [
+              {
+                "field": "next_date",
+                "op": "within_days",
+                "value": [
+                  -30,
+                  45
+                ]
+              }
+            ],
+            "sort": [
+              {
+                "field": "next_date",
+                "dir": "asc"
+              }
+            ]
+          },
+          "columns": [
+            {
+              "field": "name",
+              "label": "Title"
+            },
+            {
+              "field": "next_date",
+              "label": "Next date",
+              "type": "date"
+            },
+            {
+              "field": "next_date_type",
+              "label": "What",
+              "type": "badge"
+            },
+            {
+              "field": "annual_current",
+              "label": "Annual $",
+              "type": "money",
+              "compact": true
+            },
+            {
+              "field": "brief_next_action",
+              "label": "Next action (brief)",
+              "wrap": true
+            },
+            {
+              "field": "knowledge_status",
+              "label": "Position (notes)",
+              "wrap": true
+            },
+            {
+              "field": "evidence",
+              "label": "Evidence",
+              "type": "badge"
+            }
+          ],
+          "row_click": {
+            "view": "title",
+            "param": "entity",
+            "field": "id"
+          },
+          "page_size": 20,
+          "quick_filter": false,
+          "highlight_field": "next_date",
+          "fit_width": true
+        },
+        {
+          "id": "today_changes",
+          "type": "table",
+          "title": "Tracker changes in the last 14 days",
+          "description": "Each field change the dashboard has seen in the tracker, and in a new ServiceNow export, newest first. A change stays listed for 14 days.",
+          "width": 5,
+          "dataset": "changes",
+          "query": {
+            "sort": [
+              {
+                "field": "date",
+                "dir": "desc"
+              },
+              {
+                "field": "title",
+                "dir": "asc"
+              }
+            ]
+          },
+          "columns": [
+            {
+              "field": "date",
+              "label": "Date",
+              "type": "date"
+            },
+            {
+              "field": "title",
+              "label": "Title"
+            },
+            {
+              "field": "field_label",
+              "label": "Field"
+            },
+            {
+              "field": "old",
+              "label": "Was",
+              "wrap": true
+            },
+            {
+              "field": "new",
+              "label": "Now",
+              "wrap": true
+            },
+            {
+              "field": "source_label",
+              "label": "Source"
+            }
+          ],
+          "page_size": 10,
+          "quick_filter": true,
+          "empty_text": "No changes in the last 14 days.",
+          "fit_width": true
+        },
+        {
+          "id": "today_quality",
+          "type": "list",
+          "title": "High-severity findings",
+          "description": "High severity first. The full list is on the Hygiene view.",
+          "width": 6,
+          "dataset": "quality",
+          "title_field": "message",
+          "sub_fields": [
+            "category",
+            "dataset"
+          ],
+          "badge_field": "severity",
+          "query": {
+            "where": [
+              {
+                "field": "severity",
+                "op": "eq",
+                "value": "high"
+              }
+            ],
+            "sort": [
+              {
+                "field": "category",
+                "dir": "asc"
+              }
+            ]
+          },
+          "limit": 10,
+          "show_status": false
+        },
+        {
+          "id": "today_files",
+          "type": "list",
+          "title": "From the vendor folder reviews",
+          "description": "Where vendor documents disagree with the tracker, newer terms, and contracts not on the tracker",
+          "width": 6,
+          "dataset": "quality",
+          "title_field": "message",
+          "sub_fields": [
+            "category"
+          ],
+          "badge_field": "severity",
+          "query": {
+            "derive": {
+              "sev_rank": {
+                "fn": "map",
+                "field": "severity",
+                "values": {
+                  "high": 1,
+                  "medium": 2,
+                  "low": 3
+                },
+                "default": 9
+              }
+            },
+            "where": [
+              {
+                "field": "dataset",
+                "op": "startswith",
+                "value": "files"
+              },
+              {
+                "field": "severity",
+                "op": "in",
+                "value": [
+                  "high",
+                  "medium"
+                ]
+              }
+            ],
+            "sort": [
+              {
+                "field": "sev_rank",
+                "dir": "asc"
+              },
+              {
+                "field": "category",
+                "dir": "asc"
+              }
+            ]
+          },
+          "limit": 10,
+          "show_status": false,
+          "empty_text": "No folder-review findings yet."
+        }
+      ]
+    },
+    {
+      "id": "renewals",
+      "title": "Renewals",
+      "description": "Tracker rows by time to term end, and fields to update",
+      "filters": [
+        {
+          "id": "open",
+          "label": "Open",
+          "type": "select",
+          "dataset": "renewals",
+          "field": "open",
+          "options": [
+            [
+              "Yes",
+              "Open only"
+            ],
+            [
+              "No",
+              "Closed (PO issued or not renewing)"
+            ]
+          ],
+          "datasets": [
+            "renewals"
+          ]
+        },
+        {
+          "id": "status",
+          "label": "Status",
+          "type": "select",
+          "dataset": "renewals",
+          "field": "status",
+          "datasets": [
+            "renewals"
+          ]
+        },
+        {
+          "id": "fy_qtr_due",
+          "label": "Quarter due",
+          "type": "select",
+          "dataset": "renewals",
+          "field": "fy_qtr_due",
+          "datasets": [
+            "renewals"
+          ]
+        },
+        {
+          "id": "service_owner",
+          "label": "Service owner",
+          "type": "select",
+          "dataset": "renewals",
+          "field": "service_owner",
+          "datasets": [
+            "renewals"
+          ]
+        },
+        {
+          "id": "q",
+          "label": "Search title, reseller, notes",
+          "type": "search",
+          "dataset": "renewals",
+          "field": "title",
+          "fields": [
+            "title",
+            "reseller",
+            "notes",
+            "po",
+            "procurement_assignee"
+          ],
+          "datasets": [
+            "renewals"
+          ]
+        }
+      ],
+      "widgets": [
+        {
+          "id": "ren_kpis",
+          "type": "kpi",
+          "title": "Renewals tracker",
+          "width": 12,
+          "tiles": [
+            {
+              "label": "Open",
+              "dataset": "renewals",
+              "query": {
+                "where": [
+                  {
+                    "field": "open",
+                    "op": "eq",
+                    "value": "Yes"
+                  }
+                ],
+                "ignore_filters": [
+                  "status",
+                  "fy_qtr_due"
+                ]
+              },
+              "metric": {
+                "fn": "count"
+              },
+              "format": "number"
+            },
+            {
+              "label": "REQ in progress",
+              "dataset": "renewals",
+              "query": {
+                "where": [
+                  {
+                    "field": "status",
+                    "op": "eq",
+                    "value": "REQ in Progress"
+                  }
+                ],
+                "ignore_filters": [
+                  "status",
+                  "fy_qtr_due"
+                ]
+              },
+              "metric": {
+                "fn": "count"
+              },
+              "format": "number",
+              "sub": {
+                "metric": {
+                  "fn": "sum",
+                  "field": "fy_dollars_est"
+                },
+                "format": "money",
+                "suffix": " {FY} $ (est.), PO not issued yet"
+              }
+            },
+            {
+              "label": "Open, due within 90 days",
+              "dataset": "renewals",
+              "query": {
+                "where": [
+                  {
+                    "field": "open",
+                    "op": "eq",
+                    "value": "Yes"
+                  },
+                  {
+                    "field": "end_date",
+                    "op": "within_days",
+                    "value": [
+                      0,
+                      90
+                    ]
+                  }
+                ],
+                "ignore_filters": [
+                  "status",
+                  "fy_qtr_due"
+                ]
+              },
+              "metric": {
+                "fn": "count"
+              },
+              "format": "number",
+              "severity": [
+                {
+                  "gte": 1,
+                  "level": "warning"
+                }
+              ]
+            },
+            {
+              "label": "Open and already past end date",
+              "dataset": "renewals",
+              "query": {
+                "where": [
+                  {
+                    "field": "open",
+                    "op": "eq",
+                    "value": "Yes"
+                  },
+                  {
+                    "field": "end_date",
+                    "op": "before_today"
+                  }
+                ],
+                "ignore_filters": [
+                  "status",
+                  "fy_qtr_due"
+                ]
+              },
+              "metric": {
+                "fn": "count"
+              },
+              "format": "number",
+              "severity": [
+                {
+                  "gte": 1,
+                  "level": "serious"
+                }
+              ],
+              "sub": "no PO on the tracker: check coverage or a lapse"
+            },
+            {
+              "label": "Open {FY} $, est.",
+              "dataset": "renewals",
+              "query": {
+                "where": [
+                  {
+                    "field": "open",
+                    "op": "eq",
+                    "value": "Yes"
+                  }
+                ],
+                "ignore_filters": [
+                  "status",
+                  "fy_qtr_due"
+                ]
+              },
+              "metric": {
+                "fn": "sum",
+                "field": "fy_dollars_est"
+              },
+              "format": "money",
+              "sub": "{FY} $ where filled, else Previous $ ({FY-1})"
+            },
+            {
+              "label": "Open rows with no {FY} $",
+              "dataset": "renewals",
+              "query": {
+                "where": [
+                  {
+                    "field": "open",
+                    "op": "eq",
+                    "value": "Yes"
+                  },
+                  {
+                    "field": "fy_dollars",
+                    "op": "is_null"
+                  }
+                ],
+                "ignore_filters": [
+                  "status",
+                  "fy_qtr_due"
+                ]
+              },
+              "metric": {
+                "fn": "count"
+              },
+              "format": "number",
+              "sub": "Previous $ ({FY-1}) stands in for these in estimates"
+            }
+          ]
+        },
+        {
+          "id": "ren_stages",
+          "type": "stages",
+          "title": "Pipeline by time to term end",
+          "width": 12,
+          "description": "Every tracker row in its window, with {FY} $ (Previous $ where blank). The busiest window is marked.",
+          "dataset": "renewals",
+          "field": "status",
+          "stages": [
+            {
+              "value": "Overdue / Lapsed",
+              "label": "Lapsed",
+              "color": "s-critical"
+            },
+            {
+              "value": "Within 30 days",
+              "label": "30 days",
+              "color": "s-critical"
+            },
+            {
+              "value": "Within 60 days",
+              "label": "60 days",
+              "color": "s-serious"
+            },
+            {
+              "value": "Within 90 days",
+              "label": "90 days",
+              "color": "s-warning"
+            },
+            {
+              "value": "Within 120 days",
+              "label": "120 days",
+              "color": "c1"
+            },
+            {
+              "value": "Within 180 days",
+              "label": "180 days",
+              "color": "c1"
+            },
+            {
+              "value": "Beyond 180 days",
+              "label": "Later",
+              "color": "c1"
+            },
+            {
+              "value": "REQ in Progress",
+              "label": "REQ in progress",
+              "color": "s-req",
+              "word": "In approval"
+            },
+            {
+              "value": "PO Issued",
+              "label": "PO issued",
+              "color": "s-good",
+              "word": "Done"
+            },
+            {
+              "value": "Not Renewing",
+              "label": "Not renewing",
+              "color": "s-neutral"
+            }
+          ],
+          "sum_field": "fy_dollars_est",
+          "sum_label": "{FY} $ (est.)",
+          "count_label": "titles",
+          "click": {
+            "filter": "status"
+          },
+          "highlight_max": true,
+          "query": {
+            "ignore_filters": [
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "ren_table",
+          "type": "table",
+          "title": "All renewals",
+          "width": 12,
+          "dataset": "renewals",
+          "query": {
+            "derive": {
+              "pct_vs_previous": {
+                "fn": "pct_change",
+                "field": "fy_dollars",
+                "other": "previous_dollars"
+              }
+            },
+            "sort": [
+              {
+                "field": "end_date",
+                "dir": "asc"
+              }
+            ]
+          },
+          "columns": [
+            {
+              "field": "title",
+              "label": "Title"
+            },
+            {
+              "field": "status",
+              "label": "Status",
+              "type": "badge",
+              "map": {
+                "PO Issued": "b-good",
+                "Not Renewing": "b-neutral",
+                "Overdue / Lapsed": "b-critical",
+                "Within 30 days": "b-warning",
+                "Within 60 days": "b-warning",
+                "Within 90 days": "b-info",
+                "Within 120 days": "b-info",
+                "Within 180 days": "b-neutral",
+                "Beyond 180 days": "b-neutral",
+                "No end date": "b-serious",
+                "REQ in Progress": "b-req"
+              }
+            },
+            {
+              "field": "fy_qtr_due",
+              "label": "Qtr due"
+            },
+            {
+              "field": "user_updates",
+              "label": "Your update",
+              "wrap": true
+            },
+            {
+              "field": "term_start",
+              "label": "Start date",
+              "type": "date",
+              "chip": "none",
+              "note_field": "term_start_note",
+              "sub_field": "term_start_sub"
+            },
+            {
+              "field": "end_date",
+              "label": "End date",
+              "type": "date"
+            },
+            {
+              "field": "notice_by",
+              "label": "Notice by",
+              "type": "date"
+            },
+            {
+              "field": "previous_dollars",
+              "label": "Previous $ ({FY-1})",
+              "type": "money"
+            },
+            {
+              "field": "contract_total",
+              "label": "Previous contract total",
+              "type": "money",
+              "note_field": "contract_total_note",
+              "sub_field": "contract_total_sub"
+            },
+            {
+              "field": "fy_dollars",
+              "label": "{FY} $",
+              "type": "money"
+            },
+            {
+              "field": "pct_vs_previous",
+              "label": "Change vs {FY-1}",
+              "type": "pct"
+            },
+            {
+              "field": "service_owner",
+              "label": "Service owner"
+            },
+            {
+              "field": "reseller",
+              "label": "Reseller / vendor"
+            },
+            {
+              "field": "po_current_text",
+              "label": "Current PO"
+            },
+            {
+              "field": "po_previous_text",
+              "label": "Previous PO(s)",
+              "wrap": true
+            },
+            {
+              "field": "notes",
+              "label": "Notes / next steps",
+              "wrap": true
+            }
+          ],
+          "page_size": 30,
+          "quick_filter": true,
+          "highlight_field": "end_date",
+          "total_fields": [
+            "previous_dollars",
+            "contract_total",
+            "fy_dollars"
+          ],
+          "show_all_button": true,
+          "fit_width": true
+        },
+        {
+          "id": "ren_edit",
+          "type": "trackeredit",
+          "title": "Edit the tracker",
+          "width": 12,
+          "dataset": "renewals",
+          "query": {
+            "ignore_filters": [
+              "status",
+              "fy_qtr_due"
+            ]
+          },
+          "description": "Change Start, End, Previous $ or {FY} $ here; Save writes it to the tracker workbook."
+        },
+        {
+          "id": "ren_user_updates",
+          "type": "table",
+          "title": "Your updates to copy to the tracker",
+          "width": 12,
+          "description": "Term ends and PO status you changed in the dashboard. They override the tracker until it matches; clear them in the title's notes.",
+          "dataset": "renewals",
+          "query": {
+            "where": [
+              {
+                "field": "user_updates",
+                "op": "not_null"
+              }
+            ],
+            "ignore_filters": true,
+            "sort": [
+              {
+                "field": "title",
+                "dir": "asc"
+              }
+            ]
+          },
+          "columns": [
+            {
+              "field": "title",
+              "label": "Title"
+            },
+            {
+              "field": "user_updates",
+              "label": "What you changed",
+              "wrap": true
+            },
+            {
+              "field": "end_date",
+              "label": "Term end now",
+              "type": "date"
+            },
+            {
+              "field": "status",
+              "label": "Status now",
+              "type": "badge",
+              "map": {
+                "PO Issued": "b-good",
+                "Not Renewing": "b-neutral",
+                "Overdue / Lapsed": "b-critical",
+                "Within 30 days": "b-warning",
+                "Within 60 days": "b-warning",
+                "Within 90 days": "b-info",
+                "Within 120 days": "b-info",
+                "Within 180 days": "b-neutral",
+                "Beyond 180 days": "b-neutral",
+                "No end date": "b-serious",
+                "REQ in Progress": "b-req"
+              }
+            }
+          ],
+          "row_click": {
+            "view": "title",
+            "param": "entity",
+            "field": "entity_id"
+          },
+          "page_size": 10,
+          "quick_filter": false,
+          "empty_text": "No updates yet. Change a term end or PO status in a title's notes (Title view or the row drawer).",
+          "fit_width": true
+        },
+        {
+          "id": "ren_by_quarter",
+          "type": "bars",
+          "title": "Open {FY} $ by quarter, entered vs estimated",
+          "description": "{FY} $ where filled, else Previous $ ({FY-1}). Click a bar to filter.",
+          "width": 8,
+          "dataset": "renewals",
+          "query": {
+            "where": [
+              {
+                "field": "open",
+                "op": "eq",
+                "value": "Yes"
+              }
+            ],
+            "ignore_filters": [
+              "fy_qtr_due",
+              "status"
+            ]
+          },
+          "group_by": "fy_qtr_due",
+          "aggregate": {
+            "fn": "sum",
+            "field": "fy_dollars_est"
+          },
+          "stack_by": "fy_dollars_basis",
+          "sort": "key",
+          "value_format": "money",
+          "top": 14,
+          "click": {
+            "filter": "fy_qtr_due"
+          }
+        },
+        {
+          "id": "ren_window_donut",
+          "type": "donut",
+          "title": "Open renewals by time to term end",
+          "width": 4,
+          "dataset": "renewals",
+          "query": {
+            "where": [
+              {
+                "field": "open",
+                "op": "eq",
+                "value": "Yes"
+              }
+            ],
+            "derive": {
+              "window": {
+                "fn": "map",
+                "field": "status",
+                "values": {
+                  "Overdue / Lapsed": "Lapsed or 30 days",
+                  "Within 30 days": "Lapsed or 30 days",
+                  "Within 60 days": "31 to 60 days",
+                  "Within 90 days": "61 to 90 days",
+                  "Within 120 days": "91 days or later",
+                  "Within 180 days": "91 days or later",
+                  "Beyond 180 days": "91 days or later",
+                  "REQ in Progress": "REQ in progress"
+                }
+              }
+            },
+            "ignore_filters": [
+              "status"
+            ]
+          },
+          "group_by": "window",
+          "blank_label": "No end date",
+          "aggregate": {
+            "fn": "count"
+          },
+          "top": 6,
+          "order": [
+            "Lapsed or 30 days",
+            "31 to 60 days",
+            "61 to 90 days",
+            "91 days or later",
+            "REQ in progress",
+            "No end date"
+          ],
+          "sort": "order",
+          "colors": {
+            "Lapsed or 30 days": "s-critical",
+            "31 to 60 days": "s-serious",
+            "61 to 90 days": "s-warning",
+            "91 days or later": "c1",
+            "REQ in progress": "s-req",
+            "No end date": "s-neutral"
+          },
+          "center_label": "open renewals",
+          "columns": [
+            {
+              "field": "title",
+              "label": "Title"
+            },
+            {
+              "field": "status",
+              "label": "Window"
+            },
+            {
+              "field": "end_date",
+              "label": "Term end",
+              "format": "date"
+            },
+            {
+              "field": "fy_dollars_est",
+              "label": "{FY} $ (est.)",
+              "format": "money"
+            }
+          ],
+          "click": "records"
+        },
+        {
+          "id": "ren_fix_list",
+          "type": "table",
+          "title": "Fields to update on the tracker",
+          "description": "Gaps and conflicts found by checking the tracker against the contracts",
+          "width": 12,
+          "dataset": "quality",
+          "query": {
+            "derive": {
+              "sev_rank": {
+                "fn": "map",
+                "field": "severity",
+                "values": {
+                  "high": 1,
+                  "medium": 2,
+                  "low": 3
+                },
+                "default": 9
+              }
+            },
+            "where": [
+              {
+                "field": "dataset",
+                "op": "eq",
+                "value": "renewals"
+              }
+            ],
+            "sort": [
+              {
+                "field": "sev_rank",
+                "dir": "asc"
+              },
+              {
+                "field": "category",
+                "dir": "asc"
+              },
+              {
+                "field": "entity_name",
+                "dir": "asc"
+              }
+            ]
+          },
+          "columns": [
+            {
+              "field": "severity",
+              "label": "Severity",
+              "type": "badge",
+              "map": {
+                "high": "b-critical",
+                "medium": "b-warning",
+                "low": "b-neutral"
+              }
+            },
+            {
+              "field": "entity_name",
+              "label": "Title"
+            },
+            {
+              "field": "category",
+              "label": "What"
+            },
+            {
+              "field": "message",
+              "label": "Finding",
+              "wrap": true
+            },
+            {
+              "field": "action",
+              "label": "Fix on the tracker",
+              "wrap": true
+            }
+          ],
+          "row_click": {
+            "view": "title",
+            "param": "entity",
+            "field": "entity_id"
+          },
+          "page_size": 15,
+          "quick_filter": true,
+          "fit_width": true
+        },
+        {
+          "id": "ren_notice",
+          "type": "table",
+          "title": "Notice windows and notice dates",
+          "description": "Rows that need notice or auto-renew, with the last day to give notice where the tracker has one.",
+          "width": 12,
+          "dataset": "renewals",
+          "query": {
+            "any": [
+              {
+                "field": "notice_required",
+                "op": "eq",
+                "value": "Yes"
+              },
+              {
+                "field": "notice_by",
+                "op": "not_null"
+              }
+            ],
+            "sort": [
+              {
+                "field": "end_date",
+                "dir": "asc"
+              }
+            ]
+          },
+          "columns": [
+            {
+              "field": "title",
+              "label": "Title"
+            },
+            {
+              "field": "end_date",
+              "label": "End date",
+              "type": "date"
+            },
+            {
+              "field": "notice_required",
+              "label": "Notice required",
+              "type": "badge"
+            },
+            {
+              "field": "notice_by",
+              "label": "Notice by",
+              "type": "date"
+            },
+            {
+              "field": "fy_dollars",
+              "label": "{FY} $",
+              "type": "money",
+              "compact": true
+            },
+            {
+              "field": "notes",
+              "label": "Notes",
+              "wrap": true
+            }
+          ],
+          "page_size": 15,
+          "quick_filter": false,
+          "show_all_button": true,
+          "fit_width": true
+        },
+        {
+          "id": "ren_sweep",
+          "type": "table",
+          "title": "Notice terms filled from the contracts",
+          "description": "Changes to the two notice columns, with the contract language behind each",
+          "width": 12,
+          "dataset": "sweep.updated_rows",
+          "columns": [
+            {
+              "field": "Title",
+              "label": "Title"
+            },
+            {
+              "field": "End Date (tracker)",
+              "label": "End date",
+              "type": "date"
+            },
+            {
+              "field": "J after",
+              "label": "Notice required",
+              "type": "badge"
+            },
+            {
+              "field": "K after",
+              "label": "Notice by",
+              "type": "date"
+            },
+            {
+              "field": "Basis (paper)",
+              "label": "Contract language",
+              "wrap": true
+            },
+            {
+              "field": "Source file",
+              "label": "Source file",
+              "wrap": true
+            },
+            {
+              "field": "Evidence",
+              "label": "Evidence",
+              "type": "badge"
+            }
+          ],
+          "page_size": 12,
+          "quick_filter": true,
+          "fit_width": true
+        }
+      ],
+      "icon": "🔁",
+      "accent": "c3"
+    },
+    {
+      "id": "spend",
+      "title": "Spend",
+      "description": "Spend by fiscal year from ServiceNow, {FY} commitments from the tracker, and price changes over time",
+      "widgets": [
+        {
+          "id": "spend_movers",
+          "type": "movers",
+          "title": "Biggest price changes",
+          "description": "Annual price per title by fiscal year, from vendor documentation, then the tracker; ServiceNow child contracts fill earlier years. Select a range.",
+          "width": 12,
+          "dataset": "price_history",
+          "default_range": "1",
+          "default_sort": "delta",
+          "limit": 15,
+          "min_base": 1000
+        },
+        {
+          "id": "spend_sn_kpis",
+          "type": "kpi",
+          "title": "Spend by fiscal year, from ServiceNow child contracts",
+          "description": "Each child contract's cost spread over its term and counted in the fiscal year each part falls in.",
+          "width": 12,
+          "tiles": [
+            {
+              "label": "{FY-2} spend",
+              "dataset": "sn_fy_spend",
+              "query": {
+                "where": [
+                  {
+                    "field": "fy",
+                    "op": "eq",
+                    "value": "{FY-2}"
+                  },
+                  {
+                    "field": "stream",
+                    "op": "ne",
+                    "value": "Possible duplicate"
+                  }
+                ]
+              },
+              "metric": {
+                "fn": "sum",
+                "field": "amount"
+              },
+              "format": "money",
+              "sub": "all child contracts"
+            },
+            {
+              "label": "{FY-1} spend",
+              "dataset": "sn_fy_spend",
+              "query": {
+                "where": [
+                  {
+                    "field": "fy",
+                    "op": "eq",
+                    "value": "{FY-1}"
+                  },
+                  {
+                    "field": "stream",
+                    "op": "ne",
+                    "value": "Possible duplicate"
+                  }
+                ]
+              },
+              "metric": {
+                "fn": "sum",
+                "field": "amount"
+              },
+              "format": "money",
+              "sub": "last fiscal year"
+            },
+            {
+              "label": "{FY} spend",
+              "dataset": "sn_fy_spend",
+              "query": {
+                "where": [
+                  {
+                    "field": "fy",
+                    "op": "eq",
+                    "value": "{FY}"
+                  },
+                  {
+                    "field": "stream",
+                    "op": "ne",
+                    "value": "Possible duplicate"
+                  }
+                ]
+              },
+              "metric": {
+                "fn": "sum",
+                "field": "amount"
+              },
+              "format": "money",
+              "sub": "this year, as entered so far (Draft contracts included)"
+            },
+            {
+              "label": "{FY+1} already in ServiceNow",
+              "dataset": "sn_fy_spend",
+              "query": {
+                "where": [
+                  {
+                    "field": "fy",
+                    "op": "eq",
+                    "value": "{FY+1}"
+                  },
+                  {
+                    "field": "stream",
+                    "op": "ne",
+                    "value": "Possible duplicate"
+                  }
+                ]
+              },
+              "metric": {
+                "fn": "sum",
+                "field": "amount"
+              },
+              "format": "money",
+              "sub": "multi-year terms entered ahead"
+            },
+            {
+              "label": "Separate spend to check, {FY}",
+              "dataset": "sn_fy_spend",
+              "query": {
+                "where": [
+                  {
+                    "field": "fy",
+                    "op": "eq",
+                    "value": "{FY}"
+                  },
+                  {
+                    "field": "stream",
+                    "op": "eq",
+                    "value": "Separate (check)"
+                  }
+                ]
+              },
+              "metric": {
+                "fn": "sum",
+                "field": "amount"
+              },
+              "format": "money",
+              "severity": [
+                {
+                  "gte": 1,
+                  "level": "warning"
+                }
+              ],
+              "sub": "contracts running alongside a central agreement"
+            },
+            {
+              "label": "Titles in ServiceNow, not on the tracker",
+              "dataset": "sn_title_spend",
+              "query": {
+                "where": [
+                  {
+                    "field": "on_tracker",
+                    "op": "eq",
+                    "value": "No"
+                  },
+                  {
+                    "field": "sn_prev_fy",
+                    "op": "gt",
+                    "value": 0
+                  }
+                ]
+              },
+              "metric": {
+                "fn": "count"
+              },
+              "format": "number",
+              "sub": "with {FY-1} spend"
+            }
+          ]
+        },
+        {
+          "id": "spend_sn_by_fy",
+          "type": "bars",
+          "title": "Spend by fiscal year and how it was read",
+          "description": "Central = the agreement the tracker row covers. Separate (check) = a contract running alongside it, possibly a department's own purchase. Click a bar for the contracts.",
+          "width": 12,
+          "dataset": "sn_fy_spend",
+          "query": {
+            "where": [
+              {
+                "field": "fy",
+                "op": "in",
+                "value": [
+                  "{FY-4}",
+                  "{FY-3}",
+                  "{FY-2}",
+                  "{FY-1}",
+                  "{FY}",
+                  "{FY+1}",
+                  "{FY+2}"
+                ]
+              }
+            ]
+          },
+          "group_by": "fy",
+          "aggregate": {
+            "fn": "sum",
+            "field": "amount"
+          },
+          "stack_by": "stream",
+          "stack_order": [
+            "Central",
+            "Central (line item)",
+            "Central (earlier agreement)",
+            "Not on tracker",
+            "Separate (check)",
+            "Possible duplicate"
+          ],
+          "stack_colors": {
+            "Central": "c1",
+            "Central (line item)": "c2",
+            "Central (earlier agreement)": "c3",
+            "Not on tracker": "c5",
+            "Separate (check)": "s-warning",
+            "Possible duplicate": "s-critical"
+          },
+          "sort": "key",
+          "value_format": "money",
+          "top": 10
+        },
+        {
+          "id": "spend_sn_check",
+          "type": "table",
+          "title": "Possible separate spend",
+          "description": "Child contracts that run alongside the central agreement for the same title, or look entered twice. Confirm whether each is a department's own purchase, an add-on, or a duplicate.",
+          "width": 12,
+          "dataset": "sn_spend",
+          "query": {
+            "where": [
+              {
+                "field": "stream",
+                "op": "in",
+                "value": [
+                  "Separate (check)",
+                  "Possible duplicate"
+                ]
+              }
+            ],
+            "sort": [
+              {
+                "field": "entity_name",
+                "dir": "asc"
+              },
+              {
+                "field": "starts",
+                "dir": "asc"
+              }
+            ]
+          },
+          "columns": [
+            {
+              "field": "entity_name",
+              "label": "Tracker title"
+            },
+            {
+              "field": "contract",
+              "label": "ServiceNow contract",
+              "wrap": true
+            },
+            {
+              "field": "starts",
+              "label": "Starts",
+              "type": "date"
+            },
+            {
+              "field": "ends",
+              "label": "Ends",
+              "type": "date"
+            },
+            {
+              "field": "cost",
+              "label": "Cost",
+              "type": "money"
+            },
+            {
+              "field": "stream",
+              "label": "Reading",
+              "type": "badge",
+              "map": {
+                "Separate (check)": "b-warning",
+                "Possible duplicate": "b-critical"
+              }
+            },
+            {
+              "field": "stream_note",
+              "label": "Why",
+              "wrap": true
+            }
+          ],
+          "page_size": 20,
+          "total_fields": [
+            "cost"
+          ],
+          "fit_width": true
+        },
+        {
+          "id": "spend_sn_titles",
+          "type": "table",
+          "title": "Spend by title: ServiceNow by fiscal year, with the tracker's {FY} $",
+          "description": "{FY-1} to {FY+1} from ServiceNow child contracts on the central agreement; {FY} $ from the tracker. Separate = spend on contracts running alongside it.",
+          "width": 12,
+          "dataset": "sn_title_spend",
+          "query": {
+            "sort": [
+              {
+                "field": "sn_cur_fy",
+                "dir": "desc"
+              }
+            ]
+          },
+          "columns": [
+            {
+              "field": "name",
+              "label": "Title"
+            },
+            {
+              "field": "on_tracker",
+              "label": "On tracker",
+              "type": "badge",
+              "map": {
+                "Yes": "b-good",
+                "No": "b-warning"
+              }
+            },
+            {
+              "field": "vendor",
+              "label": "Vendor"
+            },
+            {
+              "field": "sn_prev_fy",
+              "label": "{FY-1} (ServiceNow)",
+              "type": "money"
+            },
+            {
+              "field": "sn_cur_fy",
+              "label": "{FY} (ServiceNow)",
+              "type": "money"
+            },
+            {
+              "field": "tracker_fy",
+              "label": "{FY} $ (tracker)",
+              "type": "money"
+            },
+            {
+              "field": "sn_next_fy",
+              "label": "{FY+1} (ServiceNow)",
+              "type": "money"
+            },
+            {
+              "field": "separate_cur_fy",
+              "label": "Separate, {FY}",
+              "type": "money"
+            },
+            {
+              "field": "packages",
+              "label": "Multi-year"
+            },
+            {
+              "field": "latest_end",
+              "label": "Last child ends",
+              "type": "date"
+            }
+          ],
+          "page_size": 25,
+          "quick_filter": true,
+          "total_fields": [
+            "sn_prev_fy",
+            "sn_cur_fy",
+            "tracker_fy",
+            "sn_next_fy",
+            "separate_cur_fy"
+          ],
+          "fit_width": true
+        },
+        {
+          "id": "spend_kpis",
+          "type": "kpi",
+          "title": "{FY} commitments",
+          "width": 12,
+          "tiles": [
+            {
+              "label": "{FY} $ with PO issued",
+              "dataset": "renewals",
+              "query": {
+                "where": [
+                  {
+                    "field": "po_issued",
+                    "op": "eq",
+                    "value": "Yes"
+                  }
+                ]
+              },
+              "metric": {
+                "fn": "sum",
+                "field": "fy_dollars"
+              },
+              "format": "money",
+              "sub": {
+                "metric": {
+                  "fn": "count"
+                },
+                "format": "number",
+                "suffix": " rows"
+              }
+            },
+            {
+              "label": "{FY} $ still open",
+              "dataset": "renewals",
+              "query": {
+                "where": [
+                  {
+                    "field": "open",
+                    "op": "eq",
+                    "value": "Yes"
+                  }
+                ]
+              },
+              "metric": {
+                "fn": "sum",
+                "field": "fy_dollars"
+              },
+              "format": "money",
+              "sub": {
+                "metric": {
+                  "fn": "count"
+                },
+                "format": "number",
+                "suffix": " rows"
+              }
+            },
+            {
+              "label": "Not renewing ({FY-1} spend)",
+              "dataset": "renewals",
+              "query": {
+                "where": [
+                  {
+                    "field": "po_issued",
+                    "op": "eq",
+                    "value": "Not Renewing"
+                  }
+                ]
+              },
+              "metric": {
+                "fn": "sum",
+                "field": "previous_dollars"
+              },
+              "format": "money",
+              "sub": "ServiceNow spend last fiscal year"
+            },
+            {
+              "label": "Rows with {FY} $ entered",
+              "dataset": "renewals",
+              "query": {
+                "where": [
+                  {
+                    "field": "fy_dollars",
+                    "op": "not_null"
+                  }
+                ]
+              },
+              "metric": {
+                "fn": "count"
+              },
+              "format": "number",
+              "sub": "{FY} $ filled"
+            },
+            {
+              "label": "Rows using Previous $ ({FY-1})",
+              "dataset": "renewals",
+              "query": {
+                "where": [
+                  {
+                    "field": "fy_dollars_basis",
+                    "op": "in",
+                    "value": [
+                      "ServiceNow {FY-1} (estimate)",
+                      "Previous $ (estimate)"
+                    ]
+                  }
+                ]
+              },
+              "metric": {
+                "fn": "count"
+              },
+              "format": "number",
+              "severity": [
+                {
+                  "gte": 1,
+                  "level": "warning"
+                }
+              ],
+              "sub": "estimates until {FY} $ is filled"
+            },
+            {
+              "label": "Open rows with no figure",
+              "dataset": "renewals",
+              "query": {
+                "where": [
+                  {
+                    "field": "open",
+                    "op": "eq",
+                    "value": "Yes"
+                  },
+                  {
+                    "field": "fy_dollars_est",
+                    "op": "is_null"
+                  }
+                ]
+              },
+              "metric": {
+                "fn": "count"
+              },
+              "format": "number",
+              "sub": "neither {FY} $ nor Previous $"
+            },
+            {
+              "label": "Contract-matrix annual run rate",
+              "dataset": "matrix.titles",
+              "query": {
+                "where": [
+                  {
+                    "field": "annual_run_rate_included",
+                    "op": "eq",
+                    "value": "Yes"
+                  }
+                ]
+              },
+              "metric": {
+                "fn": "sum",
+                "field": "primary_annual"
+              },
+              "format": "money",
+              "sub": "executed contracts read into the matrix"
+            }
+          ]
+        },
+        {
+          "id": "spend_wave",
+          "type": "columns",
+          "title": "Renewal wave: open $ by month of term end",
+          "width": 12,
+          "description": "Next 12 months, open rows only. Earlier = already past its end date with no PO on the tracker.",
+          "dataset": "renewals",
+          "query": {
+            "where": [
+              {
+                "field": "open",
+                "op": "eq",
+                "value": "Yes"
+              }
+            ]
+          },
+          "date_field": "end_date",
+          "bucket": "month",
+          "range": {
+            "from": "today",
+            "months": 12
+          },
+          "include_past": true,
+          "aggregate": {
+            "fn": "sum",
+            "field": "fy_dollars_est"
+          },
+          "stack_by": "fy_dollars_basis",
+          "stack_order": [
+            "{FY} $",
+            "ServiceNow {FY-1} (estimate)",
+            "Previous $ (estimate)"
+          ],
+          "value_format": "money",
+          "show_totals": true,
+          "height": 280
+        },
+        {
+          "id": "spend_treemap",
+          "type": "treemap",
+          "title": "Where the {FY} $ sits, by vendor",
+          "width": 8,
+          "description": "Area is {FY} $ (Previous $ where blank). Shade is when it is due: the boldest cells are due soonest. Click a vendor for its rows.",
+          "dataset": "renewals",
+          "query": {
+            "derive": {
+              "due_band": {
+                "fn": "due_band",
+                "field": "fy_qtr_due",
+                "default": "later"
+              }
+            },
+            "where": [
+              {
+                "field": "fy_dollars_est",
+                "op": "gt",
+                "value": 0
+              }
+            ]
+          },
+          "group_by": "reseller",
+          "group_label": "Vendor",
+          "size": {
+            "fn": "sum",
+            "field": "fy_dollars_est"
+          },
+          "size_label": "{FY} $ (est.)",
+          "top": 24,
+          "color_by": "due_band",
+          "color_label": "Due",
+          "color_mode": "ordinal",
+          "color_order": "due_bands",
+          "height": 380
+        },
+        {
+          "id": "spend_status_donut",
+          "type": "donut",
+          "title": "{FY} $ by where it stands",
+          "width": 4,
+          "description": "Still open, REQ in progress, PO issued, or not renewing",
+          "dataset": "renewals",
+          "query": {
+            "derive": {
+              "stand": {
+                "fn": "map",
+                "field": "po_issued",
+                "values": {
+                  "Yes": "PO issued",
+                  "Not Renewing": "Not renewing",
+                  "REQ in Progress": "REQ in progress"
+                },
+                "default": "Open, no PO yet"
+              }
+            }
+          },
+          "group_by": "stand",
+          "aggregate": {
+            "fn": "sum",
+            "field": "fy_dollars_est"
+          },
+          "top": 4,
+          "order": [
+            "Open, no PO yet",
+            "REQ in progress",
+            "PO issued",
+            "Not renewing"
+          ],
+          "sort": "order",
+          "colors": {
+            "PO issued": "s-good",
+            "Not renewing": "s-neutral",
+            "Open, no PO yet": "s-warning",
+            "REQ in progress": "s-req"
+          },
+          "center_label": "{FY} $, est.",
+          "value_format": "money"
+        },
+        {
+          "id": "spend_matrix_titles",
+          "type": "table",
+          "title": "Contract-matrix titles: paying now, on the table, uplift",
+          "description": "From executed contracts and vendor quotes in the contract matrix.",
+          "width": 12,
+          "dataset": "matrix.titles",
+          "query": {
+            "where": [
+              {
+                "field": "third_party",
+                "op": "ne",
+                "value": "Yes"
+              }
+            ],
+            "sort": [
+              {
+                "field": "primary_annual",
+                "dir": "desc"
+              }
+            ]
+          },
+          "columns": [
+            {
+              "field": "vendor",
+              "label": "Vendor"
+            },
+            {
+              "field": "title",
+              "label": "Title"
+            },
+            {
+              "field": "primary_agreement_id",
+              "label": "Instrument"
+            },
+            {
+              "field": "primary_annual",
+              "label": "Paying now, annual",
+              "type": "money"
+            },
+            {
+              "field": "primary_term_label",
+              "label": "Term year"
+            },
+            {
+              "field": "term_end",
+              "label": "Term end",
+              "type": "date"
+            },
+            {
+              "field": "notice_by",
+              "label": "Notice by",
+              "type": "date"
+            },
+            {
+              "field": "auto_renew",
+              "label": "Auto-renew",
+              "type": "badge"
+            },
+            {
+              "field": "best_live_quote_annual",
+              "label": "Best live quote, annual",
+              "type": "money"
+            },
+            {
+              "field": "last_paid_annual",
+              "label": "Last paid (if nothing covers today)",
+              "type": "money"
+            },
+            {
+              "field": "overdue_deadline_count",
+              "label": "Overdue deadlines",
+              "type": "number"
+            },
+            {
+              "field": "evidence",
+              "label": "Evidence",
+              "type": "badge"
+            }
+          ],
+          "row_click": {
+            "view": "title",
+            "param": "entity",
+            "field": "entity_id"
+          },
+          "page_size": 30,
+          "quick_filter": false,
+          "fit_width": true
+        },
+        {
+          "id": "spend_vendors",
+          "type": "bars",
+          "title": "Top vendors by {FY} $ entered",
+          "description": "A few large vendors dominate; read the rest with them in mind.",
+          "width": 6,
+          "dataset": "renewals",
+          "group_by": "reseller",
+          "aggregate": {
+            "fn": "sum",
+            "field": "fy_dollars"
+          },
+          "sort": "value",
+          "value_format": "money",
+          "top": 15
+        },
+        {
+          "id": "spend_quarter",
+          "type": "bars",
+          "title": "{FY} $ by quarter due, est., by where it stands",
+          "description": "Blank {FY} $ uses Previous $ ({FY-1})",
+          "width": 6,
+          "dataset": "renewals",
+          "group_by": "fy_qtr_due",
+          "aggregate": {
+            "fn": "sum",
+            "field": "fy_dollars_est"
+          },
+          "stack_by": "stage",
+          "sort": "key",
+          "value_format": "money",
+          "top": 14,
+          "query": {
+            "derive": {
+              "stage": {
+                "fn": "map",
+                "field": "status",
+                "values": {
+                  "Overdue / Lapsed": "Lapsed or 30 days",
+                  "Within 30 days": "Lapsed or 30 days",
+                  "Within 60 days": "31 to 90 days",
+                  "Within 90 days": "31 to 90 days",
+                  "Within 120 days": "91 days or later",
+                  "Within 180 days": "91 days or later",
+                  "Beyond 180 days": "91 days or later",
+                  "No end date": "No end date",
+                  "REQ in Progress": "REQ in progress",
+                  "PO Issued": "PO issued",
+                  "Not Renewing": "Not renewing"
+                },
+                "default": "No end date"
+              }
+            }
+          },
+          "stack_order": [
+            "Lapsed or 30 days",
+            "31 to 90 days",
+            "91 days or later",
+            "REQ in progress",
+            "PO issued",
+            "Not renewing",
+            "No end date"
+          ],
+          "stack_colors": {
+            "Lapsed or 30 days": "s-critical",
+            "31 to 90 days": "s-warning",
+            "91 days or later": "c1",
+            "REQ in progress": "s-req",
+            "PO issued": "s-good",
+            "Not renewing": "s-neutral",
+            "No end date": "cother"
+          }
+        }
+      ],
+      "icon": "💰",
+      "accent": "c4",
+      "filters": [
+        {
+          "id": "fy_qtr_due",
+          "label": "Quarter due",
+          "type": "select",
+          "dataset": "renewals",
+          "field": "fy_qtr_due",
+          "datasets": [
+            "renewals"
+          ]
+        },
+        {
+          "id": "fy_dollars_basis",
+          "label": "FY $ basis",
+          "type": "select",
+          "dataset": "renewals",
+          "field": "fy_dollars_basis",
+          "datasets": [
+            "renewals"
+          ]
+        },
+        {
+          "id": "q",
+          "label": "Search title or vendor",
+          "type": "search",
+          "dataset": "renewals",
+          "field": "title",
+          "fields": [
+            "title",
+            "reseller"
+          ],
+          "datasets": [
+            "renewals"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "title": "Spend history",
+      "icon": "📈",
+      "description": "Annual spend by fiscal year for the vendors you pick",
+      "widgets": [
+        {
+          "id": "history_vendors",
+          "type": "spendhistory",
+          "title": "Spend history by vendor",
+          "width": 12,
+          "dataset": "price_history",
+          "default_view": "line",
+          "default_count": 3
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "title": "Title",
+      "description": "Details for one title",
+      "widgets": [
+        {
+          "id": "title_picker",
+          "type": "picker",
+          "title": "Choose a title",
+          "width": 4,
+          "param": "entity",
+          "dataset": "entities",
+          "value_field": "id",
+          "label_field": "name",
+          "sublabel_field": "end_date",
+          "mode": "search",
+          "sort": "label",
+          "placeholder": "Type a title or vendor",
+          "show_summary": false
+        },
+        {
+          "id": "title_card",
+          "type": "entity",
+          "title": "Position",
+          "width": 8,
+          "dataset": "entities",
+          "param": "entity",
+          "match_field": "id",
+          "fields": [
+            {
+              "field": "user_updates",
+              "label": "Your updates (override the tracker)"
+            },
+            {
+              "field": "vendor",
+              "label": "Vendor / folder"
+            },
+            {
+              "field": "kind",
+              "label": "Record kind",
+              "type": "badge"
+            },
+            {
+              "field": "status",
+              "label": "Tracker status",
+              "type": "badge"
+            },
+            {
+              "field": "open",
+              "label": "Open",
+              "type": "badge"
+            },
+            {
+              "field": "service_owner",
+              "label": "Service owner"
+            },
+            {
+              "field": "start_date",
+              "label": "Term start",
+              "type": "date"
+            },
+            {
+              "field": "end_date",
+              "label": "Term end",
+              "type": "date"
+            },
+            {
+              "field": "next_date",
+              "label": "Next date",
+              "type": "date"
+            },
+            {
+              "field": "next_date_type",
+              "label": "Next date type"
+            },
+            {
+              "field": "notice_required",
+              "label": "Notice required",
+              "type": "badge"
+            },
+            {
+              "field": "notice_by",
+              "label": "Notice by",
+              "type": "date"
+            },
+            {
+              "field": "auto_renew",
+              "label": "Auto-renew",
+              "type": "badge"
+            },
+            {
+              "field": "annual_current",
+              "label": "Annual $ (current)",
+              "type": "money"
+            },
+            {
+              "field": "annual_current_source",
+              "label": "Annual $ source"
+            },
+            {
+              "field": "fy_dollars",
+              "label": "{FY} $ (tracker)",
+              "type": "money"
+            },
+            {
+              "field": "annual_previous",
+              "label": "Previous $ ({FY-1})",
+              "type": "money"
+            },
+            {
+              "field": "matrix_best_quote_annual",
+              "label": "Best live quote",
+              "type": "money"
+            },
+            {
+              "field": "matrix_uplift_pct",
+              "label": "Quote uplift",
+              "type": "pct"
+            },
+            {
+              "field": "po_current_text",
+              "label": "Current PO"
+            },
+            {
+              "field": "po_previous_text",
+              "label": "Previous PO(s)"
+            },
+            {
+              "field": "req",
+              "label": "REQ"
+            },
+            {
+              "field": "procurement_case",
+              "label": "Intake ticket"
+            },
+            {
+              "field": "sn_number",
+              "label": "ServiceNow"
+            },
+            {
+              "field": "sn_state_now",
+              "label": "SN state (recomputed)",
+              "type": "badge"
+            },
+            {
+              "field": "brief_as_of",
+              "label": "Brief as of",
+              "type": "date"
+            },
+            {
+              "field": "brief_files_newer",
+              "label": "Files newer than brief",
+              "type": "number"
+            },
+            {
+              "field": "knowledge_last_recorded",
+              "label": "Notes last recorded",
+              "type": "date"
+            },
+            {
+              "field": "evidence",
+              "label": "Evidence",
+              "type": "badge"
+            },
+            {
+              "field": "sources",
+              "label": "Sources",
+              "type": "list"
+            },
+            {
+              "field": "files_paper_end",
+              "label": "Latest executed term end in vendor files",
+              "type": "date"
+            },
+            {
+              "field": "files_paper_doc",
+              "label": "From"
+            },
+            {
+              "field": "files_docs",
+              "label": "Documents in vendor files",
+              "type": "number"
+            },
+            {
+              "field": "files_confirms",
+              "label": "Tracker facts confirmed",
+              "type": "number"
+            },
+            {
+              "field": "files_contradicts",
+              "label": "Tracker facts the contracts dispute",
+              "type": "number"
+            },
+            {
+              "field": "files_newer",
+              "label": "Newer contract terms",
+              "type": "number"
+            },
+            {
+              "field": "files_collections",
+              "label": "Vendor folders reviewed",
+              "type": "list"
+            }
+          ],
+          "show_links": true,
+          "show_annotations": true,
+          "show_sources": true,
+          "show_raw": true,
+          "badge_map": {
+            "PO Issued": "b-good",
+            "Not Renewing": "b-neutral",
+            "Overdue / Lapsed": "b-critical",
+            "Within 30 days": "b-warning",
+            "Within 60 days": "b-warning",
+            "Within 90 days": "b-info",
+            "Within 120 days": "b-info",
+            "Within 180 days": "b-neutral",
+            "Beyond 180 days": "b-neutral",
+            "No end date": "b-serious",
+            "REQ in Progress": "b-req"
+          }
+        },
+        {
+          "id": "title_brief_bottom",
+          "type": "text",
+          "title": "Brief: summary and next action",
+          "width": 6,
+          "source": {
+            "dataset": "briefs",
+            "query": {
+              "where": [
+                {
+                  "field": "entity_id",
+                  "op": "param",
+                  "param": "entity",
+                  "optional": false
+                }
+              ]
+            },
+            "field": "text"
+          },
+          "truncate_sections": [
+            "## 1.",
+            "## 5.",
+            "## 8.",
+            "## 10."
+          ],
+          "max_height": 520,
+          "empty_text": "No brief yet for this title. Add one to its vendor folder."
+        },
+        {
+          "id": "title_notes",
+          "type": "text",
+          "title": "Knowledge notes",
+          "width": 6,
+          "source": {
+            "dataset": "knowledge.titles",
+            "query": {
+              "where": [
+                {
+                  "field": "entity_id",
+                  "op": "param",
+                  "param": "entity",
+                  "optional": false
+                }
+              ]
+            },
+            "field": "text_md"
+          },
+          "max_height": 520,
+          "empty_text": "No knowledge block for this title."
+        },
+        {
+          "id": "title_files_checks",
+          "type": "table",
+          "title": "Tracker facts checked against vendor files",
+          "width": 6,
+          "dataset": "files.checks",
+          "query": {
+            "where": [
+              {
+                "field": "entity_id",
+                "op": "param",
+                "param": "entity",
+                "optional": false
+              }
+            ]
+          },
+          "columns": [
+            {
+              "field": "verdict_label",
+              "label": "Verdict",
+              "type": "badge",
+              "map": {
+                "Confirmed": "b-good",
+                "Contract disagrees": "b-critical",
+                "Newer in contract": "b-warning",
+                "Fills a blank": "b-info",
+                "Older contract": "b-neutral"
+              }
+            },
+            {
+              "field": "field_label",
+              "label": "Field"
+            },
+            {
+              "field": "dashboard_value",
+              "label": "Tracker",
+              "wrap": true
+            },
+            {
+              "field": "ext_value",
+              "label": "Contract",
+              "wrap": true
+            },
+            {
+              "field": "file_name",
+              "label": "Document",
+              "wrap": true
+            },
+            {
+              "field": "collection_label",
+              "label": "Folder"
+            }
+          ],
+          "page_size": 10,
+          "quick_filter": false,
+          "empty_text": "Nothing in the reviewed vendor files bears on this title.",
+          "fit_width": true
+        },
+        {
+          "id": "title_files_docs",
+          "type": "table",
+          "title": "Contract documents in the vendor files",
+          "width": 6,
+          "dataset": "files.documents",
+          "query": {
+            "where": [
+              {
+                "field": "entity_id",
+                "op": "param",
+                "param": "entity",
+                "optional": false
+              }
+            ],
+            "sort": [
+              {
+                "field": "end_date",
+                "dir": "desc"
+              }
+            ]
+          },
+          "columns": [
+            {
+              "field": "doc_type",
+              "label": "Type",
+              "type": "badge"
+            },
+            {
+              "field": "title",
+              "label": "Document",
+              "wrap": true
+            },
+            {
+              "field": "executed",
+              "label": "Signed",
+              "type": "badge",
+              "map": {
+                "yes": "b-good",
+                "no": "b-warning",
+                "unknown": "b-neutral"
+              }
+            },
+            {
+              "field": "start_date",
+              "label": "Start",
+              "type": "date"
+            },
+            {
+              "field": "end_date",
+              "label": "End",
+              "type": "date",
+              "chip": "none"
+            },
+            {
+              "field": "annual_amount",
+              "label": "Annual $",
+              "type": "money"
+            },
+            {
+              "field": "collection_label",
+              "label": "Folder"
+            }
+          ],
+          "page_size": 10,
+          "quick_filter": false,
+          "empty_text": "No documents for this title in the shared folders.",
+          "fit_width": true
+        },
+        {
+          "id": "title_files_insights",
+          "type": "table",
+          "title": "Renewal terms from the vendor files",
+          "width": 12,
+          "dataset": "files.insights",
+          "query": {
+            "where": [
+              {
+                "field": "entity_id",
+                "op": "param",
+                "param": "entity",
+                "optional": false
+              }
+            ]
+          },
+          "columns": [
+            {
+              "field": "kind",
+              "label": "Kind",
+              "type": "badge"
+            },
+            {
+              "field": "text",
+              "label": "Fact",
+              "wrap": true
+            },
+            {
+              "field": "file_name",
+              "label": "Document",
+              "wrap": true
+            },
+            {
+              "field": "collection_label",
+              "label": "Folder"
+            }
+          ],
+          "page_size": 10,
+          "quick_filter": false,
+          "empty_text": "No renewal-time facts recorded for this title.",
+          "fit_width": true
+        },
+        {
+          "id": "title_gantt",
+          "type": "gantt",
+          "title": "Contract history",
+          "description": "Instruments by term; colors in the legend",
+          "width": 12,
+          "dataset": "matrix.agreements",
+          "query": {
+            "where": [
+              {
+                "field": "entity_id",
+                "op": "param",
+                "param": "entity",
+                "optional": false
+              }
+            ]
+          },
+          "start_field": "term_start",
+          "end_field": "term_end",
+          "label_field": "agreement_id",
+          "sublabel_field": "instrument_type",
+          "status_field": "status"
+        },
+        {
+          "id": "title_sn_children",
+          "type": "table",
+          "title": "ServiceNow child contracts",
+          "width": 12,
+          "description": "Each child's cost spread evenly over its months; FY columns are the part that falls in each fiscal year.",
+          "dataset": "sn_spend",
+          "query": {
+            "where": [
+              {
+                "field": "entity_id",
+                "op": "param",
+                "param": "entity",
+                "optional": false
+              }
+            ],
+            "sort": [
+              {
+                "field": "line",
+                "dir": "asc"
+              },
+              {
+                "field": "starts",
+                "dir": "asc"
+              }
+            ]
+          },
+          "columns": [
+            {
+              "field": "number",
+              "label": "Contract"
+            },
+            {
+              "field": "contract",
+              "label": "Description",
+              "wrap": true
+            },
+            {
+              "field": "vendor",
+              "label": "Vendor"
+            },
+            {
+              "field": "state",
+              "label": "State"
+            },
+            {
+              "field": "starts",
+              "label": "Starts",
+              "type": "date"
+            },
+            {
+              "field": "ends",
+              "label": "Ends",
+              "type": "date"
+            },
+            {
+              "field": "months",
+              "label": "Months"
+            },
+            {
+              "field": "cost",
+              "label": "Cost",
+              "type": "money"
+            },
+            {
+              "field": "sn_prev_fy",
+              "label": "{FY-1}",
+              "type": "money"
+            },
+            {
+              "field": "sn_cur_fy",
+              "label": "{FY}",
+              "type": "money"
+            },
+            {
+              "field": "sn_next_fy",
+              "label": "{FY+1}",
+              "type": "money"
+            },
+            {
+              "field": "stream",
+              "label": "Reading",
+              "type": "badge",
+              "map": {
+                "Central": "b-good",
+                "Central (line item)": "b-good",
+                "Central (earlier agreement)": "b-neutral",
+                "Separate (check)": "b-warning",
+                "Possible duplicate": "b-critical",
+                "No cost recorded": "b-neutral"
+              }
+            },
+            {
+              "field": "stream_note",
+              "label": "Why",
+              "wrap": true
+            }
+          ],
+          "page_size": 20,
+          "total_fields": [
+            "cost",
+            "sn_prev_fy",
+            "sn_cur_fy",
+            "sn_next_fy"
+          ],
+          "empty_text": "No ServiceNow child contracts matched to this title.",
+          "fit_width": true
+        },
+        {
+          "id": "title_price_history",
+          "type": "bars",
+          "title": "Price history by term year (annual $)",
+          "description": "Annual $ per term year, stacked by instrument; options not summed",
+          "width": 6,
+          "dataset": "matrix.paid_history",
+          "query": {
+            "where": [
+              {
+                "field": "entity_id",
+                "op": "param",
+                "param": "entity",
+                "optional": false
+              },
+              {
+                "field": "is_option",
+                "op": "ne",
+                "value": "Yes"
+              }
+            ]
+          },
+          "group_by": "period_start",
+          "aggregate": {
+            "fn": "sum",
+            "field": "annual_total"
+          },
+          "stack_by": "agreement_id",
+          "sort": "key",
+          "value_format": "money",
+          "top": 16
+        },
+        {
+          "id": "title_quotes",
+          "type": "table",
+          "title": "Quotes and proposals",
+          "width": 6,
+          "dataset": "matrix.agreements",
+          "query": {
+            "where": [
+              {
+                "field": "entity_id",
+                "op": "param",
+                "param": "entity",
+                "optional": false
+              },
+              {
+                "field": "status",
+                "op": "in",
+                "value": [
+                  "Quoted",
+                  "Proposed",
+                  "Superseded",
+                  "Declined"
+                ]
+              }
+            ],
+            "sort": [
+              {
+                "field": "quote_expires",
+                "dir": "desc"
+              }
+            ]
+          },
+          "columns": [
+            {
+              "field": "agreement_id",
+              "label": "Quote"
+            },
+            {
+              "field": "instrument_type",
+              "label": "Type"
+            },
+            {
+              "field": "status",
+              "label": "Status",
+              "type": "badge"
+            },
+            {
+              "field": "term_start",
+              "label": "Term start",
+              "type": "date"
+            },
+            {
+              "field": "term_months",
+              "label": "Months",
+              "type": "number"
+            },
+            {
+              "field": "quote_expires",
+              "label": "Valid until",
+              "type": "date"
+            },
+            {
+              "field": "printed_term_total",
+              "label": "Printed total",
+              "type": "money"
+            },
+            {
+              "field": "evidence_status",
+              "label": "Evidence",
+              "type": "badge"
+            }
+          ],
+          "page_size": 10,
+          "quick_filter": false,
+          "fit_width": true
+        },
+        {
+          "id": "title_deadlines",
+          "type": "table",
+          "title": "Contract deadlines",
+          "width": 6,
+          "dataset": "matrix.deadlines",
+          "query": {
+            "where": [
+              {
+                "field": "entity_id",
+                "op": "param",
+                "param": "entity",
+                "optional": false
+              }
+            ],
+            "sort": [
+              {
+                "field": "date",
+                "dir": "asc"
+              }
+            ]
+          },
+          "columns": [
+            {
+              "field": "date",
+              "label": "Date",
+              "type": "date"
+            },
+            {
+              "field": "deadline_type",
+              "label": "Type"
+            },
+            {
+              "field": "status",
+              "label": "Status",
+              "type": "badge"
+            },
+            {
+              "field": "owner",
+              "label": "Owner"
+            },
+            {
+              "field": "recurrence",
+              "label": "Recurs"
+            },
+            {
+              "field": "agreement_id",
+              "label": "Instrument"
+            }
+          ],
+          "page_size": 15,
+          "quick_filter": false,
+          "highlight_field": "date",
+          "fit_width": true
+        },
+        {
+          "id": "title_clauses",
+          "type": "table",
+          "title": "Clauses: protections and risks",
+          "width": 6,
+          "dataset": "matrix.clauses",
+          "query": {
+            "where": [
+              {
+                "field": "entity_id",
+                "op": "param",
+                "param": "entity",
+                "optional": false
+              }
+            ],
+            "sort": [
+              {
+                "field": "direction",
+                "dir": "asc"
+              }
+            ]
+          },
+          "columns": [
+            {
+              "field": "direction",
+              "label": "Direction",
+              "type": "badge",
+              "map": {
+                "Protection": "b-good",
+                "Risk": "b-critical",
+                "Neutral": "b-neutral"
+              }
+            },
+            {
+              "field": "clause_type",
+              "label": "Type"
+            },
+            {
+              "field": "summary",
+              "label": "Summary",
+              "wrap": true
+            },
+            {
+              "field": "section_ref",
+              "label": "Where"
+            },
+            {
+              "field": "evidence_status",
+              "label": "Evidence",
+              "type": "badge"
+            }
+          ],
+          "page_size": 15,
+          "quick_filter": true,
+          "fit_width": true
+        },
+        {
+          "id": "title_gaps",
+          "type": "table",
+          "title": "Open gaps",
+          "width": 6,
+          "dataset": "matrix.open_gaps",
+          "query": {
+            "where": [
+              {
+                "field": "entity_id",
+                "op": "param",
+                "param": "entity",
+                "optional": false
+              }
+            ]
+          },
+          "columns": [
+            {
+              "field": "gap",
+              "label": "Gap",
+              "wrap": true
+            },
+            {
+              "field": "where_to_look",
+              "label": "Look in"
+            },
+            {
+              "field": "owner",
+              "label": "Owner"
+            },
+            {
+              "field": "agreement_id",
+              "label": "Instrument"
+            }
+          ],
+          "page_size": 12,
+          "quick_filter": false,
+          "fit_width": true
+        },
+        {
+          "id": "title_events",
+          "type": "table",
+          "title": "All dated items for this title",
+          "width": 6,
+          "dataset": "events",
+          "query": {
+            "where": [
+              {
+                "field": "entity_id",
+                "op": "param",
+                "param": "entity",
+                "optional": false
+              }
+            ],
+            "sort": [
+              {
+                "field": "date",
+                "dir": "asc"
+              }
+            ]
+          },
+          "columns": [
+            {
+              "field": "date",
+              "label": "Date",
+              "type": "date"
+            },
+            {
+              "field": "type",
+              "label": "Type"
+            },
+            {
+              "field": "source_label",
+              "label": "Source"
+            },
+            {
+              "field": "status",
+              "label": "Status",
+              "type": "badge"
+            },
+            {
+              "field": "amount",
+              "label": "Amount",
+              "type": "money"
+            },
+            {
+              "field": "ann_handled",
+              "label": "Confirmed",
+              "type": "badge"
+            }
+          ],
+          "page_size": 15,
+          "quick_filter": false,
+          "hide_handled": false,
+          "fit_width": true
+        },
+        {
+          "id": "title_files",
+          "type": "table",
+          "title": "Files in the vendor folder",
+          "width": 6,
+          "dataset": "vendors.files",
+          "query": {
+            "derive": {
+              "entity_ids": {
+                "fn": "lookup",
+                "dataset": "vendors",
+                "field": "folder",
+                "match_field": "folder",
+                "return_field": "entity_ids"
+              }
+            },
+            "where": [
+              {
+                "field": "entity_ids",
+                "op": "in_param",
+                "param": "entity",
+                "optional": false
+              },
+              {
+                "field": "is_brief_artifact",
+                "op": "ne",
+                "value": "Yes"
+              }
+            ],
+            "sort": [
+              {
+                "field": "mtime",
+                "dir": "desc"
+              }
+            ]
+          },
+          "columns": [
+            {
+              "field": "rel_path",
+              "label": "File",
+              "wrap": true
+            },
+            {
+              "field": "ext",
+              "label": "Type"
+            },
+            {
+              "field": "mtime",
+              "label": "Modified",
+              "type": "date"
+            },
+            {
+              "field": "looks_executed",
+              "label": "Executed?",
+              "type": "badge"
+            }
+          ],
+          "page_size": 15,
+          "quick_filter": true,
+          "fit_width": true
+        }
+      ],
+      "icon": "🔎",
+      "accent": "c7"
+    },
+    {
+      "id": "files",
+      "title": "Vendor files",
+      "icon": "🗂️",
+      "accent": "c2",
+      "description": "Contract documents in the vendor folders, compared with the tracker",
+      "filters": [
+        {
+          "id": "collection_label",
+          "label": "Folder",
+          "type": "select",
+          "dataset": "files.checks",
+          "field": "collection_label",
+          "datasets": [
+            "files.checks",
+            "files.documents",
+            "files.additions",
+            "files.insights",
+            "files.gaps",
+            "files.folders"
+          ]
+        },
+        {
+          "id": "verdict_label",
+          "label": "Verdict",
+          "type": "select",
+          "dataset": "files.checks",
+          "field": "verdict_label",
+          "datasets": [
+            "files.checks"
+          ]
+        },
+        {
+          "id": "q",
+          "label": "Search vendor or title",
+          "type": "search",
+          "dataset": "files.documents",
+          "field": "vendor",
+          "fields": [
+            "vendor",
+            "product",
+            "title",
+            "entity_name",
+            "file_name",
+            "suggested_name",
+            "text"
+          ],
+          "datasets": [
+            "files.documents",
+            "files.additions",
+            "files.insights",
+            "files.checks"
+          ]
+        }
+      ],
+      "widgets": [
+        {
+          "id": "files_kpis",
+          "type": "kpi",
+          "title": "Vendor folder review",
+          "width": 12,
+          "tiles": [
+            {
+              "label": "Contract documents reviewed",
+              "dataset": "files.documents",
+              "metric": {
+                "fn": "count"
+              },
+              "format": "number",
+              "sub": {
+                "metric": {
+                  "fn": "distinct",
+                  "field": "vendor"
+                },
+                "format": "number",
+                "suffix": " vendors"
+              }
+            },
+            {
+              "label": "Tracker facts confirmed",
+              "dataset": "files.checks",
+              "query": {
+                "where": [
+                  {
+                    "field": "verdict",
+                    "op": "eq",
+                    "value": "confirms"
+                  }
+                ]
+              },
+              "metric": {
+                "fn": "count"
+              },
+              "format": "number",
+              "severity": [
+                {
+                  "gte": 1,
+                  "level": "good"
+                }
+              ],
+              "sub": "tracker value matches the contract"
+            },
+            {
+              "label": "Contract disagrees with tracker",
+              "dataset": "files.checks",
+              "query": {
+                "where": [
+                  {
+                    "field": "verdict",
+                    "op": "eq",
+                    "value": "contradicts"
+                  }
+                ]
+              },
+              "metric": {
+                "fn": "count"
+              },
+              "format": "number",
+              "severity": [
+                {
+                  "gte": 1,
+                  "level": "serious"
+                }
+              ],
+              "sub": "decide which is right"
+            },
+            {
+              "label": "Newer contract terms",
+              "dataset": "files.checks",
+              "query": {
+                "where": [
+                  {
+                    "field": "verdict",
+                    "op": "eq",
+                    "value": "newer_info"
+                  }
+                ]
+              },
+              "metric": {
+                "fn": "count"
+              },
+              "format": "number",
+              "severity": [
+                {
+                  "gte": 1,
+                  "level": "warning"
+                }
+              ],
+              "sub": "update the tracker and ServiceNow"
+            },
+            {
+              "label": "Tracker blanks filled",
+              "dataset": "files.checks",
+              "query": {
+                "where": [
+                  {
+                    "field": "verdict",
+                    "op": "eq",
+                    "value": "fills_gap"
+                  }
+                ]
+              },
+              "metric": {
+                "fn": "count"
+              },
+              "format": "number"
+            },
+            {
+              "label": "Contracts not on the tracker",
+              "dataset": "files.additions",
+              "query": {
+                "where": [
+                  {
+                    "field": "live",
+                    "op": "eq",
+                    "value": "Yes"
+                  }
+                ]
+              },
+              "metric": {
+                "fn": "count"
+              },
+              "format": "number",
+              "severity": [
+                {
+                  "gte": 1,
+                  "level": "warning"
+                }
+              ],
+              "sub": {
+                "metric": {
+                  "fn": "sum",
+                  "field": "annual_amount"
+                },
+                "format": "money",
+                "suffix": " a year where priced"
+              }
+            },
+            {
+              "label": "Matrix gaps answered",
+              "dataset": "files.gaps",
+              "metric": {
+                "fn": "count"
+              },
+              "format": "number"
+            }
+          ]
+        },
+        {
+          "id": "files_verdicts",
+          "type": "donut",
+          "title": "Tracker facts checked against contracts",
+          "width": 4,
+          "dataset": "files.checks",
+          "query": {
+            "where": [
+              {
+                "field": "verdict",
+                "op": "ne",
+                "value": "older_info"
+              }
+            ]
+          },
+          "group_by": "verdict_label",
+          "aggregate": {
+            "fn": "count"
+          },
+          "order": [
+            "Confirmed",
+            "Fills a blank",
+            "Newer in contract",
+            "Contract disagrees"
+          ],
+          "sort": "order",
+          "colors": {
+            "Confirmed": "s-good",
+            "Fills a blank": "c1",
+            "Newer in contract": "s-warning",
+            "Contract disagrees": "s-critical"
+          },
+          "center_label": "facts checked",
+          "click": {
+            "filter": "verdict_label"
+          }
+        },
+        {
+          "id": "files_disagree",
+          "type": "table",
+          "title": "Where the contract disagrees or is newer",
+          "width": 8,
+          "description": "Open the document from the row, decide, then update the tracker, ServiceNow or the matrix",
+          "dataset": "files.checks",
+          "query": {
+            "where": [
+              {
+                "field": "verdict",
+                "op": "in",
+                "value": [
+                  "contradicts",
+                  "newer_info"
+                ]
+              }
+            ],
+            "sort": [
+              {
+                "field": "verdict",
+                "dir": "asc"
+              },
+              {
+                "field": "entity_name",
+                "dir": "asc"
+              }
+            ]
+          },
+          "columns": [
+            {
+              "field": "verdict_label",
+              "label": "Verdict",
+              "type": "badge",
+              "map": {
+                "Confirmed": "b-good",
+                "Contract disagrees": "b-critical",
+                "Newer in contract": "b-warning",
+                "Fills a blank": "b-info",
+                "Older contract": "b-neutral"
+              }
+            },
+            {
+              "field": "entity_name",
+              "label": "Title"
+            },
+            {
+              "field": "field_label",
+              "label": "Field"
+            },
+            {
+              "field": "dashboard_value",
+              "label": "Tracker says",
+              "wrap": true
+            },
+            {
+              "field": "ext_value",
+              "label": "Contract says",
+              "wrap": true
+            },
+            {
+              "field": "file_name",
+              "label": "Document",
+              "wrap": true
+            },
+            {
+              "field": "verified",
+              "label": "Checked",
+              "type": "badge",
+              "map": {
+                "upheld": "b-good",
+                "corrected": "b-info",
+                "found by checker": "b-info",
+                "reviewer only": "b-neutral"
+              }
+            }
+          ],
+          "row_click": {
+            "view": "title",
+            "param": "entity",
+            "field": "entity_id"
+          },
+          "page_size": 12,
+          "quick_filter": true
+        },
+        {
+          "id": "files_additions",
+          "type": "table",
+          "title": "Contracts in the vendor folders that are not on the tracker",
+          "width": 12,
+          "description": "Software that may still be in use is listed as a title for follow-up. Services work and ended terms are listed for reference.",
+          "dataset": "files.additions",
+          "query": {
+            "derive": {
+              "live_rank": {
+                "fn": "map",
+                "field": "live",
+                "values": {
+                  "Yes": 1,
+                  "Yes (services)": 2,
+                  "Tracked": 3,
+                  "No": 4,
+                  "Duplicate": 5
+                },
+                "default": 5
+              }
+            },
+            "sort": [
+              {
+                "field": "live_rank",
+                "dir": "asc"
+              },
+              {
+                "field": "annual_amount",
+                "dir": "desc"
+              }
+            ]
+          },
+          "columns": [
+            {
+              "field": "suggested_name",
+              "label": "Contract"
+            },
+            {
+              "field": "vendor",
+              "label": "Vendor"
+            },
+            {
+              "field": "entity_name",
+              "label": "Dashboard title"
+            },
+            {
+              "field": "live",
+              "label": "Maybe live",
+              "type": "badge",
+              "map": {
+                "Yes": "b-warning",
+                "Yes (services)": "b-info",
+                "Tracked": "b-good",
+                "No": "b-neutral",
+                "Duplicate": "b-neutral"
+              }
+            },
+            {
+              "field": "status_guess",
+              "label": "Status (from the contract)",
+              "type": "badge"
+            },
+            {
+              "field": "latest_end",
+              "label": "Latest term end",
+              "type": "date"
+            },
+            {
+              "field": "annual_amount",
+              "label": "Annual $",
+              "type": "money"
+            },
+            {
+              "field": "auto_renew",
+              "label": "Auto-renews",
+              "type": "badge"
+            },
+            {
+              "field": "collection_label",
+              "label": "Folder"
+            }
+          ],
+          "row_click": {
+            "view": "title",
+            "param": "entity",
+            "field": "entity_id"
+          },
+          "page_size": 15,
+          "quick_filter": true
+        },
+        {
+          "id": "files_insights",
+          "type": "table",
+          "title": "Renewal terms: price caps, termination rights, history, savings",
+          "width": 7,
+          "dataset": "files.insights",
+          "query": {
+            "sort": [
+              {
+                "field": "vendor",
+                "dir": "asc"
+              }
+            ]
+          },
+          "columns": [
+            {
+              "field": "vendor",
+              "label": "Vendor"
+            },
+            {
+              "field": "kind",
+              "label": "Kind",
+              "type": "badge"
+            },
+            {
+              "field": "text",
+              "label": "Fact",
+              "wrap": true
+            },
+            {
+              "field": "file_name",
+              "label": "Document",
+              "wrap": true
+            }
+          ],
+          "page_size": 12,
+          "quick_filter": true
+        },
+        {
+          "id": "files_gaps",
+          "type": "table",
+          "title": "Contract-matrix gaps the vendor files answer",
+          "width": 5,
+          "dataset": "files.gaps",
+          "columns": [
+            {
+              "field": "agreement_id",
+              "label": "Instrument"
+            },
+            {
+              "field": "gap",
+              "label": "Gap",
+              "wrap": true
+            },
+            {
+              "field": "resolution",
+              "label": "Answer",
+              "wrap": true
+            },
+            {
+              "field": "confidence",
+              "label": "Confidence",
+              "type": "badge"
+            }
+          ],
+          "page_size": 10,
+          "quick_filter": false,
+          "empty_text": "No matrix gaps answered yet."
+        },
+        {
+          "id": "files_docs",
+          "type": "table",
+          "title": "Contract documents reviewed",
+          "width": 12,
+          "description": "Order forms, agreements, amendments, renewals and quotes, with the terms each states",
+          "dataset": "files.documents",
+          "query": {
+            "sort": [
+              {
+                "field": "vendor",
+                "dir": "asc"
+              },
+              {
+                "field": "end_date",
+                "dir": "desc"
+              }
+            ]
+          },
+          "columns": [
+            {
+              "field": "vendor",
+              "label": "Vendor"
+            },
+            {
+              "field": "product",
+              "label": "Product",
+              "wrap": true
+            },
+            {
+              "field": "doc_type",
+              "label": "Type",
+              "type": "badge"
+            },
+            {
+              "field": "executed",
+              "label": "Signed",
+              "type": "badge",
+              "map": {
+                "yes": "b-good",
+                "no": "b-warning",
+                "unknown": "b-neutral"
+              }
+            },
+            {
+              "field": "start_date",
+              "label": "Start",
+              "type": "date"
+            },
+            {
+              "field": "end_date",
+              "label": "End",
+              "type": "date",
+              "chip": "none"
+            },
+            {
+              "field": "auto_renew",
+              "label": "Auto-renew",
+              "type": "badge"
+            },
+            {
+              "field": "notice_days",
+              "label": "Notice days",
+              "type": "number"
+            },
+            {
+              "field": "annual_amount",
+              "label": "Annual $",
+              "type": "money"
+            },
+            {
+              "field": "entity_name",
+              "label": "Tracker title"
+            },
+            {
+              "field": "collection_label",
+              "label": "Folder"
+            }
+          ],
+          "page_size": 20,
+          "quick_filter": true
+        },
+        {
+          "id": "files_folders",
+          "type": "table",
+          "title": "Folders reviewed",
+          "width": 12,
+          "dataset": "files.folders",
+          "query": {
+            "sort": [
+              {
+                "field": "group",
+                "dir": "asc"
+              }
+            ]
+          },
+          "columns": [
+            {
+              "field": "group",
+              "label": "Folder"
+            },
+            {
+              "field": "scope",
+              "label": "Scope",
+              "type": "badge"
+            },
+            {
+              "field": "vendor",
+              "label": "Vendor"
+            },
+            {
+              "field": "docs_read",
+              "label": "Docs read",
+              "type": "number"
+            },
+            {
+              "field": "summary",
+              "label": "What it holds",
+              "wrap": true
+            },
+            {
+              "field": "collection_label",
+              "label": "Collection"
+            }
+          ],
+          "page_size": 20,
+          "quick_filter": true
+        }
+      ]
+    },
+    {
+      "id": "paper",
+      "title": "Contracts",
+      "description": "Executed contracts by vendor folder, briefs, and contract matrix titles",
+      "filters": [
+        {
+          "id": "kind",
+          "label": "Folder kind",
+          "type": "select",
+          "dataset": "vendors",
+          "field": "kind",
+          "datasets": [
+            "vendors"
+          ]
+        },
+        {
+          "id": "has_executed_paper",
+          "label": "Executed contract",
+          "type": "select",
+          "dataset": "vendors",
+          "field": "has_executed_paper",
+          "datasets": [
+            "vendors"
+          ],
+          "options": [
+            [
+              "Yes",
+              "Has an executed contract"
+            ],
+            [
+              "No",
+              "None found by file name"
+            ]
+          ]
+        },
+        {
+          "id": "has_brief",
+          "label": "Brief",
+          "type": "select",
+          "dataset": "vendors",
+          "field": "has_brief",
+          "datasets": [
+            "vendors"
+          ],
+          "options": [
+            [
+              "Yes",
+              "Has a brief"
+            ],
+            [
+              "No",
+              "No brief"
+            ]
+          ]
+        },
+        {
+          "id": "active_this_fy",
+          "label": "Activity",
+          "type": "select",
+          "dataset": "vendors",
+          "field": "active_this_fy",
+          "datasets": [
+            "vendors"
+          ],
+          "options": [
+            [
+              "Yes",
+              "Files touched in {FY}"
+            ],
+            [
+              "No",
+              "No files touched in {FY}"
+            ]
+          ]
+        },
+        {
+          "id": "q",
+          "label": "Search folder",
+          "type": "search",
+          "dataset": "vendors",
+          "field": "folder",
+          "fields": [
+            "folder",
+            "aliases"
+          ],
+          "datasets": [
+            "vendors"
+          ]
+        }
+      ],
+      "widgets": [
+        {
+          "id": "paper_kpis",
+          "type": "kpi",
+          "title": "Coverage",
+          "width": 12,
+          "tiles": [
+            {
+              "label": "Vendor folders",
+              "dataset": "vendors",
+              "query": {
+                "where": [
+                  {
+                    "field": "kind",
+                    "op": "eq",
+                    "value": "vendor"
+                  }
+                ]
+              },
+              "metric": {
+                "fn": "count"
+              },
+              "format": "number"
+            },
+            {
+              "label": "With an executed contract (by file name)",
+              "dataset": "vendors",
+              "query": {
+                "where": [
+                  {
+                    "field": "kind",
+                    "op": "eq",
+                    "value": "vendor"
+                  },
+                  {
+                    "field": "has_executed_paper",
+                    "op": "eq",
+                    "value": "Yes"
+                  }
+                ]
+              },
+              "metric": {
+                "fn": "count"
+              },
+              "format": "number"
+            },
+            {
+              "label": "With a brief",
+              "dataset": "briefs",
+              "metric": {
+                "fn": "count"
+              },
+              "format": "number"
+            },
+            {
+              "label": "Briefs with newer files behind them",
+              "dataset": "briefs",
+              "query": {
+                "where": [
+                  {
+                    "field": "files_newer_than_brief",
+                    "op": "gt",
+                    "value": 0
+                  }
+                ]
+              },
+              "metric": {
+                "fn": "count"
+              },
+              "format": "number",
+              "severity": [
+                {
+                  "gte": 1,
+                  "level": "warning"
+                }
+              ],
+              "sub": "refresh the brief for these folders"
+            },
+            {
+              "label": "Contract-matrix titles",
+              "dataset": "matrix.titles",
+              "query": {
+                "where": [
+                  {
+                    "field": "third_party",
+                    "op": "ne",
+                    "value": "Yes"
+                  }
+                ]
+              },
+              "metric": {
+                "fn": "count"
+              },
+              "format": "number"
+            },
+            {
+              "label": "Empty or junk folders",
+              "dataset": "vendors",
+              "query": {
+                "any": [
+                  {
+                    "field": "is_empty",
+                    "op": "truthy"
+                  },
+                  {
+                    "field": "kind",
+                    "op": "eq",
+                    "value": "junk"
+                  }
+                ]
+              },
+              "metric": {
+                "fn": "count"
+              },
+              "format": "number",
+              "sub": "safe to clean up"
+            }
+          ]
+        },
+        {
+          "id": "paper_briefs",
+          "type": "table",
+          "title": "Briefs",
+          "description": "Click a row, then View brief.",
+          "width": 12,
+          "dataset": "briefs",
+          "query": {
+            "sort": [
+              {
+                "field": "current_term_end",
+                "dir": "asc"
+              }
+            ]
+          },
+          "columns": [
+            {
+              "field": "vendor",
+              "label": "Vendor"
+            },
+            {
+              "field": "header_title",
+              "label": "Title"
+            },
+            {
+              "field": "mode",
+              "label": "Mode",
+              "type": "badge"
+            },
+            {
+              "field": "as_of",
+              "label": "Brief as of",
+              "type": "date"
+            },
+            {
+              "field": "current_term_end",
+              "label": "Current term end",
+              "type": "date"
+            },
+            {
+              "field": "tracker_notice_by",
+              "label": "Notice by",
+              "type": "date"
+            },
+            {
+              "field": "auto_renew",
+              "label": "Auto-renew",
+              "type": "badge"
+            },
+            {
+              "field": "tracker_fy_dollars",
+              "label": "FY $",
+              "type": "money"
+            },
+            {
+              "field": "next_action",
+              "label": "Next action",
+              "wrap": true
+            },
+            {
+              "field": "files_newer_than_brief",
+              "label": "Newer files",
+              "type": "number"
+            }
+          ],
+          "page_size": 12,
+          "quick_filter": false
+        },
+        {
+          "id": "paper_evidence",
+          "type": "bars",
+          "title": "Matrix instruments by vendor and status",
+          "width": 6,
+          "dataset": "matrix.agreements",
+          "group_by": "vendor",
+          "aggregate": {
+            "fn": "count"
+          },
+          "stack_by": "status",
+          "sort": "value",
+          "value_format": "number",
+          "top": 12
+        },
+        {
+          "id": "paper_sweep_gaps",
+          "type": "table",
+          "title": "Notice sweep: rows the contracts did not settle",
+          "width": 12,
+          "dataset": "sweep.open_gaps",
+          "columns": [
+            {
+              "field": "Title",
+              "label": "Title"
+            },
+            {
+              "field": "End Date (tracker)",
+              "label": "End date",
+              "type": "date"
+            },
+            {
+              "field": "What the folder shows",
+              "label": "What the folder shows",
+              "wrap": true
+            },
+            {
+              "field": "Source",
+              "label": "Source",
+              "wrap": true
+            },
+            {
+              "field": "Why left as is",
+              "label": "Why left as is",
+              "wrap": true
+            }
+          ],
+          "page_size": 12,
+          "quick_filter": false
+        },
+        {
+          "id": "paper_matrix_titles",
+          "type": "table",
+          "title": "Contract-matrix titles: status",
+          "width": 6,
+          "dataset": "matrix.titles",
+          "query": {
+            "where": [
+              {
+                "field": "third_party",
+                "op": "ne",
+                "value": "Yes"
+              }
+            ],
+            "sort": [
+              {
+                "field": "term_end",
+                "dir": "asc"
+              }
+            ]
+          },
+          "columns": [
+            {
+              "field": "vendor",
+              "label": "Vendor"
+            },
+            {
+              "field": "title",
+              "label": "Title"
+            },
+            {
+              "field": "term_end",
+              "label": "Term end",
+              "type": "date"
+            },
+            {
+              "field": "status_drift",
+              "label": "Status drift",
+              "type": "badge"
+            },
+            {
+              "field": "open_gap_count",
+              "label": "Gaps",
+              "type": "number"
+            },
+            {
+              "field": "protection_count",
+              "label": "Protections",
+              "type": "number"
+            },
+            {
+              "field": "risk_count",
+              "label": "Risks",
+              "type": "number"
+            },
+            {
+              "field": "run_as_of",
+              "label": "Read on",
+              "type": "date"
+            }
+          ],
+          "row_click": {
+            "view": "title",
+            "param": "entity",
+            "field": "entity_id"
+          },
+          "page_size": 25,
+          "quick_filter": false
+        },
+        {
+          "id": "paper_folders",
+          "type": "table",
+          "title": "Vendor folders",
+          "description": "Click a row to open the folder or see its linked title.",
+          "width": 12,
+          "dataset": "vendors",
+          "query": {
+            "sort": [
+              {
+                "field": "newest_mtime",
+                "dir": "desc"
+              }
+            ]
+          },
+          "columns": [
+            {
+              "field": "folder",
+              "label": "Folder"
+            },
+            {
+              "field": "kind",
+              "label": "Kind",
+              "type": "badge"
+            },
+            {
+              "field": "file_count",
+              "label": "Files",
+              "type": "number"
+            },
+            {
+              "field": "newest_mtime",
+              "label": "Newest file",
+              "type": "date"
+            },
+            {
+              "field": "has_executed_paper",
+              "label": "Executed contract",
+              "type": "badge"
+            },
+            {
+              "field": "has_brief",
+              "label": "Brief",
+              "type": "badge"
+            },
+            {
+              "field": "brief_as_of",
+              "label": "Brief as of",
+              "type": "date"
+            },
+            {
+              "field": "files_newer_than_brief",
+              "label": "Newer than brief",
+              "type": "number"
+            },
+            {
+              "field": "email_count",
+              "label": "Emails",
+              "type": "number"
+            },
+            {
+              "field": "duplicate_group",
+              "label": "Duplicate of"
+            },
+            {
+              "field": "entity_ids",
+              "label": "Linked titles",
+              "type": "list"
+            }
+          ],
+          "page_size": 40,
+          "quick_filter": true
+        }
+      ],
+      "icon": "📜",
+      "accent": "c5"
+    },
+    {
+      "id": "register",
+      "title": "Register",
+      "description": "All dated obligations and open gaps",
+      "filters": [
+        {
+          "id": "type",
+          "label": "Type",
+          "type": "select",
+          "dataset": "events",
+          "field": "type",
+          "datasets": [
+            "events"
+          ]
+        },
+        {
+          "id": "source_label",
+          "label": "Source",
+          "type": "select",
+          "dataset": "events",
+          "field": "source_label",
+          "datasets": [
+            "events"
+          ]
+        },
+        {
+          "id": "days",
+          "label": "When",
+          "type": "days",
+          "dataset": "events",
+          "field": "date",
+          "datasets": [
+            "events"
+          ]
+        },
+        {
+          "id": "q",
+          "label": "Search",
+          "type": "search",
+          "dataset": "events",
+          "field": "label",
+          "fields": [
+            "label",
+            "vendor",
+            "entity_name",
+            "type"
+          ],
+          "datasets": [
+            "events"
+          ]
+        }
+      ],
+      "widgets": [
+        {
+          "id": "reg_calendar",
+          "type": "calendar",
+          "title": "Calendar",
+          "width": 12,
+          "dataset": "events",
+          "date_field": "date",
+          "label_field": "label",
+          "sublabel_field": "type",
+          "months": 3,
+          "hide_handled": true,
+          "query": {
+            "where": [
+              {
+                "field": "status",
+                "op": "not_in",
+                "value": [
+                  "Done"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "reg_events",
+          "type": "table",
+          "title": "Deadlines register",
+          "width": 12,
+          "dataset": "events",
+          "query": {
+            "sort": [
+              {
+                "field": "date",
+                "dir": "asc"
+              }
+            ]
+          },
+          "columns": [
+            {
+              "field": "date",
+              "label": "Date",
+              "type": "date"
+            },
+            {
+              "field": "type",
+              "label": "Type"
+            },
+            {
+              "field": "label",
+              "label": "Item",
+              "wrap": true
+            },
+            {
+              "field": "vendor",
+              "label": "Vendor"
+            },
+            {
+              "field": "amount",
+              "label": "Amount",
+              "type": "money",
+              "compact": true
+            },
+            {
+              "field": "status",
+              "label": "Status",
+              "type": "badge"
+            },
+            {
+              "field": "source_label",
+              "label": "Source"
+            },
+            {
+              "field": "as_of",
+              "label": "Source as of",
+              "type": "date"
+            },
+            {
+              "field": "evidence",
+              "label": "Evidence",
+              "type": "badge"
+            },
+            {
+              "field": "ann_handled",
+              "label": "Confirmed",
+              "type": "badge"
+            }
+          ],
+          "page_size": 40,
+          "quick_filter": false,
+          "highlight_field": "date",
+          "hide_handled": false
+        },
+        {
+          "id": "reg_matrix_gaps",
+          "type": "table",
+          "title": "Open gaps from the contract matrix",
+          "width": 6,
+          "dataset": "matrix.open_gaps",
+          "query": {
+            "where": [
+              {
+                "field": "closed_run",
+                "op": "is_null"
+              }
+            ],
+            "sort": [
+              {
+                "field": "vendor",
+                "dir": "asc"
+              }
+            ]
+          },
+          "columns": [
+            {
+              "field": "vendor",
+              "label": "Vendor"
+            },
+            {
+              "field": "gap",
+              "label": "Gap",
+              "wrap": true
+            },
+            {
+              "field": "where_to_look",
+              "label": "Look in"
+            }
+          ],
+          "page_size": 20,
+          "quick_filter": true
+        },
+        {
+          "id": "reg_knowledge_gaps",
+          "type": "table",
+          "title": "Practice-level gaps from the knowledge notes",
+          "width": 6,
+          "dataset": "knowledge.gaps",
+          "columns": [
+            {
+              "field": "gap_id",
+              "label": "Gap id"
+            },
+            {
+              "field": "label",
+              "label": "Label"
+            },
+            {
+              "field": "text",
+              "label": "Gap",
+              "wrap": true
+            },
+            {
+              "field": "title",
+              "label": "Title"
+            }
+          ],
+          "page_size": 20,
+          "quick_filter": false
+        }
+      ],
+      "icon": "🗓️",
+      "accent": "c6"
+    },
+    {
+      "id": "seats",
+      "title": "AI assistant seats",
+      "description": "Seats and spend, from the Microsoft Entra group export (no names or user ids)",
+      "filters": [],
+      "widgets": [
+        {
+          "id": "seats_live",
+          "type": "seatlive",
+          "title": "AI assistant seats and spend",
+          "width": 12,
+          "dataset": "ai_seats",
+          "description": "Every member of the seat groups is a billed seat. Rates, the term and the purchase order figures come from seat_cost in dashboard.json."
+        },
+        {
+          "id": "seats_docs",
+          "type": "table",
+          "title": "Contract and requisition documents",
+          "width": 12,
+          "dataset": "vendors.files",
+          "query": {
+            "where": [
+              {
+                "field": "folder",
+                "op": "eq",
+                "value": "Ostrava AI"
+              }
+            ],
+            "sort": [
+              {
+                "field": "name",
+                "dir": "asc"
+              }
+            ]
+          },
+          "columns": [
+            {
+              "field": "name",
+              "label": "Document",
+              "wrap": true
+            },
+            {
+              "field": "ext",
+              "label": "Type"
+            },
+            {
+              "field": "mtime",
+              "label": "Saved",
+              "type": "date"
+            },
+            {
+              "field": "looks_executed",
+              "label": "Executed",
+              "type": "badge"
+            }
+          ],
+          "page_size": 10,
+          "quick_filter": false
+        }
+      ],
+      "icon": "✨",
+      "accent": "c2"
+    },
+    {
+      "id": "updates",
+      "title": "Tracker updates",
+      "icon": "🔄",
+      "description": "Bring in a ServiceNow export, approve drastic changes and new titles, and see what was written to the tracker",
+      "widgets": [
+        {
+          "id": "updates_sync",
+          "type": "trackersync",
+          "title": "ServiceNow export and tracker updates",
+          "width": 12
+        },
+        {
+          "id": "updates_edit",
+          "type": "trackeredit",
+          "title": "Edit the tracker",
+          "width": 12,
+          "dataset": "renewals",
+          "description": "Change Start, End, Previous $ or {FY} $ here; Save writes it to the tracker workbook."
+        }
+      ]
+    },
+    {
+      "id": "hygiene",
+      "title": "Hygiene",
+      "description": "Record problems to fix, by severity",
+      "filters": [
+        {
+          "id": "severity",
+          "label": "Severity",
+          "type": "select",
+          "dataset": "quality",
+          "field": "severity",
+          "datasets": [
+            "quality"
+          ]
+        },
+        {
+          "id": "category",
+          "label": "Category",
+          "type": "select",
+          "dataset": "quality",
+          "field": "category",
+          "datasets": [
+            "quality"
+          ]
+        },
+        {
+          "id": "dataset",
+          "label": "Dataset",
+          "type": "select",
+          "dataset": "quality",
+          "field": "dataset",
+          "datasets": [
+            "quality"
+          ]
+        }
+      ],
+      "widgets": [
+        {
+          "id": "hyg_kpis",
+          "type": "kpi",
+          "title": "Findings",
+          "width": 12,
+          "tiles": [
+            {
+              "label": "High",
+              "dataset": "quality",
+              "query": {
+                "where": [
+                  {
+                    "field": "severity",
+                    "op": "eq",
+                    "value": "high"
+                  }
+                ]
+              },
+              "metric": {
+                "fn": "count"
+              },
+              "format": "number",
+              "severity": [
+                {
+                  "gte": 1,
+                  "level": "critical"
+                }
+              ]
+            },
+            {
+              "label": "Medium",
+              "dataset": "quality",
+              "query": {
+                "where": [
+                  {
+                    "field": "severity",
+                    "op": "eq",
+                    "value": "medium"
+                  }
+                ]
+              },
+              "metric": {
+                "fn": "count"
+              },
+              "format": "number",
+              "severity": [
+                {
+                  "gte": 1,
+                  "level": "warning"
+                }
+              ]
+            },
+            {
+              "label": "Low",
+              "dataset": "quality",
+              "query": {
+                "where": [
+                  {
+                    "field": "severity",
+                    "op": "eq",
+                    "value": "low"
+                  }
+                ]
+              },
+              "metric": {
+                "fn": "count"
+              },
+              "format": "number"
+            },
+            {
+              "label": "Categories",
+              "dataset": "quality",
+              "metric": {
+                "fn": "distinct",
+                "field": "category"
+              },
+              "format": "number"
+            }
+          ]
+        },
+        {
+          "id": "hyg_servicenow",
+          "type": "kpi",
+          "title": "ServiceNow contract records",
+          "width": 12,
+          "tiles": [
+            {
+              "label": "Contracts",
+              "dataset": "sn",
+              "metric": {
+                "fn": "count"
+              },
+              "format": "number"
+            },
+            {
+              "label": "In Effect",
+              "dataset": "sn",
+              "query": {
+                "where": [
+                  {
+                    "field": "state_now",
+                    "op": "eq",
+                    "value": "In Effect"
+                  }
+                ]
+              },
+              "metric": {
+                "fn": "count"
+              },
+              "format": "number"
+            },
+            {
+              "label": "In Effect but already ended",
+              "dataset": "sn",
+              "query": {
+                "where": [
+                  {
+                    "field": "state_now",
+                    "op": "startswith",
+                    "value": "Ended"
+                  }
+                ]
+              },
+              "metric": {
+                "fn": "count"
+              },
+              "format": "number",
+              "severity": [
+                {
+                  "gte": 1,
+                  "level": "serious"
+                }
+              ],
+              "sub": "the export predates these end dates"
+            },
+            {
+              "label": "Expiring within 90 days",
+              "dataset": "sn",
+              "query": {
+                "where": [
+                  {
+                    "field": "state_now",
+                    "op": "eq",
+                    "value": "In Effect"
+                  },
+                  {
+                    "field": "ends",
+                    "op": "within_days",
+                    "value": [
+                      0,
+                      90
+                    ]
+                  }
+                ]
+              },
+              "metric": {
+                "fn": "count"
+              },
+              "format": "number",
+              "severity": [
+                {
+                  "gte": 1,
+                  "level": "warning"
+                }
+              ]
+            },
+            {
+              "label": "Duplicate contract numbers",
+              "dataset": "sn",
+              "query": {
+                "where": [
+                  {
+                    "field": "duplicate_number",
+                    "op": "eq",
+                    "value": "Yes"
+                  }
+                ]
+              },
+              "metric": {
+                "fn": "distinct",
+                "field": "number"
+              },
+              "format": "number",
+              "severity": [
+                {
+                  "gte": 1,
+                  "level": "serious"
+                }
+              ]
+            },
+            {
+              "label": "Blank vendor",
+              "dataset": "sn",
+              "query": {
+                "where": [
+                  {
+                    "field": "vendor_blank",
+                    "op": "eq",
+                    "value": "Yes"
+                  }
+                ]
+              },
+              "metric": {
+                "fn": "count"
+              },
+              "format": "number",
+              "severity": [
+                {
+                  "gte": 1,
+                  "level": "warning"
+                }
+              ]
+            }
+          ],
+          "description": "From the ServiceNow contract export"
+        },
+        {
+          "id": "hyg_by_category",
+          "type": "bars",
+          "title": "Findings by category and severity",
+          "width": 12,
+          "dataset": "quality",
+          "group_by": "category",
+          "aggregate": {
+            "fn": "count"
+          },
+          "stack_by": "severity",
+          "stack_order": [
+            "high",
+            "medium",
+            "low"
+          ],
+          "stack_colors": {
+            "high": "s-critical",
+            "medium": "s-warning",
+            "low": "s-neutral"
+          },
+          "sort": "value",
+          "value_format": "number",
+          "top": 20,
+          "click": {
+            "filter": "category"
+          }
+        },
+        {
+          "id": "hyg_table",
+          "type": "table",
+          "title": "All findings",
+          "width": 12,
+          "dataset": "quality",
+          "query": {
+            "derive": {
+              "sev_rank": {
+                "fn": "map",
+                "field": "severity",
+                "values": {
+                  "high": 1,
+                  "medium": 2,
+                  "low": 3
+                },
+                "default": 9
+              }
+            },
+            "sort": [
+              {
+                "field": "sev_rank",
+                "dir": "asc"
+              },
+              {
+                "field": "category",
+                "dir": "asc"
+              }
+            ]
+          },
+          "columns": [
+            {
+              "field": "severity",
+              "label": "Severity",
+              "type": "badge",
+              "map": {
+                "high": "b-critical",
+                "medium": "b-warning",
+                "low": "b-neutral"
+              }
+            },
+            {
+              "field": "category",
+              "label": "Category"
+            },
+            {
+              "field": "entity_name",
+              "label": "Title"
+            },
+            {
+              "field": "message",
+              "label": "Finding",
+              "wrap": true
+            },
+            {
+              "field": "action",
+              "label": "What to do",
+              "wrap": true
+            },
+            {
+              "field": "dataset",
+              "label": "Dataset"
+            },
+            {
+              "field": "as_of",
+              "label": "Source as of",
+              "type": "date"
+            }
+          ],
+          "page_size": 40,
+          "quick_filter": true,
+          "fit_width": true
+        }
+      ],
+      "icon": "🧹",
+      "accent": "c8"
+    }
+  ]
+}

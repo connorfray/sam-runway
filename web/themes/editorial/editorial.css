@@ -1,0 +1,566 @@
+/* SAM Runway, Editorial style.
+   A business-newspaper look: warm salmon paper, ink-black type, serif headlines and figures, hairline rules in place
+   of card shadows, a strong double rule under the masthead, letter-spaced kickers, and a restrained claret accent.
+   Every rule is scoped to :root[data-style="editorial"], so Classic, Vivid, Pixel and Blueprint are untouched.
+
+   What changes: the role tokens (validated palette, see palette.md beside this file), type, rules and radii.
+   What does not change: the meaning of any color. Status keeps the app's fixed steps and always ships with a glyph
+   and a word; categorical slots follow the entity in fixed order; text never wears a series or accent color (the
+   claret accent only draws rules and small blocks).
+   Light ("day edition") by default; dark ("night edition") for [data-theme="dark"] and for the OS setting unless
+   the viewer stamped light. Local font stacks only: no web fonts, no external URLs. */
+
+/* ------------------------------------------------------------------ tokens: light (day edition) */
+:root[data-style="editorial"] {
+  color-scheme: light;
+  --page: #fcefe3;
+  --surface-1: #fff8f2;
+  --surface-2: #f4e1d1;
+  --text-primary: #1d1917;
+  --text-secondary: #4b423c;
+  --text-muted: #665a50;
+  --grid: #ebd8c8;
+  --baseline: #c6ad99;
+  --ring: rgba(29, 25, 23, 0.16);
+  --ring-strong: rgba(29, 25, 23, 0.42);
+  --shadow: 0 1px 0 rgba(29, 25, 23, 0.10), 0 8px 24px rgba(29, 25, 23, 0.14);
+  --series-1: #3956ae;       /* oxford blue */
+  --series-2: #981238;       /* claret */
+  --series-3: #8c69dd;       /* violet */
+  --series-4: #942578;       /* plum rose */
+  --series-5: #a7850e;       /* ochre */
+  --series-6: #1296d6;       /* sky */
+  --series-7: #436804;       /* olive */
+  --series-8: #1094a0;       /* teal */
+  --req: var(--series-3);   /* REQ in Progress: this theme's violet */
+  --series-other: #b9a493;
+  --seq-100: #ceecf7;        /* petrol ramp (OKLCH hue 222), light to dark */
+  --seq-250: #6ab7d1;
+  --seq-450: #2184a0;
+  --seq-600: #0f5062;
+  --status-good: #0ca30c;    /* the app's fixed status steps, unchanged */
+  --status-warning: #fab219;
+  --status-serious: #ec835a;
+  --status-critical: #d03b3b;
+  --status-neutral: #7a6d63;
+  --success-text: #1d6b2a;
+  --focus: #0b5d66;
+
+  /* Editorial additions */
+  --ed-serif: "Iowan Old Style", "Charter", "Bitstream Charter", Georgia, "Times New Roman", serif;
+  --ed-figures: "Iowan Old Style", "Charter", Cambria, "Palatino Linotype", Georgia, "Times New Roman", serif;
+  --ed-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --ed-rule: #1d1917;                       /* ink rules: masthead, section heads, table heads */
+  --ed-hair: rgba(29, 25, 23, 0.18);        /* hairline frame of a panel */
+  --ed-accent: #981238;                     /* claret: rules and small blocks only, never text */
+  --ed-link: #0b5d66;                       /* deep teal link ink */
+  --ed-critical-ink: #a8192e;               /* error text (status-critical is a mark color) */
+  --ed-chip-ink: #1d1917;                   /* glyph ink on light status chips, same in both modes */
+  --ed-scrim: rgba(29, 25, 23, 0.35);
+  --ed-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%231d1917' stroke-width='1.4'/%3E%3C/svg%3E");
+}
+
+/* ------------------------------------------------------------------ tokens: dark (OS setting, unless stamped light) */
+@media (prefers-color-scheme: dark) {
+  :root[data-style="editorial"]:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #181513;
+    --surface-1: #221e1b;
+    --surface-2: #2d2824;
+    --text-primary: #f6eadc;
+    --text-secondary: #d9c9b8;
+    --text-muted: #b2a292;
+    --grid: #38322d;
+    --baseline: #5a5048;
+    --ring: rgba(246, 234, 220, 0.16);
+    --ring-strong: rgba(246, 234, 220, 0.40);
+    --shadow: 0 1px 0 rgba(0, 0, 0, 0.4), 0 10px 28px rgba(0, 0, 0, 0.55);
+    --series-1: #3368d0;
+    --series-2: #da6881;
+    --series-3: #9b79ee;
+    --series-4: #b04b80;
+    --series-5: #b68a36;
+    --series-6: #1090cd;
+    --series-7: #6b7f09;
+    --series-8: #14a6ac;
+    --series-other: #5e544c;
+    --seq-100: #083c4a;
+    --seq-250: #17647a;
+    --seq-450: #2a9aba;
+    --seq-600: #88d0e9;
+    --status-neutral: #998a7c;
+    --success-text: #5cc96f;
+    --focus: #7fd0d6;
+    --ed-rule: #f6eadc;
+    --ed-hair: rgba(246, 234, 220, 0.16);
+    --ed-accent: #da6881;
+    --ed-link: #7fd0d6;
+    --ed-critical-ink: #ff9a9a;
+    --ed-scrim: rgba(0, 0, 0, 0.55);
+    --ed-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23f6eadc' stroke-width='1.4'/%3E%3C/svg%3E");
+  }
+}
+
+/* ------------------------------------------------------------------ tokens: dark (explicit toggle) */
+:root[data-style="editorial"][data-theme="dark"] {
+  color-scheme: dark;
+  --page: #181513;
+  --surface-1: #221e1b;
+  --surface-2: #2d2824;
+  --text-primary: #f6eadc;
+  --text-secondary: #d9c9b8;
+  --text-muted: #b2a292;
+  --grid: #38322d;
+  --baseline: #5a5048;
+  --ring: rgba(246, 234, 220, 0.16);
+  --ring-strong: rgba(246, 234, 220, 0.40);
+  --shadow: 0 1px 0 rgba(0, 0, 0, 0.4), 0 10px 28px rgba(0, 0, 0, 0.55);
+  --series-1: #3368d0;
+  --series-2: #da6881;
+  --series-3: #9b79ee;
+  --series-4: #b04b80;
+  --series-5: #b68a36;
+  --series-6: #1090cd;
+  --series-7: #6b7f09;
+  --series-8: #14a6ac;
+  --series-other: #5e544c;
+  --seq-100: #083c4a;
+  --seq-250: #17647a;
+  --seq-450: #2a9aba;
+  --seq-600: #88d0e9;
+  --status-neutral: #998a7c;
+  --success-text: #5cc96f;
+  --focus: #7fd0d6;
+  --ed-rule: #f6eadc;
+  --ed-hair: rgba(246, 234, 220, 0.16);
+  --ed-accent: #da6881;
+  --ed-link: #7fd0d6;
+  --ed-critical-ink: #ff9a9a;
+  --ed-scrim: rgba(0, 0, 0, 0.55);
+  --ed-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23f6eadc' stroke-width='1.4'/%3E%3C/svg%3E");
+}
+
+/* ------------------------------------------------------------------ base */
+:root[data-style="editorial"] body {
+  background: var(--page);
+  font-family: var(--ed-sans);
+}
+/* :where() keeps this at element specificity, so .nav a, .alertbar a and widget link rules still win */
+:where(:root[data-style="editorial"]) a { color: var(--ed-link); text-underline-offset: 2px; }
+:root[data-style="editorial"] :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+:root[data-style="editorial"] .werror,
+:root[data-style="editorial"] .modal .mfoot .err,
+:root[data-style="editorial"] .alertbar b,
+:root[data-style="editorial"] .btn.danger { color: var(--ed-critical-ink); }
+:root[data-style="editorial"] .alertbar { border-bottom: 1px solid var(--ed-rule); }
+
+/* ------------------------------------------------------------------ masthead */
+:root[data-style="editorial"] .topbar {
+  background: var(--page);
+  padding-top: 14px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid var(--ed-rule);
+  /* the second, thin line of the double rule */
+  box-shadow: 0 3px 0 0 var(--page), 0 4px 0 0 var(--ed-rule);
+}
+:root[data-style="editorial"] .brand { flex-direction: column; align-items: flex-start; gap: 4px; }
+:root[data-style="editorial"] .brand h1 {
+  font-family: var(--ed-serif);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+:root[data-style="editorial"] .brand .sub {
+  color: var(--text-secondary);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+:root[data-style="editorial"] .search::before { top: 5px; color: var(--text-secondary); }
+:root[data-style="editorial"] .search input {
+  width: 230px;
+  border: 1px solid var(--ring-strong);
+  border-radius: 2px;
+  background: var(--surface-1);
+}
+:root[data-style="editorial"] .search input::placeholder { color: var(--text-muted); opacity: 1; }
+:root[data-style="editorial"] .search-results { border: 1px solid var(--ed-rule); border-radius: 0; }
+:root[data-style="editorial"] .search-results .hit b { font-family: var(--ed-serif); font-size: 13.5px; }
+
+/* buttons: squared, hairline, ink fill when active or primary */
+:root[data-style="editorial"] .btn {
+  border: 1px solid var(--ring-strong);
+  border-radius: 2px;
+  background: var(--surface-1);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+:root[data-style="editorial"] .btn:hover { background: var(--surface-2); border-color: var(--ed-rule); }
+:root[data-style="editorial"] .btn.small { border-radius: 2px; }
+:root[data-style="editorial"] .btn.ghost { border-color: transparent; background: transparent; }
+:root[data-style="editorial"] .btn.ghost:hover { border-color: var(--ring-strong); }
+:root[data-style="editorial"] .btn.primary,
+:root[data-style="editorial"] .btn.active { background: var(--text-primary); border-color: var(--text-primary); color: var(--page); }
+:root[data-style="editorial"] .btn.primary:hover { filter: none; background: var(--text-secondary); color: var(--page); }
+
+:root[data-style="editorial"] .topbar select.style-pick {
+  -webkit-appearance: none;
+  appearance: none;
+  padding: 5px 28px 5px 11px;
+  border: 1px solid var(--ring-strong);
+  border-radius: 2px;
+  background-color: var(--surface-1);
+  background-image: var(--ed-caret);
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 10px 6px;
+  color: var(--text-primary);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+}
+:root[data-style="editorial"] .topbar select.style-pick:hover { border-color: var(--ed-rule); }
+:root[data-style="editorial"] .topbar select.style-pick option { background: var(--surface-1); color: var(--text-primary); }
+
+/* freshness strip (when shown): squared tags on the paper */
+:root[data-style="editorial"] .freshbar { background: var(--page); border-bottom: 1px solid var(--ed-hair); }
+:root[data-style="editorial"] .freshbar .lbl { font-size: 10.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); }
+:root[data-style="editorial"] .chip { border-radius: 2px; border-color: var(--ring); background: var(--surface-1); }
+:root[data-style="editorial"] .chip .dot { border-radius: 1px; }
+/* the base sheet resets the chip's button with "all: unset", which drops its focus ring; draw it on the tag */
+:root[data-style="editorial"] .chip:has(button:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+@supports not selector(:has(*)) {
+  :root[data-style="editorial"] .chip button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+}
+
+/* ------------------------------------------------------------------ section tabs */
+:root[data-style="editorial"] .nav {
+  gap: 0;
+  margin-top: 4px;
+  padding-top: 2px;
+  background: var(--page);
+  border-bottom: 1px solid var(--ed-rule);
+}
+:root[data-style="editorial"] .nav a {
+  position: relative;
+  padding: 9px 13px 8px;
+  border-bottom: 0;
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+/* hairline separators between sections, as on a newspaper's section bar */
+:root[data-style="editorial"] .nav a + a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 11px;
+  bottom: 10px;
+  border-left: 1px solid var(--ed-hair);
+}
+:root[data-style="editorial"] .nav a.settings::before { display: none; }
+:root[data-style="editorial"] .nav a:hover { color: var(--text-primary); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+:root[data-style="editorial"] .nav a.active { color: var(--text-primary); font-weight: 700; }
+:root[data-style="editorial"] .nav a.active::after {
+  content: "";
+  position: absolute;
+  left: 13px;
+  right: 13px;
+  bottom: -1px;
+  height: 4px;
+  background: var(--ed-accent);
+}
+:root[data-style="editorial"] .nav a.active:hover { text-decoration: none; }
+
+/* ------------------------------------------------------------------ view header: a section front */
+:root[data-style="editorial"] main { padding-top: 18px; }
+:root[data-style="editorial"] .view-head {
+  align-items: baseline;
+  gap: 6px 16px;
+  margin: 0 0 16px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--ed-rule);
+}
+:root[data-style="editorial"] .view-head h2 {
+  font-family: var(--ed-serif);
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+:root[data-style="editorial"] .view-head .desc {
+  color: var(--text-secondary);
+  font-family: var(--ed-serif);
+  font-size: 15px;
+  font-style: italic;
+}
+
+/* filters and customize bar: a ruled strip, not a box */
+:root[data-style="editorial"] .filters {
+  padding: 8px 0;
+  margin-top: -8px;
+  border: 0;
+  border-bottom: 1px solid var(--ed-hair);
+  border-radius: 0;
+  background: transparent;
+}
+:root[data-style="editorial"] .filters label { font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+:root[data-style="editorial"] .filters select,
+:root[data-style="editorial"] .filters input,
+:root[data-style="editorial"] .tabletools input,
+:root[data-style="editorial"] .ann textarea,
+:root[data-style="editorial"] .ann input,
+:root[data-style="editorial"] .ann select,
+:root[data-style="editorial"] .settings input[type="number"],
+:root[data-style="editorial"] .settings input[type="text"],
+:root[data-style="editorial"] .modal textarea {
+  border-radius: 2px;
+  background: var(--surface-1);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+:root[data-style="editorial"] .custbar { border-radius: 0; border: 1px solid var(--ed-rule); background: var(--surface-1); }
+
+/* ------------------------------------------------------------------ panels: a hairline frame under an ink rule */
+:root[data-style="editorial"] .grid { gap: 18px; }
+:root[data-style="editorial"] .widget,
+:root[data-style="editorial"] .settings .card {
+  padding: 12px 16px 12px;
+  border: 1px solid var(--ed-hair);
+  border-top: 2px solid var(--ed-rule);
+  border-radius: 0;
+  background: var(--surface-1);
+  box-shadow: none;
+}
+:root[data-style="editorial"] .whead { margin-bottom: 10px; gap: 2px 10px; }
+:root[data-style="editorial"] .whead h3,
+:root[data-style="editorial"] .settings h3 {
+  font-family: var(--ed-serif);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  line-height: 1.25;
+}
+:root[data-style="editorial"] .whead .wdesc { color: var(--text-muted); font-size: 12px; }
+:root[data-style="editorial"] .wfoot { padding-top: 7px; border-top: 1px solid var(--grid); }
+:root[data-style="editorial"] .dsec h4 { color: var(--text-secondary); letter-spacing: 0.1em; }
+
+/* ------------------------------------------------------------------ KPI figures: a ruled column per number */
+:root[data-style="editorial"] .kpis { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px 18px; }
+:root[data-style="editorial"] .kpis .tile {
+  padding: 8px 6px 6px;
+  border: 0;
+  border-top: 1px solid var(--ed-rule);
+  border-radius: 0;
+  background: transparent;
+}
+:root[data-style="editorial"] .kpis .tile.link:hover { background: var(--surface-2); }
+:root[data-style="editorial"] .kpis .tile .label {
+  margin-bottom: 4px;
+  color: var(--text-secondary);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+:root[data-style="editorial"] .kpis .tile .value {
+  font-family: var(--ed-figures);
+  font-size: 30px;
+  font-weight: 700;
+  font-variant-numeric: lining-nums proportional-nums;
+  letter-spacing: -0.01em;
+  line-height: 1.12;
+}
+:root[data-style="editorial"] .kpis .tile .value.sm { font-size: 21px; }
+:root[data-style="editorial"] .kpis .tile.hero .value { font-size: 42px; }
+:root[data-style="editorial"] .kpis .tile .sub { margin-top: 3px; color: var(--text-muted); font-size: 11.5px; }
+
+/* the severity flag: a small square block with a glyph, one shape per level, and the word after the figure */
+:root[data-style="editorial"] .kpis .tile .flag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  margin-right: 8px;
+  vertical-align: 5px;
+  border-radius: 0;
+  font: 700 11px/1 var(--ed-sans);
+  letter-spacing: 0;
+}
+:root[data-style="editorial"] .kpis .tile.critical .flag::before { content: "!"; color: #ffffff; }
+:root[data-style="editorial"] .kpis .tile.serious .flag::before { content: "\25B2"; color: var(--ed-chip-ink); font-size: 9px; }
+:root[data-style="editorial"] .kpis .tile.warning .flag::before { content: "\25B3"; color: var(--ed-chip-ink); font-size: 10px; }
+:root[data-style="editorial"] .kpis .tile.good .flag::before { content: "\2713"; color: var(--ed-chip-ink); }
+:root[data-style="editorial"] .kpis .tile.critical .value::after,
+:root[data-style="editorial"] .kpis .tile.serious .value::after,
+:root[data-style="editorial"] .kpis .tile.warning .value::after,
+:root[data-style="editorial"] .kpis .tile.good .value::after {
+  margin-left: 8px;
+  color: var(--text-secondary);
+  font-family: var(--ed-sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  vertical-align: 5px;
+}
+:root[data-style="editorial"] .kpis .tile.critical .value::after { content: "Critical"; }
+:root[data-style="editorial"] .kpis .tile.serious .value::after { content: "Serious"; }
+:root[data-style="editorial"] .kpis .tile.warning .value::after { content: "Warning"; }
+:root[data-style="editorial"] .kpis .tile.good .value::after { content: "Good"; }
+
+/* big figures in other widgets share the serif */
+:root[data-style="editorial"] .donut-total,
+:root[data-style="editorial"] .stages-count { font-family: var(--ed-figures); font-variant-numeric: lining-nums proportional-nums; }
+
+/* ------------------------------------------------------------------ tables: the financial-page look */
+:root[data-style="editorial"] table.data th {
+  border-bottom: 1px solid var(--ed-rule);
+  background: var(--surface-1);
+  color: var(--text-secondary);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+:root[data-style="editorial"] table.data tbody tr:hover { background: var(--surface-2); }
+:root[data-style="editorial"] table.data tbody tr.selected,
+:root[data-style="editorial"] table.data tbody tr.selected:hover { background: var(--seq-100); }
+:root[data-style="editorial"] table.data tbody tr:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+:root[data-style="editorial"] .tablewrap > table.data > tbody > tr:last-child > td { border-bottom: 1px solid var(--ed-rule); }
+:root[data-style="editorial"] .badge,
+:root[data-style="editorial"] table.data .badge,
+:root[data-style="editorial"] .datecell .st,
+:root[data-style="editorial"] .stages-badge,
+:root[data-style="editorial"] .stages-max { border-radius: 2px; font-weight: 600; }
+/* tinted status badges read in primary ink inside tables too (the base "table.data .badge" rule outranks
+   ".badge.b-*" and leaves them in secondary ink); the untinted neutral badge keeps secondary ink */
+:root[data-style="editorial"] table.data .badge.b-good,
+:root[data-style="editorial"] table.data .badge.b-warning,
+:root[data-style="editorial"] table.data .badge.b-serious,
+:root[data-style="editorial"] table.data .badge.b-critical,
+:root[data-style="editorial"] table.data .badge.b-info,
+:root[data-style="editorial"] table.data .badge.b-req { color: var(--text-primary); }
+:root[data-style="editorial"] .md h1,
+:root[data-style="editorial"] .md h2,
+:root[data-style="editorial"] .md h3 { font-family: var(--ed-serif); }
+:root[data-style="editorial"] .md code,
+:root[data-style="editorial"] .md pre,
+:root[data-style="editorial"] .settings pre { border-radius: 0; }
+:root[data-style="editorial"] .md blockquote { border-left-color: var(--ed-accent); font-family: var(--ed-serif); font-style: italic; }
+
+/* ------------------------------------------------------------------ bars, legends, lists */
+:root[data-style="editorial"] .legend .sw { border-radius: 0; }
+:root[data-style="editorial"] .item { border: 0; border-top: 1px solid var(--grid); border-radius: 0; padding: 8px 4px; }
+:root[data-style="editorial"] .items .item:first-child { border-top: 1px solid var(--ed-hair); }
+:root[data-style="editorial"] .item .what b { font-family: var(--ed-serif); font-size: 13.5px; font-weight: 700; }
+:root[data-style="editorial"] .stages-card { border-radius: 0; }
+
+/* ------------------------------------------------------------------ drawer, modal, tooltip, toasts */
+:root[data-style="editorial"] .overlay,
+:root[data-style="editorial"] .modal { background: var(--ed-scrim); }
+:root[data-style="editorial"] .drawer { border-left: 1px solid var(--ed-rule); }
+:root[data-style="editorial"] .drawer .dhead { padding: 14px 18px 12px; border-bottom: 3px solid var(--ed-rule); box-shadow: 0 3px 0 0 var(--surface-1), 0 4px 0 0 var(--ed-rule); margin-bottom: 4px; }
+:root[data-style="editorial"] .drawer .dhead h3 { font-family: var(--ed-serif); font-size: 20px; font-weight: 700; line-height: 1.2; }
+:root[data-style="editorial"] .modal .box { border: 1px solid var(--ed-hair); border-top: 3px solid var(--ed-rule); border-radius: 0; }
+:root[data-style="editorial"] .modal h3 { font-family: var(--ed-serif); font-size: 19px; }
+:root[data-style="editorial"] .tooltip { border-radius: 2px; }
+:root[data-style="editorial"] .tooltip .tv { font-family: var(--ed-figures); font-variant-numeric: lining-nums; }
+:root[data-style="editorial"] .toast { border-radius: 2px; }
+:root[data-style="editorial"] .settings .problems pre { border-radius: 0; }
+
+/* ------------------------------------------------------------------ hero widget: the front-page lead
+   No box and no gradient: the lead sits on the paper between a heavy rule and a thin one, with a kicker, a large
+   serif headline, an italic standfirst, ruled figure columns, and "in brief" callouts. hero.js reads --hero-ink,
+   --hero-ink-2 and --hero-callout-*. */
+:root[data-style="editorial"] .widget.widget-hero {
+  --hero-ink: var(--text-primary);
+  --hero-ink-2: var(--text-secondary);
+  --hero-callout-bg: transparent;
+  --hero-callout-ring: transparent;
+  --hero-callout-ring-hover: transparent;
+  padding: 14px 0 16px;
+  border: 0;
+  border-top: 4px solid var(--ed-rule);
+  border-bottom: 1px solid var(--ed-rule);
+  background: transparent;
+}
+:root[data-style="editorial"] .widget-hero .hero:not(.tile) { gap: 12px; }
+:root[data-style="editorial"] .widget-hero .hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+/* the claret block before the kicker */
+:root[data-style="editorial"] .widget-hero .hero-eyebrow::before {
+  content: "";
+  flex: none;
+  width: 22px;
+  height: 4px;
+  background: var(--ed-accent);
+}
+:root[data-style="editorial"] .widget-hero .hero-title {
+  font-family: var(--ed-serif);
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.06;
+}
+:root[data-style="editorial"] .widget-hero .hero-sub {
+  margin-top: -2px;
+  color: var(--text-secondary);
+  font-family: var(--ed-serif);
+  font-size: 17px;
+  font-style: italic;
+  line-height: 1.45;
+}
+:root[data-style="editorial"] .widget-hero .hero-tiles { margin-top: 6px; }
+:root[data-style="editorial"] .widget-hero .hero-tiles .kpis .tile .value { font-size: 36px; }
+:root[data-style="editorial"] .widget-hero .hero-tiles .kpis .tile .value.sm { font-size: 22px; }
+:root[data-style="editorial"] .widget-hero .hero-callouts { gap: 6px 18px; }
+:root[data-style="editorial"] .widget-hero .hero-callout {
+  padding: 8px 4px 4px;
+  border: 0;
+  border-top: 1px solid var(--ed-hair);
+  border-radius: 0;
+}
+:root[data-style="editorial"] .widget-hero .hero-callout:hover { background: var(--surface-2); }
+:root[data-style="editorial"] .widget-hero .hero-callout:hover .hc-text { text-decoration: underline; text-underline-offset: 3px; }
+:root[data-style="editorial"] .widget-hero .hero-callout:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+:root[data-style="editorial"] .widget-hero .hero-callout .hc-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+:root[data-style="editorial"] .widget-hero .hero-callout .hc-text { font-family: var(--ed-serif); font-size: 15px; font-weight: 700; line-height: 1.35; }
+:root[data-style="editorial"] body.customize .widget.widget-hero { padding-left: 8px; padding-right: 8px; }
+
+/* ------------------------------------------------------------------ motion */
+@media (prefers-reduced-motion: reduce) {
+  :root[data-style="editorial"] *,
+  :root[data-style="editorial"] *::before,
+  :root[data-style="editorial"] *::after { transition: none !important; animation: none !important; }
+}
+
+/* ------------------------------------------------------------------ print: ink on white, rules kept */
+@media print {
+  :root[data-style="editorial"] body { background: #ffffff; }
+  :root[data-style="editorial"] .widget,
+  :root[data-style="editorial"] .widget.widget-hero { background: #ffffff; }
+  :root[data-style="editorial"] .kpis .tile .flag { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ------------------------------------------------------------------ forced colors (Windows contrast themes) */
+@media (forced-colors: active) {
+  :root[data-style="editorial"] .topbar select.style-pick { -webkit-appearance: auto; appearance: auto; background-image: none; padding-right: 8px; }
+  :root[data-style="editorial"] .nav a.active::after,
+  :root[data-style="editorial"] .widget-hero .hero-eyebrow::before { background: CanvasText; }
+}

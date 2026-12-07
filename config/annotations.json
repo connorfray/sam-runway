@@ -1,0 +1,25 @@
+{
+  "items": {
+    "r:quillstream_docs_enterprise": {
+      "note": "Demo note. Usage review under way: check active users against licensed seats before asking for the renewal quote.",
+      "next_action": "Pull the seat usage report and compare it with the licensed count",
+      "owner": "Software asset management",
+      "status": "On track"
+    },
+    "r:brightwater_erp_cloud": {
+      "note": "Demo note. Multi-year option on the table: compare the one-year and three-year quotes and confirm the price cap carries over.",
+      "next_action": "Ask the vendor for the three-year quote in writing",
+      "owner": "Procurement",
+      "status": "Waiting on vendor"
+    },
+    "r:tessaly_crm": {
+      "note": "Demo note. The sales team wants more seats at renewal; the budget owner has not confirmed the increase yet.",
+      "next_action": "Confirm the seat count with the budget owner",
+      "owner": "Software asset management",
+      "status": "Waiting on stakeholder"
+    },
+    "r:halcyon_observability": {
+      "note": "Demo note. Log volume grew faster than planned: check the overage terms before the renewal conversation."
+    }
+  }
+}

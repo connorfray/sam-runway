@@ -1,0 +1,8 @@
+# SAM Runway needs one package beyond the Python standard library (Python 3.10 or later):
+openpyxl
+
+# Optional, only for the tasks named:
+#   pytest         run the smoke tests (python -m pytest -q)
+#   fonttools      rebuild the pixel theme font (tools/pixel/font/build_font.py)
+#   pymupdf, python-docx, extract-msg, pytesseract, Pillow
+#                  the file-review pipeline (tools/file_review): reading PDF, Word and saved-email files, and OCR

@@ -1,0 +1,454 @@
+{
+  "roots": [
+    "demo"
+  ],
+  "sources": [
+    {
+      "id": "renewals",
+      "type": "renewals_sheet",
+      "label": "Renewals tracker (Excel workbook)",
+      "short": "Renewals tracker",
+      "group": "core",
+      "enabled": true,
+      "path": "demo/tracker",
+      "glob": "CURRENT*Renewals*Tracker*.xlsx",
+      "pick": "newest",
+      "stale_after_days": 21,
+      "alert_when_stale": true,
+      "options": {
+        "sheet": "Renewals"
+      },
+      "note": "Only the file named CURRENT in this folder is read (not its subfolders)."
+    },
+    {
+      "id": "sn",
+      "type": "sn_contracts",
+      "label": "ServiceNow parent contracts (contract export)",
+      "short": "ServiceNow",
+      "group": "core",
+      "enabled": true,
+      "path": "demo/servicenow",
+      "glob": "ast_contract*.csv",
+      "pick": "newest",
+      "stale_after_days": 45,
+      "options": {
+        "parents_only": true
+      }
+    },
+    {
+      "id": "sn_children",
+      "type": "sn_child_contracts",
+      "label": "ServiceNow child contracts, for spend (contract export)",
+      "short": "SN spend",
+      "group": "core",
+      "enabled": true,
+      "path": "demo/servicenow",
+      "glob": "ast_contract*.csv",
+      "pick": "newest",
+      "stale_after_days": 45
+    },
+    {
+      "id": "matrix",
+      "type": "contract_matrix",
+      "label": "Contract matrix (deep reads of vendor contract documents)",
+      "short": "Contract matrix",
+      "group": "core",
+      "enabled": true,
+      "path": "demo/contract_matrix/Contract_Matrix.xlsx",
+      "stale_after_days": 45
+    },
+    {
+      "id": "vendors",
+      "type": "vendor_folders",
+      "label": "Vendor folder library",
+      "short": "Vendor folders",
+      "group": "core",
+      "enabled": true,
+      "path": "demo/vendor_library",
+      "stale_after_days": 30,
+      "options": {
+        "junk_pattern": "^New folder( \\(\\d+\\))?$",
+        "category_folders": [
+          "Templates",
+          "RFPs"
+        ],
+        "reseller_folders": [
+          "Corvane Licensing",
+          "Meridian Stack Partners",
+          "Fennick Software Supply"
+        ],
+        "duplicate_groups": {
+          "Halcyon Grid": "Halcyon Grid",
+          "Halcyon Grid (old quotes)": "Halcyon Grid"
+        },
+        "aliases": {
+          "Quillstream": [
+            "Quillstream Docs Enterprise",
+            "Quillstream Sign",
+            "Quillstream Forms"
+          ],
+          "Brightwater Software": [
+            "Brightwater ERP Cloud",
+            "Brightwater Payroll"
+          ],
+          "Tessaly": [
+            "Tessaly CRM",
+            "Tessaly Service Hub",
+            "Tessaly Insights"
+          ],
+          "Ostrava AI": [
+            "Ostrava Assistant Enterprise"
+          ],
+          "Halcyon Grid": [
+            "Halcyon Observability",
+            "Halcyon Log Vault",
+            "Halcyon Synthetics"
+          ],
+          "Pennant Analytics": [
+            "Pennant BI Server",
+            "Pennant Viewer",
+            "Pennant Data Prep"
+          ],
+          "Voxmere": [
+            "Voxmere Meetings",
+            "Voxmere Phone",
+            "Voxmere Rooms"
+          ],
+          "Ironbark Security": [
+            "Ironbark Endpoint",
+            "Ironbark Identity Guard",
+            "Ironbark Vault"
+          ],
+          "Kestrelware": [
+            "Kestrel Backup",
+            "Kestrel Archive"
+          ],
+          "Lumenfold": [
+            "Lumenfold Design Suite"
+          ],
+          "Sablepoint": [
+            "Sablepoint HRIS",
+            "Sablepoint Learning"
+          ],
+          "Northgate Ledger": [
+            "Northgate Expense",
+            "Northgate Procure"
+          ],
+          "Cinderpath": [
+            "Cinderpath Project Boards"
+          ],
+          "Marrowstone Data": [
+            "Marrowstone Warehouse",
+            "Marrowstone Pipelines",
+            "Marrowstone Catalog"
+          ],
+          "Wrenfield Systems": [
+            "Wrenfield ITSM",
+            "Wrenfield Asset Discovery",
+            "Wrenfield Patch Manager"
+          ],
+          "Althea Health Tech": [
+            "Althea Wellness Portal"
+          ],
+          "Driftline": [
+            "Driftline Fleet Tracker"
+          ],
+          "Glasswing Labs": [
+            "Glasswing Survey"
+          ],
+          "Tamarind Cloud": [
+            "Tamarind Compute",
+            "Tamarind Object Storage"
+          ],
+          "Feldspar Legal": [
+            "Feldspar Contract Vault",
+            "Feldspar eDiscovery"
+          ],
+          "Osprey Mail": [
+            "Osprey Email Protection",
+            "Osprey Domain Shield"
+          ],
+          "Bellwether Stats": [
+            "Bellwether Statistical Desktop"
+          ],
+          "Copperleaf Works": [
+            "Copperleaf CAD"
+          ],
+          "Runehall": [
+            "Runehall Password Manager"
+          ],
+          "Saffron Desk": [
+            "Saffron Contact Center"
+          ],
+          "Tidewell": [
+            "Tidewell Marketing Automation",
+            "Tidewell Events"
+          ],
+          "Graniteview": [
+            "Graniteview Facilities Manager"
+          ],
+          "Mossgate": [
+            "Mossgate Code Hosting",
+            "Mossgate CI Minutes",
+            "Mossgate Package Registry"
+          ],
+          "Elmhurst Translate": [
+            "Elmhurst Translation Memory"
+          ],
+          "Vantor Maps": [
+            "Vantor Geospatial Platform"
+          ],
+          "Hollowell Print": [
+            "Hollowell Managed Print"
+          ],
+          "Quartzline": [
+            "Quartzline Database Enterprise"
+          ],
+          "Fernbank Learning": [
+            "Fernbank Compliance Training"
+          ],
+          "Skerry Networks": [
+            "Skerry SD-WAN",
+            "Skerry Wi-Fi Cloud"
+          ],
+          "Brindle Sign": [
+            "Brindle Digital Signage"
+          ],
+          "Aldertree": [
+            "Aldertree Knowledge Base"
+          ],
+          "Peregrine Tax": [
+            "Peregrine Sales Tax Engine"
+          ],
+          "Lowmoor": [
+            "Lowmoor Whiteboard"
+          ],
+          "Cobaltine": [
+            "Cobaltine API Gateway"
+          ],
+          "Emberwick": [
+            "Emberwick Video Hosting"
+          ],
+          "Harrowgate Risk": [
+            "Harrowgate Vendor Risk"
+          ],
+          "Linden Scheduling": [
+            "Linden Shift Planner"
+          ],
+          "Starling Notes": [
+            "Starling Transcription"
+          ],
+          "Thornbury": [
+            "Thornbury Reference Manager"
+          ],
+          "Welkin Sky": []
+        }
+      }
+    },
+    {
+      "id": "briefs",
+      "type": "vendor_briefs",
+      "label": "Vendor renewal briefs",
+      "short": "Briefs",
+      "group": "core",
+      "enabled": true,
+      "path": "demo/vendor_library",
+      "stale_after_days": 45,
+      "options": {
+        "confirm_with": [
+          "the owner"
+        ]
+      }
+    },
+    {
+      "id": "knowledge",
+      "type": "portfolio_notes",
+      "label": "Knowledge notes (portfolio and core)",
+      "short": "Knowledge notes",
+      "group": "core",
+      "enabled": true,
+      "path": "demo/notes",
+      "stale_after_days": 60,
+      "options": {
+        "portfolio": "Portfolio_Notes.md",
+        "core": "Core_Notes.md",
+        "vendor_keys": {
+          "Smaller items": null
+        },
+        "stop_words": [
+          "AI",
+          "Aldertree",
+          "Althea",
+          "Analytics",
+          "Bellwether",
+          "Brightwater",
+          "Brindle",
+          "Care",
+          "Cinderpath",
+          "Cloud",
+          "Cobaltine",
+          "Copperleaf",
+          "Corvane",
+          "Customer",
+          "Data",
+          "Desk",
+          "Driftline",
+          "Elmhurst",
+          "Emberwick",
+          "Engineering",
+          "Facilities",
+          "Feldspar",
+          "Fennick",
+          "Fernbank",
+          "Field",
+          "Finance",
+          "Glasswing",
+          "Graniteview",
+          "Grid",
+          "Group",
+          "Halcyon",
+          "Harrowgate",
+          "Health",
+          "Hollowell",
+          "Ironbark",
+          "Kestrelware",
+          "Labs",
+          "Larkfield",
+          "Learning",
+          "Ledger",
+          "Legal",
+          "Licensing",
+          "Linden",
+          "Lowmoor",
+          "Lumenfold",
+          "Mail",
+          "Maps",
+          "Marketing",
+          "Marrowstone",
+          "Meridian",
+          "Mossgate",
+          "Networks",
+          "Northgate",
+          "Notes",
+          "Operations",
+          "Osprey",
+          "Ostrava",
+          "Partners",
+          "Pennant",
+          "People",
+          "Peregrine",
+          "Print",
+          "Quartzline",
+          "Quillstream",
+          "Research",
+          "Risk",
+          "Runehall",
+          "Sablepoint",
+          "Saffron",
+          "Sales",
+          "Scheduling",
+          "Security",
+          "Sign",
+          "Skerry",
+          "Sky",
+          "Software",
+          "Stack",
+          "Starling",
+          "Stats",
+          "Supply",
+          "Systems",
+          "Tamarind",
+          "Tax",
+          "Tech",
+          "Tessaly",
+          "Thornbury",
+          "Tidewell",
+          "Translate",
+          "Vantor",
+          "Voxmere",
+          "Welkin",
+          "Works",
+          "Wrenfield"
+        ]
+      }
+    },
+    {
+      "id": "files",
+      "type": "file_review",
+      "label": "Vendor folder review (contract documents compared with the tracker)",
+      "short": "Vendor folder review",
+      "group": "core",
+      "enabled": true,
+      "path": "demo/registers",
+      "glob": "file_review_*.json",
+      "stale_after_days": 120
+    },
+    {
+      "id": "prices",
+      "type": "price_review",
+      "label": "Annual prices verified against vendor documentation",
+      "short": "Price review",
+      "group": "core",
+      "enabled": true,
+      "path": "demo/registers/price_points.json",
+      "stale_after_days": 120
+    },
+    {
+      "id": "prices_archive",
+      "type": "price_review",
+      "label": "Historical prices from the archived vendor folders",
+      "short": "Archive prices",
+      "group": "core",
+      "enabled": true,
+      "path": "demo/registers/price_points_archive.json",
+      "stale_after_days": 3650
+    },
+    {
+      "id": "sweep",
+      "type": "generic_workbook",
+      "label": "Non-renewal notice sweep evidence (contract basis for the tracker's notice columns)",
+      "short": "Notice sweep",
+      "group": "core",
+      "enabled": true,
+      "path": "demo/notice_sweep",
+      "glob": "*NonRenewal_Notice_Sweep_Evidence_*.xlsx",
+      "pick": "newest",
+      "stale_after_days": 60,
+      "options": {
+        "sheets": [
+          "Updated rows",
+          "Open gaps"
+        ],
+        "header_row": "auto",
+        "as_of": "mtime",
+        "date_fields": [
+          "End Date (tracker)",
+          "K before",
+          "K after"
+        ]
+      }
+    },
+    {
+      "id": "ai_seats",
+      "type": "entra_groups",
+      "label": "AI assistant license holders (Entra groups)",
+      "short": "AI seats",
+      "group": "core",
+      "enabled": true,
+      "path": "demo/ai_seats",
+      "glob": "*Entra Group Members*.xlsx",
+      "pick": "newest",
+      "stale_after_days": 2,
+      "alert_when_stale": false,
+      "expected": "twice a day",
+      "options": {
+        "attributes": [
+          "Department",
+          "UserType",
+          "AccountEnabled",
+          "EmployeeType"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,620 @@
+/* SAM Runway, Vivid style.
+   Loaded after styles.css and the pixel CSS. Every rule is scoped to :root[data-style="vivid"], so Classic (no
+   data-style attribute) and Pixel are untouched. The scope also outranks the <style> blocks the widgets inject.
+
+   What changes: the role tokens (validated palette, see palette.md beside this file), a brand gradient behind the
+   title bar and the hero widget, per-view accents (the app sets --accent on <main> and on each nav link), softer
+   cards with a 3px accent band, KPI tiles with a round icon chip, a faint color wash on the page.
+   What does not change: the meaning of any color. Status keeps the app's fixed steps and always ships with an icon
+   and a word; categorical slots follow the entity in fixed order; text never wears a series or accent color.
+   Light by default; dark for [data-theme="dark"] and for the OS setting unless the viewer stamped light. */
+
+/* ------------------------------------------------------------------ tokens: light */
+:root[data-style="vivid"] {
+  color-scheme: light;
+  --page: #f4f6fb;
+  --surface-1: #ffffff;
+  --surface-2: #eef1f8;
+  --text-primary: #0f1430;
+  --text-secondary: #454b68;
+  --text-muted: #5f6582;
+  --grid: #e6e9f2;
+  --baseline: #c3c8d9;
+  --ring: rgba(15, 20, 48, 0.08);
+  --ring-strong: rgba(15, 20, 48, 0.20);
+  --shadow: 0 10px 30px rgba(15, 20, 48, 0.14);
+  --series-1: #194fe3;       /* blue */
+  --series-2: #c76a1e;       /* orange */
+  --series-3: #b81d80;       /* magenta */
+  --series-4: #8b9d23;       /* lime */
+  --series-5: #2599eb;       /* sky */
+  --series-6: #f7357f;       /* raspberry */
+  --series-7: #9249eb;       /* violet */
+  --series-8: #27a592;       /* teal */
+  --series-other: #a9aec2;
+  --seq-100: #e5e8fd;        /* indigo ramp, light to dark */
+  --seq-250: #a0aaf8;
+  --seq-450: #5e59f2;
+  --seq-600: #3e1fc6;
+  --status-good: #0ca30c;    /* the app's fixed status steps, unchanged */
+  --status-warning: #fab219;
+  --status-serious: #ec835a;
+  --status-critical: #d03b3b;
+  --status-neutral: #666c8b;
+  --success-text: #08773a;
+  --focus: #194fe3;
+
+  /* Vivid additions */
+  --brand-grad: linear-gradient(120deg, #0b3a75 0%, #1a4fd0 38%, #6a2bd6 72%, #a8177a 100%);
+  --brand-ink: #ffffff;
+  --card-radius: 16px;
+  --card-shadow: 0 1px 2px rgba(15, 20, 48, 0.05), 0 4px 12px rgba(15, 20, 48, 0.05), 0 16px 36px rgba(15, 20, 48, 0.07);
+  --wash:
+    radial-gradient(1100px 520px at 0% 0%, rgba(26, 79, 208, 0.06), rgba(26, 79, 208, 0) 70%),
+    radial-gradient(900px 480px at 100% 0%, rgba(168, 23, 122, 0.05), rgba(168, 23, 122, 0) 70%),
+    radial-gradient(1000px 600px at 100% 100%, rgba(106, 43, 214, 0.045), rgba(106, 43, 214, 0) 70%),
+    radial-gradient(900px 560px at 0% 100%, rgba(39, 165, 146, 0.04), rgba(39, 165, 146, 0) 70%);
+  --vv-link: #194fe3;                       /* link ink, 4.5:1 or better on page and surfaces */
+  --vv-critical-ink: #b4232a;               /* error text (status-critical is a mark color, not a text color) */
+  --vv-chip-ink: #0f1430;                   /* glyph ink on light status chips, same in both modes */
+  --vv-glass: rgba(255, 255, 255, 0.14);    /* frosted controls on the brand gradient */
+  --vv-glass-hover: rgba(255, 255, 255, 0.18);
+  --vv-glass-line: rgba(255, 255, 255, 0.30);
+  --vv-on-brand-soft: rgba(255, 255, 255, 0.9);
+  --vv-pill-shadow: 0 1px 2px rgba(15, 20, 48, 0.06), 0 3px 10px rgba(15, 20, 48, 0.07);
+  --vv-banner-shadow: 0 8px 24px rgba(38, 30, 120, 0.22);
+  --vv-scrim: rgba(15, 20, 48, 0.32);
+}
+
+/* ------------------------------------------------------------------ tokens: dark (OS setting, unless stamped light) */
+@media (prefers-color-scheme: dark) {
+  :root[data-style="vivid"]:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0b0e1c;
+    --surface-1: #151a2e;
+    --surface-2: #1e243d;
+    --text-primary: #f4f6ff;
+    --text-secondary: #c3c8de;
+    --text-muted: #9ea4c2;
+    --grid: #262c47;
+    --baseline: #3a4163;
+    --ring: rgba(255, 255, 255, 0.08);
+    --ring-strong: rgba(255, 255, 255, 0.20);
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    --series-1: #2269f4;
+    --series-2: #c4691e;
+    --series-3: #c9218c;
+    --series-4: #89a023;
+    --series-5: #269aed;
+    --series-6: #f84976;
+    --series-7: #974ef0;
+    --series-8: #29aa94;
+    --series-other: #4f5674;
+    --seq-100: #2c2e63;
+    --seq-250: #4b37dd;
+    --seq-450: #777eee;
+    --seq-600: #b7c0f9;
+    --status-neutral: #8a90ae;
+    --success-text: #45c974;
+    --focus: #7ea6ff;
+    --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 1px 2px rgba(0, 0, 0, 0.5), 0 10px 28px rgba(0, 0, 0, 0.4);
+    --wash:
+      radial-gradient(1100px 520px at 0% 0%, rgba(26, 79, 208, 0.035), rgba(26, 79, 208, 0) 70%),
+      radial-gradient(900px 480px at 100% 0%, rgba(168, 23, 122, 0.03), rgba(168, 23, 122, 0) 70%),
+      radial-gradient(1000px 600px at 100% 100%, rgba(106, 43, 214, 0.03), rgba(106, 43, 214, 0) 70%),
+      radial-gradient(900px 560px at 0% 100%, rgba(39, 165, 146, 0.025), rgba(39, 165, 146, 0) 70%);
+    --vv-link: #8db1ff;
+    --vv-critical-ink: #ff8f8f;
+    --vv-pill-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 3px 10px rgba(0, 0, 0, 0.35);
+    --vv-banner-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    --vv-scrim: rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* ------------------------------------------------------------------ tokens: dark (explicit toggle) */
+:root[data-style="vivid"][data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0b0e1c;
+  --surface-1: #151a2e;
+  --surface-2: #1e243d;
+  --text-primary: #f4f6ff;
+  --text-secondary: #c3c8de;
+  --text-muted: #9ea4c2;
+  --grid: #262c47;
+  --baseline: #3a4163;
+  --ring: rgba(255, 255, 255, 0.08);
+  --ring-strong: rgba(255, 255, 255, 0.20);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  --series-1: #2269f4;
+  --series-2: #c4691e;
+  --series-3: #c9218c;
+  --series-4: #89a023;
+  --series-5: #269aed;
+  --series-6: #f84976;
+  --series-7: #974ef0;
+  --series-8: #29aa94;
+  --series-other: #4f5674;
+  --seq-100: #2c2e63;
+  --seq-250: #4b37dd;
+  --seq-450: #777eee;
+  --seq-600: #b7c0f9;
+  --status-neutral: #8a90ae;
+  --success-text: #45c974;
+  --focus: #7ea6ff;
+  --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 1px 2px rgba(0, 0, 0, 0.5), 0 10px 28px rgba(0, 0, 0, 0.4);
+  --wash:
+    radial-gradient(1100px 520px at 0% 0%, rgba(26, 79, 208, 0.035), rgba(26, 79, 208, 0) 70%),
+    radial-gradient(900px 480px at 100% 0%, rgba(168, 23, 122, 0.03), rgba(168, 23, 122, 0) 70%),
+    radial-gradient(1000px 600px at 100% 100%, rgba(106, 43, 214, 0.03), rgba(106, 43, 214, 0) 70%),
+    radial-gradient(900px 560px at 0% 100%, rgba(39, 165, 146, 0.025), rgba(39, 165, 146, 0) 70%);
+  --vv-link: #8db1ff;
+  --vv-critical-ink: #ff8f8f;
+  --vv-pill-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 3px 10px rgba(0, 0, 0, 0.35);
+  --vv-banner-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --vv-scrim: rgba(0, 0, 0, 0.5);
+}
+
+/* ------------------------------------------------------------------ base */
+:root[data-style="vivid"] body {
+  background-color: var(--page);
+  background-image: var(--wash);
+  background-attachment: fixed;
+}
+/* :where() keeps this at element specificity, so .nav a, .alertbar a and widget link rules still win */
+:where(:root[data-style="vivid"]) a { color: var(--vv-link); }
+:root[data-style="vivid"] .werror,
+:root[data-style="vivid"] .modal .mfoot .err,
+:root[data-style="vivid"] .alertbar b,
+:root[data-style="vivid"] .btn.danger { color: var(--vv-critical-ink); }
+
+/* ------------------------------------------------------------------ title bar: the brand gradient */
+:root[data-style="vivid"] .topbar {
+  background: var(--brand-grad);
+  color: var(--brand-ink);
+  border-bottom: 0;
+  box-shadow: var(--vv-banner-shadow);
+  padding-top: 13px;
+  padding-bottom: 13px;
+}
+:root[data-style="vivid"] .brand { align-items: baseline; gap: 12px; }
+:root[data-style="vivid"] .brand h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; color: var(--brand-ink); }
+:root[data-style="vivid"] .brand .sub { color: rgba(255, 255, 255, 0.8); font-size: 12.5px; }
+/* a white ring on the gradient (6.8:1 or better); search hits keep their own focus wash inside the light dropdown */
+:root[data-style="vivid"] .topbar .brand :focus-visible,
+:root[data-style="vivid"] .topbar .search input:focus-visible,
+:root[data-style="vivid"] .topbar .tools :focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+
+/* frosted glass controls: search, buttons, style selector */
+:root[data-style="vivid"] .search::before { color: var(--brand-ink); top: 6px; left: 11px; }
+:root[data-style="vivid"] .search input {
+  padding: 6px 14px 6px 30px;
+  border: 1px solid var(--vv-glass-line);
+  border-radius: 999px;
+  background: var(--vv-glass);
+  color: var(--brand-ink);
+  color-scheme: dark;  /* the native clear button of a search field draws light on the dark glass */
+  transition: border-color 0.15s ease;
+}
+:root[data-style="vivid"] .search input::placeholder { color: rgba(255, 255, 255, 0.92); opacity: 1; }
+:root[data-style="vivid"] .search input:hover { border-color: rgba(255, 255, 255, 0.55); }
+:root[data-style="vivid"] .topbar .search-results {
+  color: var(--text-primary); /* the dropdown is a light card inside the white-ink banner */
+  top: 38px;
+  border: 1px solid var(--ring);
+  border-radius: 14px;
+  box-shadow: var(--card-shadow);
+}
+:root[data-style="vivid"] .topbar .btn {
+  padding: 5px 13px;
+  border: 1px solid var(--vv-glass-line);
+  border-radius: 999px;
+  background: var(--vv-glass);
+  color: var(--brand-ink);
+  font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+:root[data-style="vivid"] .topbar .btn:hover { background: var(--vv-glass-hover); border-color: rgba(255, 255, 255, 0.55); color: var(--brand-ink); }
+:root[data-style="vivid"] .topbar .btn.active { background: #ffffff; border-color: #ffffff; color: #0b3a75; }
+:root[data-style="vivid"] .topbar .btn.ghost { min-width: 32px; padding-left: 9px; padding-right: 9px; }
+:root[data-style="vivid"] .topbar select.style-pick {
+  -webkit-appearance: none;
+  appearance: none;
+  padding: 5px 30px 5px 13px;
+  border: 1px solid var(--vv-glass-line);
+  border-radius: 999px;
+  background-color: var(--vv-glass);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 10px 6px;
+  color: var(--brand-ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+:root[data-style="vivid"] .topbar select.style-pick:hover { background-color: var(--vv-glass-hover); border-color: rgba(255, 255, 255, 0.55); }
+/* the open list is drawn by the OS from these colors, not from the glass */
+:root[data-style="vivid"] .topbar select.style-pick option { background: var(--surface-1); color: var(--text-primary); }
+
+/* ------------------------------------------------------------------ freshness strip: white pills on the wash */
+:root[data-style="vivid"] .freshbar {
+  gap: 8px;
+  padding-top: 12px;
+  padding-bottom: 4px;
+  background: transparent;
+  border-bottom: 0;
+  color: var(--text-secondary);
+}
+:root[data-style="vivid"] .freshbar .lbl { color: var(--text-secondary); font-weight: 600; }
+:root[data-style="vivid"] .freshbar .chip {
+  gap: 6px;
+  padding: 2px 11px;
+  border: 1px solid var(--ring);
+  border-radius: 999px;
+  background: var(--surface-1);
+  box-shadow: var(--vv-pill-shadow);
+  color: var(--text-primary);
+}
+:root[data-style="vivid"] .freshbar .chip .dot { width: 8px; height: 8px; }
+/* the base sheet resets the chip's button with "all: unset", which outranks :focus-visible and drops its focus ring;
+   Vivid draws the ring around the whole pill (and on the button where :has() is not supported) */
+:root[data-style="vivid"] .freshbar .chip:has(button:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+@supports not selector(:has(*)) {
+  :root[data-style="vivid"] .freshbar .chip button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+}
+
+/* ------------------------------------------------------------------ view tabs: pills tinted with each view's accent */
+/* tabs keep Classic's 12px side padding and a 4px gap, so eleven views with icons still fit one row at 1400px */
+:root[data-style="vivid"] .nav {
+  gap: 4px;
+  padding-top: 8px;
+  padding-bottom: 6px;
+  background: transparent;
+  border-bottom: 0;
+}
+:root[data-style="vivid"] .nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px 9px;
+  border-bottom: 0;
+  border-radius: 999px;
+  color: var(--text-secondary);
+  font-weight: 600;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+:root[data-style="vivid"] .nav a.muted { color: var(--text-muted); }
+:root[data-style="vivid"] .nav a:hover {
+  background: color-mix(in srgb, var(--accent, var(--series-1)) 8%, var(--surface-1));
+  color: var(--text-primary);
+  text-decoration: none;
+}
+:root[data-style="vivid"] .nav a.active {
+  background: color-mix(in srgb, var(--accent, var(--series-1)) 16%, var(--surface-1));
+  color: var(--text-primary);
+  font-weight: 700;
+  box-shadow: var(--vv-pill-shadow);
+}
+:root[data-style="vivid"] .nav a.active::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 3px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--accent, var(--series-1));
+}
+:root[data-style="vivid"] .nav-ico { display: inline; font-size: 15px; line-height: 1; }
+
+/* ------------------------------------------------------------------ view header */
+:root[data-style="vivid"] main { padding-top: 12px; }
+:root[data-style="vivid"] .view-head { align-items: center; gap: 12px; margin: 6px 0 14px; }
+:root[data-style="vivid"] .view-head h2 { font-size: 22px; font-weight: 750; letter-spacing: -0.02em; }
+:root[data-style="vivid"] .view-ico {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent, var(--series-1)) 18%, var(--surface-1));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent, var(--series-1)) 28%, transparent);
+  font-size: 18px;
+  line-height: 1;
+}
+:root[data-style="vivid"] .view-head .desc { color: var(--text-secondary); font-size: 13px; }
+
+/* view filters, customize bar, settings cards */
+:root[data-style="vivid"] .filters {
+  padding: 10px 12px;
+  border: 1px solid var(--ring);
+  border-radius: 14px;
+  background: var(--surface-1);
+  box-shadow: var(--vv-pill-shadow);
+}
+:root[data-style="vivid"] .filters select,
+:root[data-style="vivid"] .filters input,
+:root[data-style="vivid"] .tabletools input { border-radius: 9px; background: var(--surface-1); }
+:root[data-style="vivid"] .custbar { border-radius: 14px; }
+:root[data-style="vivid"] .settings .card {
+  border: 1px solid var(--ring);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  padding: 16px 18px;
+}
+:root[data-style="vivid"] .btn { border-radius: 10px; }
+:root[data-style="vivid"] .btn.small { border-radius: 8px; }
+/* background-origin: border-box sizes the gradient to the border box; without it the gradient tiles into the
+   transparent 1px border and the far end of the gradient shows as a hairline on the opposite edge */
+:root[data-style="vivid"] .btn.primary { background: var(--brand-grad) border-box; border-color: transparent; color: var(--brand-ink); font-weight: 600; }
+:root[data-style="vivid"] .btn.primary:hover { color: var(--brand-ink); }
+
+/* ------------------------------------------------------------------ widget cards */
+:root[data-style="vivid"] .grid { gap: 16px; }
+:root[data-style="vivid"] .widget {
+  padding: 16px 18px 14px;
+  border: 1px solid var(--ring);
+  border-radius: var(--card-radius);
+  background: var(--surface-1);
+  box-shadow: var(--card-shadow);
+}
+/* the 3px accent band: a top border on a card-sized overlay, so it follows the rounded corners */
+:root[data-style="vivid"] .widget::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  bottom: -1px;
+  left: -1px;
+  border-top: 3px solid var(--accent, var(--series-1));
+  border-radius: inherit;
+  pointer-events: none;
+}
+:root[data-style="vivid"] .whead { margin-bottom: 10px; }
+:root[data-style="vivid"] .whead h3 { font-size: 14px; font-weight: 700; letter-spacing: -0.01em; }
+:root[data-style="vivid"] .wfoot { margin-top: 10px; }
+
+/* ------------------------------------------------------------------ KPI tiles with a round icon chip */
+:root[data-style="vivid"] .kpis { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+:root[data-style="vivid"] .kpis .tile {
+  position: relative;
+  padding: 12px 14px 12px;
+  border: 1px solid var(--ring);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--accent, var(--series-1)) 7%, var(--surface-1));
+  transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+:root[data-style="vivid"] .kpis .tile.link:hover {
+  background: color-mix(in srgb, var(--accent, var(--series-1)) 12%, var(--surface-1));
+  box-shadow: var(--card-shadow);
+}
+:root[data-style="vivid"] .kpis .tile .label {
+  display: flex;
+  align-items: center;
+  min-height: 26px;
+  margin-bottom: 4px;
+  padding-right: 34px;  /* room for the chip */
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+:root[data-style="vivid"] .kpis .tile .value {
+  font-size: 28px;
+  font-weight: 750;
+  font-variant-numeric: normal;  /* proportional figures on standalone values */
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+:root[data-style="vivid"] .kpis .tile .value.sm { font-size: 20px; }
+:root[data-style="vivid"] .kpis .tile.hero .value { font-size: 40px; }
+:root[data-style="vivid"] .kpis .tile .sub { margin-top: 4px; color: var(--text-muted); font-size: 11.5px; }
+:root[data-style="vivid"] .kpis .tile .flag { display: none; }  /* the chip replaces the dot */
+
+/* the chip: neutral (no level) is a dot in the view accent; levels are solid status discs with a glyph */
+:root[data-style="vivid"] .kpis .tile::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--accent, var(--series-1)) 0, var(--accent, var(--series-1)) 5px, transparent 5.5px),
+    color-mix(in srgb, var(--accent, var(--series-1)) 20%, var(--surface-1));
+  font: 800 14px/26px system-ui, -apple-system, "Segoe UI", sans-serif;
+  text-align: center;
+  pointer-events: none;
+}
+/* one glyph per level, the same set the stages widget pairs with its words (! critical, filled triangle serious,
+   open triangle warning, check good), so the three alert levels differ by shape and not only by color */
+:root[data-style="vivid"] .kpis .tile.critical::before { content: "!"; content: "!" / ""; background: var(--status-critical); color: #ffffff; }
+:root[data-style="vivid"] .kpis .tile.serious::before { content: "\25B2"; content: "\25B2" / ""; background: var(--status-serious); color: var(--vv-chip-ink); font-size: 11px; }
+:root[data-style="vivid"] .kpis .tile.warning::before { content: "\25B3"; content: "\25B3" / ""; background: var(--status-warning); color: var(--vv-chip-ink); font-size: 12px; }
+:root[data-style="vivid"] .kpis .tile.good::before { content: "\2713"; content: "\2713" / ""; background: var(--status-good); color: var(--vv-chip-ink); }
+/* and the word itself, after the value like a unit (as Pixel does): tile labels such as "Due within 30 days" do not
+   name the level. When a tile is narrow the value's ellipsis trims the word, never the figure. */
+:root[data-style="vivid"] .kpis .tile.critical .value::after,
+:root[data-style="vivid"] .kpis .tile.serious .value::after,
+:root[data-style="vivid"] .kpis .tile.warning .value::after,
+:root[data-style="vivid"] .kpis .tile.good .value::after {
+  margin-left: 7px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+:root[data-style="vivid"] .kpis .tile.critical .value::after { content: "Critical"; }
+:root[data-style="vivid"] .kpis .tile.serious .value::after { content: "Serious"; }
+:root[data-style="vivid"] .kpis .tile.warning .value::after { content: "Warning"; }
+:root[data-style="vivid"] .kpis .tile.good .value::after { content: "Good"; }
+
+/* ------------------------------------------------------------------ tables */
+:root[data-style="vivid"] .tablewrap { border: 1px solid var(--grid); border-radius: 12px; }
+:root[data-style="vivid"] table.data th {
+  background: color-mix(in srgb, var(--accent, var(--series-1)) 8%, var(--surface-1));
+  color: var(--text-secondary);
+  font-weight: 700;
+}
+:root[data-style="vivid"] table.data tbody tr { transition: background-color 0.15s ease; }
+:root[data-style="vivid"] table.data tbody tr:hover { background: color-mix(in srgb, var(--accent, var(--series-1)) 6%, var(--surface-1)); }
+:root[data-style="vivid"] table.data tbody tr.selected,
+:root[data-style="vivid"] table.data tbody tr.selected:hover { background: var(--seq-100); }
+/* the rounded wrap already closes the table, so the last row needs no rule of its own */
+:root[data-style="vivid"] .tablewrap > table.data > tbody > tr:last-child > td { border-bottom-color: transparent; }
+:root[data-style="vivid"] .badge,
+:root[data-style="vivid"] .datecell .st { font-weight: 600; }
+/* tinted status badges read in primary ink inside tables too (the base "table.data .badge" rule outranks
+   ".badge.b-*" and leaves them in secondary ink); the untinted neutral badge keeps secondary ink */
+:root[data-style="vivid"] table.data .badge.b-good,
+:root[data-style="vivid"] table.data .badge.b-warning,
+:root[data-style="vivid"] table.data .badge.b-serious,
+:root[data-style="vivid"] table.data .badge.b-critical,
+:root[data-style="vivid"] table.data .badge.b-info,
+:root[data-style="vivid"] table.data .badge.b-req { color: var(--text-primary); }
+
+/* ------------------------------------------------------------------ bars, legends, lists */
+:root[data-style="vivid"] .bars .bfill { border-radius: 0 4px 4px 0; }
+:root[data-style="vivid"] .bars .bfill.seg { border-radius: 0; }
+:root[data-style="vivid"] .bars .bfill.seg:last-of-type { border-radius: 0 4px 4px 0; }
+:root[data-style="vivid"] .legend .sw { border-radius: 50%; }
+:root[data-style="vivid"] .legend .sw.line { border-radius: 1px; }
+:root[data-style="vivid"] .item { border-radius: 10px; transition: background-color 0.15s ease; }
+:root[data-style="vivid"] .item:hover { background: color-mix(in srgb, var(--accent, var(--series-1)) 6%, var(--surface-1)); }
+
+/* ------------------------------------------------------------------ drawer, modal, tooltip, toasts */
+:root[data-style="vivid"] .overlay { background: var(--vv-scrim); }
+:root[data-style="vivid"] .drawer {
+  overflow: hidden;
+  border-left: 0;
+  border-radius: 18px 0 0 18px;
+  box-shadow: var(--card-shadow), var(--shadow);
+}
+:root[data-style="vivid"] .drawer .dhead { position: relative; padding: 14px 18px; border-bottom: 0; }
+:root[data-style="vivid"] .drawer .dhead::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--brand-grad);
+}
+:root[data-style="vivid"] .drawer .dhead h3 { font-weight: 700; }
+:root[data-style="vivid"] .modal { background: var(--vv-scrim); }
+:root[data-style="vivid"] .modal .box {
+  border: 1px solid var(--ring);
+  border-radius: 18px;
+  box-shadow: var(--card-shadow), var(--shadow);
+  padding: 18px 20px;
+}
+:root[data-style="vivid"] .tooltip { border-radius: 10px; }
+:root[data-style="vivid"] .toast { border-radius: 12px; }
+
+/* ------------------------------------------------------------------ hero widget: the brand banner
+   hero.js reads --hero-ink, --hero-ink-2 and --hero-callout-* (falling back to the role tokens elsewhere).
+   White ink is 6.8:1 or better on every gradient stop; inside the 14% glass over a 6% circle it is still 4.5:1. */
+:root[data-style="vivid"] .widget.widget-hero {
+  --hero-ink: #ffffff;
+  --hero-ink-2: var(--vv-on-brand-soft);
+  --hero-callout-bg: var(--vv-glass);
+  --hero-callout-ring: var(--vv-glass-line);
+  --hero-callout-ring-hover: rgba(255, 255, 255, 0.6);
+  padding: 20px 22px 16px;
+  border-color: transparent;
+  background:
+    radial-gradient(circle at 92% 0%, rgba(255, 255, 255, 0.06) 0, rgba(255, 255, 255, 0.06) 70px, rgba(255, 255, 255, 0) 170px),
+    radial-gradient(circle at 4% 100%, rgba(255, 255, 255, 0.06) 0, rgba(255, 255, 255, 0.06) 80px, rgba(255, 255, 255, 0) 190px),
+    var(--brand-grad);
+  background-origin: border-box;  /* see .btn.primary: no wrapped gradient hairline in the transparent border */
+  color: var(--brand-ink);
+  box-shadow: var(--vv-banner-shadow);
+}
+:root[data-style="vivid"] .widget.widget-hero::before { display: none; }
+:root[data-style="vivid"] .widget.widget-hero :focus-visible,
+:root[data-style="vivid"] .widget.widget-hero .tile:focus { outline: 2px solid #ffffff; outline-offset: 2px; }
+:root[data-style="vivid"] .widget.widget-hero a { color: var(--brand-ink); }
+:root[data-style="vivid"] .widget.widget-hero .whead h3 { color: var(--brand-ink); }
+:root[data-style="vivid"] .widget.widget-hero .wdesc,
+:root[data-style="vivid"] .widget.widget-hero .wfoot,
+:root[data-style="vivid"] .widget.widget-hero .empty { color: var(--vv-on-brand-soft); }
+:root[data-style="vivid"] .widget.widget-hero .werror { color: var(--brand-ink); }
+:root[data-style="vivid"] .widget.widget-hero .whead .btn {
+  border-color: var(--vv-glass-line);
+  background: var(--vv-glass);
+  color: var(--brand-ink);
+}
+:root[data-style="vivid"] .widget.widget-hero .whead .btn:hover { border-color: rgba(255, 255, 255, 0.6); color: var(--brand-ink); }
+:root[data-style="vivid"] .widget-hero .hero-eyebrow { color: var(--vv-on-brand-soft); font-weight: 700; letter-spacing: 0.08em; }
+:root[data-style="vivid"] .widget-hero .hero-title { color: var(--brand-ink); font-weight: 800; letter-spacing: -0.02em; }
+:root[data-style="vivid"] .widget-hero .hero-sub { color: var(--vv-on-brand-soft); }
+
+/* hero tiles: frosted glass cards, white ink (labels too: 90% white would drop below 4.5:1 on the glass) */
+:root[data-style="vivid"] .widget.widget-hero .hero-tiles .tile {
+  border: 1px solid var(--vv-glass-line);
+  background: var(--vv-glass);
+  box-shadow: none;
+  color: var(--brand-ink);
+}
+:root[data-style="vivid"] .widget.widget-hero .hero-tiles .tile.link:hover {
+  background: var(--vv-glass);
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 6px 18px rgba(10, 10, 60, 0.25);
+}
+:root[data-style="vivid"] .widget.widget-hero .hero-tiles .tile .label,
+:root[data-style="vivid"] .widget.widget-hero .hero-tiles .tile .value,
+:root[data-style="vivid"] .widget.widget-hero .hero-tiles .tile .value::after,
+:root[data-style="vivid"] .widget.widget-hero .hero-tiles .tile .sub { color: var(--brand-ink); }
+:root[data-style="vivid"] .widget.widget-hero .hero-tiles .tile::before {
+  background:
+    radial-gradient(circle, #ffffff 0, #ffffff 5px, transparent 5.5px),
+    rgba(255, 255, 255, 0.22);
+}
+:root[data-style="vivid"] .widget.widget-hero .hero-tiles .tile.critical::before { background: var(--status-critical); }
+:root[data-style="vivid"] .widget.widget-hero .hero-tiles .tile.serious::before { background: var(--status-serious); }
+:root[data-style="vivid"] .widget.widget-hero .hero-tiles .tile.warning::before { background: var(--status-warning); }
+:root[data-style="vivid"] .widget.widget-hero .hero-tiles .tile.good::before { background: var(--status-good); }
+
+/* hero callouts: glass pills; full white ink inside the glass */
+:root[data-style="vivid"] .widget-hero .hero-callout {
+  --hero-ink-2: #ffffff;
+  padding: 8px 14px;
+  border-radius: 18px;
+  transition: border-color 0.15s ease;
+}
+:root[data-style="vivid"] .widget-hero .hero-callout .hc-label { font-weight: 700; }
+
+/* ------------------------------------------------------------------ motion */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-style="vivid"] .kpis .tile.link:hover { transform: translateY(-1px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-style="vivid"] *,
+  :root[data-style="vivid"] *::before,
+  :root[data-style="vivid"] *::after { transition: none !important; animation: none !important; }
+}
+
+/* ------------------------------------------------------------------ print: no wash, no shadows
+   Browsers drop backgrounds when printing unless told otherwise. The hero's white ink needs its gradient and the
+   KPI chips need their discs (a white "!" on no disc vanishes), so those two keep their colors on paper. */
+@media print {
+  :root[data-style="vivid"] body { background: #ffffff; }
+  :root[data-style="vivid"] .widget,
+  :root[data-style="vivid"] .widget.widget-hero,
+  :root[data-style="vivid"] .kpis .tile { box-shadow: none; }
+  :root[data-style="vivid"] .widget.widget-hero,
+  :root[data-style="vivid"] .kpis .tile { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ------------------------------------------------------------------ forced colors (Windows contrast themes)
+   The system repaints text, borders and fills; the style selector's arrow is a white image that would survive on a
+   white Canvas, so the native control comes back there. */
+@media (forced-colors: active) {
+  :root[data-style="vivid"] .topbar select.style-pick { -webkit-appearance: auto; appearance: auto; background-image: none; padding-right: 8px; }
+}

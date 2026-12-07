@@ -1,0 +1,21 @@
+# environments and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# written at run time
+data/
+snapshot/
+demo/
+
+# config backups written by the app
+config/*.bak
+config/backups/
+
+# editor and OS noise
+.claude/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

@@ -1,0 +1,677 @@
+/* SAM Runway, Blueprint style.
+   Loaded after styles.css and the other style sheets. Every rule is scoped to :root[data-style="blueprint"], so Classic
+   (no data-style attribute), Vivid, Pixel and Editorial are untouched. The scope also outranks the <style> blocks the
+   widgets inject.
+
+   The idea: an engineering drawing. Dark is the cyanotype (Prussian blue drafting paper with a fine light grid, pale
+   cyan line work); light is the whiteprint (off-white paper, faint blue grid, navy line work). Cards are framed drawing
+   sheets (a thin double rule and crop-mark corner ticks), widget headers are title blocks (monospace, uppercase,
+   letter-spaced) over a dimension line, nav tabs are drawing-sheet tabs with sheet numbers, KPI tiles are spec callouts
+   with a balloon, the hero is the drawing's title block. Body copy and tables stay in a plain sans for legibility.
+   The grid texture is drawn on the page background only, never behind a table or a chart plot.
+   Values and contrast figures: palette.md beside this file. Light is the base; dark applies for [data-theme="dark"]
+   and for the OS setting unless the viewer stamped light (the same guard styles.css and vivid.css use). */
+
+/* ------------------------------------------------------------------ tokens: light (whiteprint) */
+:root[data-style="blueprint"] {
+  color-scheme: light;
+  --page: #f3f1e8;
+  --surface-1: #fbfaf5;
+  --surface-2: #ecebe1;
+  --text-primary: #0d2342;
+  --text-secondary: #2c4669;
+  --text-muted: #4b6385;
+  --grid: #dfe3e6;
+  --baseline: #a7b5c6;
+  --ring: rgba(31, 63, 107, 0.28);
+  --ring-strong: rgba(31, 63, 107, 0.50);
+  --shadow: 0 6px 18px rgba(13, 35, 66, 0.16);
+  --series-1: #b4540a;       /* orange */
+  --series-2: #158cb7;       /* sky */
+  --series-3: #566609;       /* olive */
+  --series-4: #c33dbd;       /* magenta */
+  --series-5: #9e7b0b;       /* ochre */
+  --series-6: #7429c3;       /* violet */
+  --series-7: #11957c;       /* teal */
+  --series-8: #3f73fe;       /* ultramarine */
+  --req: var(--series-6);   /* REQ in Progress: this theme's violet */
+  --series-other: #b3bcc8;
+  --seq-100: #d5e7f6;        /* one blue ramp, light to dark */
+  --seq-250: #8ec0e6;
+  --seq-450: #2f80bf;
+  --seq-600: #1a5283;
+  --status-good: #0ca30c;
+  --status-warning: #fab219;
+  --status-serious: #ec835a;
+  --status-critical: #d9302c;
+  --status-neutral: #5f7088;
+  --success-text: #1b7438;
+  --focus: #1d5fbf;
+  --mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
+
+  /* Blueprint additions */
+  --bp-mono: "Cascadia Mono", Consolas, ui-monospace, "SFMono-Regular", monospace;
+  --bp-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --bp-line: #1f3f6b;                         /* line work: frames, active tab, title block */
+  --bp-line-soft: #8ea3bf;                    /* secondary line work: inner rules, tile edges */
+  --bp-tick: #1f3f6b;                         /* crop-mark corner ticks */
+  --bp-grid-minor: rgba(31, 90, 170, 0.045);   /* page texture, 20px */
+  --bp-grid-major: rgba(31, 90, 170, 0.08);   /* page texture, 100px */
+  --bp-link: #1a56a0;
+  --bp-critical-ink: #b0261e;                 /* error text (status-critical is a mark color) */
+  --bp-err-bg: #9e1f24;                       /* error toast fill, white ink */
+  --bp-glyph: #0d2342;                        /* glyph ink on light status balloons */
+  --bp-glyph-critical: #ffffff;               /* glyph ink on the critical balloon */
+  --bp-inverse-bg: #0d2342;                   /* primary button, active button */
+  --bp-inverse-ink: #fbfaf5;
+  --bp-scrim: rgba(13, 35, 66, 0.32);
+}
+
+/* ------------------------------------------------------------------ tokens: dark (OS setting, unless stamped light) */
+@media (prefers-color-scheme: dark) {
+  :root[data-style="blueprint"]:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #113a66;
+    --surface-1: #0c2c52;
+    --surface-2: #15406d;
+    --text-primary: #f2f8ff;
+    --text-secondary: #c6ddf2;
+    --text-muted: #a6c4e1;
+    --grid: #234d7a;
+    --baseline: #5683b0;
+    --ring: rgba(169, 205, 239, 0.30);
+    --ring-strong: rgba(169, 205, 239, 0.55);
+    --shadow: 0 8px 24px rgba(2, 10, 25, 0.55);
+    --series-1: #e16c10;
+    --series-2: #0aa0d2;
+    --series-3: #718509;
+    --series-4: #d14bca;
+    --series-5: #b38c15;
+    --series-6: #9754ed;
+    --series-7: #19aa8e;
+    --series-8: #386bfa;
+    --series-other: #4d6f93;
+    --seq-100: #174a7c;
+    --seq-250: #1f6ba6;
+    --seq-450: #3b9cd8;
+    --seq-600: #94d2f3;
+    --status-good: #4fd67a;
+    --status-warning: #ffcc33;
+    --status-serious: #ffa36b;
+    --status-critical: #ff5c6c;
+    --status-neutral: #8fadcb;
+    --success-text: #74e09a;
+    --focus: #ffd166;
+    --bp-line: #a9cdef;
+    --bp-line-soft: #4f7cab;
+    --bp-tick: #cfe6ff;
+    --bp-grid-minor: rgba(169, 210, 255, 0.045);
+    --bp-grid-major: rgba(169, 210, 255, 0.08);
+    --bp-link: #a8dcff;
+    --bp-critical-ink: #ffa3a3;
+    --bp-glyph: #0b2340;
+    --bp-glyph-critical: #0b2340;
+    --bp-inverse-bg: #f2f8ff;
+    --bp-inverse-ink: #0c2c52;
+    --bp-scrim: rgba(2, 10, 25, 0.55);
+  }
+}
+
+/* ------------------------------------------------------------------ tokens: dark (explicit toggle) */
+:root[data-style="blueprint"][data-theme="dark"] {
+  color-scheme: dark;
+  --page: #113a66;
+  --surface-1: #0c2c52;
+  --surface-2: #15406d;
+  --text-primary: #f2f8ff;
+  --text-secondary: #c6ddf2;
+  --text-muted: #a6c4e1;
+  --grid: #234d7a;
+  --baseline: #5683b0;
+  --ring: rgba(169, 205, 239, 0.30);
+  --ring-strong: rgba(169, 205, 239, 0.55);
+  --shadow: 0 8px 24px rgba(2, 10, 25, 0.55);
+  --series-1: #e16c10;
+  --series-2: #0aa0d2;
+  --series-3: #718509;
+  --series-4: #d14bca;
+  --series-5: #b38c15;
+  --series-6: #9754ed;
+  --series-7: #19aa8e;
+  --series-8: #386bfa;
+  --series-other: #4d6f93;
+  --seq-100: #174a7c;
+  --seq-250: #1f6ba6;
+  --seq-450: #3b9cd8;
+  --seq-600: #94d2f3;
+  --status-good: #4fd67a;
+  --status-warning: #ffcc33;
+  --status-serious: #ffa36b;
+  --status-critical: #ff5c6c;
+  --status-neutral: #8fadcb;
+  --success-text: #74e09a;
+  --focus: #ffd166;
+  --bp-line: #a9cdef;
+  --bp-line-soft: #4f7cab;
+  --bp-tick: #cfe6ff;
+  --bp-grid-minor: rgba(169, 210, 255, 0.045);
+  --bp-grid-major: rgba(169, 210, 255, 0.08);
+  --bp-link: #a8dcff;
+  --bp-critical-ink: #ffa3a3;
+  --bp-glyph: #0b2340;
+  --bp-glyph-critical: #0b2340;
+  --bp-inverse-bg: #f2f8ff;
+  --bp-inverse-ink: #0c2c52;
+  --bp-scrim: rgba(2, 10, 25, 0.55);
+}
+
+/* ------------------------------------------------------------------ base: the drafting paper */
+:root[data-style="blueprint"] body {
+  background-color: var(--page);
+  background-image:
+    linear-gradient(var(--bp-grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bp-grid-major) 1px, transparent 1px),
+    linear-gradient(var(--bp-grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bp-grid-minor) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+  background-position: -1px -1px, -1px -1px, -1px -1px, -1px -1px;
+  font-family: var(--bp-sans);
+}
+/* :where() keeps this at element specificity, so .nav a, .alertbar a and widget link rules still win */
+:where(:root[data-style="blueprint"]) a { color: var(--bp-link); }
+:root[data-style="blueprint"] .werror,
+:root[data-style="blueprint"] .modal .mfoot .err,
+:root[data-style="blueprint"] .alertbar b,
+:root[data-style="blueprint"] .btn.danger { color: var(--bp-critical-ink); }
+:root[data-style="blueprint"] .settings .mono,
+:root[data-style="blueprint"] .md code,
+:root[data-style="blueprint"] .modal textarea { font-family: var(--bp-mono); }
+
+/* ------------------------------------------------------------------ title bar: the drawing's top strip */
+:root[data-style="blueprint"] .topbar {
+  background: var(--surface-1);
+  border-bottom: 3px double var(--bp-line);
+  padding-top: 11px;
+  padding-bottom: 11px;
+}
+:root[data-style="blueprint"] .brand { gap: 14px; }
+:root[data-style="blueprint"] .brand h1 {
+  font-family: var(--bp-mono);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+:root[data-style="blueprint"] .brand .sub { font-size: 12px; color: var(--text-muted); }
+:root[data-style="blueprint"] .search input {
+  border: 1px solid var(--bp-line-soft);
+  border-radius: 0;
+  background: var(--page);
+}
+:root[data-style="blueprint"] .search input:hover { border-color: var(--bp-line); }
+:root[data-style="blueprint"] .search::before { top: 5px; }
+:root[data-style="blueprint"] .search-results {
+  border: 1px solid var(--bp-line);
+  border-radius: 0;
+  box-shadow: inset 0 0 0 2px var(--surface-1), inset 0 0 0 3px var(--bp-line-soft), var(--shadow);
+}
+
+/* buttons: square, ruled, monospace caps */
+:root[data-style="blueprint"] .btn {
+  border: 1px solid var(--bp-line-soft);
+  border-radius: 0;
+  background: var(--surface-1);
+  color: var(--text-secondary);
+  font-family: var(--bp-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+:root[data-style="blueprint"] .btn:hover { border-color: var(--bp-line); background: var(--surface-2); color: var(--text-primary); }
+:root[data-style="blueprint"] .btn.small { border-radius: 0; font-size: 10.5px; }
+:root[data-style="blueprint"] .btn.ghost { border-color: transparent; background: transparent; }
+:root[data-style="blueprint"] .btn.ghost:hover { border-color: var(--bp-line-soft); }
+:root[data-style="blueprint"] .btn.primary,
+:root[data-style="blueprint"] .btn.active {
+  background: var(--bp-inverse-bg);
+  border-color: var(--bp-inverse-bg);
+  color: var(--bp-inverse-ink);
+}
+:root[data-style="blueprint"] .btn.primary:hover,
+:root[data-style="blueprint"] .btn.active:hover { filter: none; background: var(--bp-inverse-bg); color: var(--bp-inverse-ink); border-color: var(--bp-line); }
+:root[data-style="blueprint"] .topbar select.style-pick {
+  padding: 4px 8px;
+  border: 1px solid var(--bp-line-soft);
+  border-radius: 0;
+  background: var(--surface-1);
+  color: var(--text-primary);
+  font-family: var(--bp-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+:root[data-style="blueprint"] .topbar select.style-pick:hover { border-color: var(--bp-line); }
+:root[data-style="blueprint"] .topbar select.style-pick option { background: var(--surface-1); color: var(--text-primary); text-transform: none; }
+
+/* ------------------------------------------------------------------ freshness strip and chips */
+:root[data-style="blueprint"] .freshbar {
+  background: transparent;
+  border-bottom: 1px dashed var(--bp-line-soft);
+  font-family: var(--bp-mono);
+  font-size: 11px;
+}
+:root[data-style="blueprint"] .freshbar .lbl { color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.08em; }
+:root[data-style="blueprint"] .chip {
+  border: 1px solid var(--bp-line-soft);
+  border-radius: 0;
+  background: var(--surface-1);
+  color: var(--text-primary);
+  font-family: var(--bp-mono);
+  font-size: 10.5px;
+}
+:root[data-style="blueprint"] .chip .dot { border-radius: 0; transform: rotate(45deg); width: 6px; height: 6px; }
+/* the base resets the chip's button with "all: unset", which drops its ring; draw it around the chip */
+:root[data-style="blueprint"] .chip:has(button:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* ------------------------------------------------------------------ view tabs: drawing-sheet tabs with sheet numbers */
+:root[data-style="blueprint"] .nav {
+  counter-reset: bp-sheet;
+  gap: 4px;
+  padding-top: 10px;
+  background: var(--surface-1);
+  border-bottom: 1px solid var(--bp-line);
+}
+:root[data-style="blueprint"] .nav a {
+  counter-increment: bp-sheet;
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  margin-bottom: -1px;
+  padding: 6px 12px 7px;
+  border: 1px solid var(--bp-line-soft);
+  border-bottom: 1px solid var(--bp-line);
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  font-family: var(--bp-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+:root[data-style="blueprint"] .nav a::before {
+  content: counter(bp-sheet, decimal-leading-zero);
+  content: counter(bp-sheet, decimal-leading-zero) / "";
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+:root[data-style="blueprint"] .nav a.muted { color: var(--text-muted); }
+:root[data-style="blueprint"] .nav a:hover { background: var(--surface-1); color: var(--text-primary); text-decoration: none; }
+:root[data-style="blueprint"] .nav a.active {
+  border-color: var(--bp-line);
+  border-bottom-color: var(--page);
+  background: var(--page);
+  color: var(--text-primary);
+  font-weight: 700;
+  box-shadow: inset 0 2px 0 var(--bp-line);
+}
+:root[data-style="blueprint"] .nav a.active::before { color: var(--text-secondary); }
+:root[data-style="blueprint"] .nav a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; z-index: 1; }
+
+/* ------------------------------------------------------------------ view header over a dimension line */
+:root[data-style="blueprint"] main { padding-top: 18px; }
+:root[data-style="blueprint"] .view-head {
+  align-items: baseline;
+  margin: 0 0 16px;
+  padding-bottom: 9px;
+  background:
+    linear-gradient(var(--bp-line), var(--bp-line)) left bottom 3px / 100% 1px no-repeat,
+    linear-gradient(var(--bp-line), var(--bp-line)) left bottom / 1px 7px no-repeat,
+    linear-gradient(var(--bp-line), var(--bp-line)) right bottom / 1px 7px no-repeat;
+}
+:root[data-style="blueprint"] .view-head h2 {
+  font-family: var(--bp-mono);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+:root[data-style="blueprint"] .view-head .desc { color: var(--text-secondary); font-size: 12.5px; }
+
+:root[data-style="blueprint"] .filters {
+  border: 1px dashed var(--bp-line-soft);
+  border-radius: 0;
+  background: var(--surface-1);
+}
+:root[data-style="blueprint"] .filters label {
+  font-family: var(--bp-mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+:root[data-style="blueprint"] .filters select,
+:root[data-style="blueprint"] .filters input,
+:root[data-style="blueprint"] .tabletools input,
+:root[data-style="blueprint"] .ann textarea,
+:root[data-style="blueprint"] .ann input,
+:root[data-style="blueprint"] .ann select,
+:root[data-style="blueprint"] .settings input[type="number"],
+:root[data-style="blueprint"] .settings input[type="text"],
+:root[data-style="blueprint"] .modal textarea {
+  border: 1px solid var(--bp-line-soft);
+  border-radius: 0;
+  background: var(--surface-1);
+  font-family: var(--bp-sans);
+  text-transform: none;
+  letter-spacing: 0;
+}
+:root[data-style="blueprint"] .custbar { border: 1px dashed var(--bp-line); border-radius: 0; background: var(--surface-1); }
+
+/* ------------------------------------------------------------------ widget cards: framed drawing sheets */
+:root[data-style="blueprint"] .grid { gap: 18px; }
+:root[data-style="blueprint"] .widget,
+:root[data-style="blueprint"] .settings .card {
+  position: relative;
+  padding: 14px 16px 12px;
+  border: 1px solid var(--bp-line);
+  border-radius: 0;
+  background: var(--surface-1);
+  /* the double rule: a 2px paper gap, then a soft inner line */
+  box-shadow: inset 0 0 0 2px var(--surface-1), inset 0 0 0 3px var(--bp-line-soft);
+}
+/* crop-mark corner ticks: one pseudo-element, eight 1px strokes extending each edge past its corner */
+:root[data-style="blueprint"] .widget::before,
+:root[data-style="blueprint"] .settings .card::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  bottom: -8px;
+  left: -8px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--bp-tick), var(--bp-tick)) left 0 top 7px / 14px 1px no-repeat,
+    linear-gradient(var(--bp-tick), var(--bp-tick)) left 7px top 0 / 1px 14px no-repeat,
+    linear-gradient(var(--bp-tick), var(--bp-tick)) right 0 top 7px / 14px 1px no-repeat,
+    linear-gradient(var(--bp-tick), var(--bp-tick)) right 7px top 0 / 1px 14px no-repeat,
+    linear-gradient(var(--bp-tick), var(--bp-tick)) left 0 bottom 7px / 14px 1px no-repeat,
+    linear-gradient(var(--bp-tick), var(--bp-tick)) left 7px bottom 0 / 1px 14px no-repeat,
+    linear-gradient(var(--bp-tick), var(--bp-tick)) right 0 bottom 7px / 14px 1px no-repeat,
+    linear-gradient(var(--bp-tick), var(--bp-tick)) right 7px bottom 0 / 1px 14px no-repeat;
+}
+:root[data-style="blueprint"] .settings .card { margin-bottom: 18px; }
+
+/* the title block: monospace caps over a dimension line with end ticks */
+:root[data-style="blueprint"] .whead {
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  background:
+    linear-gradient(var(--bp-line-soft), var(--bp-line-soft)) left bottom 3px / 100% 1px no-repeat,
+    linear-gradient(var(--bp-line-soft), var(--bp-line-soft)) left bottom / 1px 7px no-repeat,
+    linear-gradient(var(--bp-line-soft), var(--bp-line-soft)) right bottom / 1px 7px no-repeat;
+}
+:root[data-style="blueprint"] .whead h3,
+:root[data-style="blueprint"] .settings h3 {
+  font-family: var(--bp-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+:root[data-style="blueprint"] .whead .wdesc { color: var(--text-muted); font-size: 11.5px; }
+:root[data-style="blueprint"] .wfoot { font-family: var(--bp-mono); font-size: 10.5px; letter-spacing: 0.02em; }
+:root[data-style="blueprint"] .wfoot .src .dot { border-radius: 0; transform: rotate(45deg); }
+
+/* ------------------------------------------------------------------ KPI tiles: spec callouts with a balloon */
+:root[data-style="blueprint"] .kpis { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+:root[data-style="blueprint"] .kpis .tile {
+  position: relative;
+  padding: 10px 12px 10px 14px;
+  border: 1px solid var(--bp-line-soft);
+  border-left: 3px solid var(--bp-line);
+  border-radius: 0;
+  background: var(--surface-1);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+:root[data-style="blueprint"] .kpis .tile.link:hover { background: var(--surface-2); border-color: var(--bp-line); }
+:root[data-style="blueprint"] .kpis .tile .label {
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+  margin-bottom: 4px;
+  padding-right: 30px;  /* room for the balloon */
+  color: var(--text-secondary);
+  font-family: var(--bp-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+:root[data-style="blueprint"] .kpis .tile .value {
+  font-family: var(--bp-mono);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+:root[data-style="blueprint"] .kpis .tile .value.sm { font-size: 18px; }
+:root[data-style="blueprint"] .kpis .tile.hero .value { font-size: 36px; }
+:root[data-style="blueprint"] .kpis .tile .sub { margin-top: 4px; color: var(--text-muted); font-size: 11.5px; }
+:root[data-style="blueprint"] .kpis .tile .flag { display: none; }  /* the balloon replaces the dot */
+
+/* the balloon: an open circle with a center mark when the tile has no level; a status disc with a glyph per level
+   (! critical, filled triangle serious, open triangle warning, check good), so levels differ by shape, not only color */
+:root[data-style="blueprint"] .kpis .tile::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 22px;
+  height: 22px;
+  box-sizing: border-box;
+  border: 1px solid var(--bp-line);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--bp-line) 0, var(--bp-line) 2px, transparent 2.5px);
+  font: 700 12px/20px var(--bp-mono);
+  text-align: center;
+  pointer-events: none;
+}
+:root[data-style="blueprint"] .kpis .tile.critical::before { content: "!"; content: "!" / ""; background: var(--status-critical); border-color: var(--status-critical); color: var(--bp-glyph-critical); }
+:root[data-style="blueprint"] .kpis .tile.serious::before { content: "\25B2"; content: "\25B2" / ""; background: var(--status-serious); border-color: var(--status-serious); color: var(--bp-glyph); font-size: 9px; }
+:root[data-style="blueprint"] .kpis .tile.warning::before { content: "\25B3"; content: "\25B3" / ""; background: var(--status-warning); border-color: var(--status-warning); color: var(--bp-glyph); font-size: 10px; }
+:root[data-style="blueprint"] .kpis .tile.good::before { content: "\2713"; content: "\2713" / ""; background: var(--status-good); border-color: var(--status-good); color: var(--bp-glyph); }
+:root[data-style="blueprint"] .kpis .tile.critical { border-left-color: var(--status-critical); }
+:root[data-style="blueprint"] .kpis .tile.serious { border-left-color: var(--status-serious); }
+:root[data-style="blueprint"] .kpis .tile.warning { border-left-color: var(--status-warning); }
+:root[data-style="blueprint"] .kpis .tile.good { border-left-color: var(--status-good); }
+/* and the word, after the value like a unit: tile labels such as "Due within 30 days" do not name the level */
+:root[data-style="blueprint"] .kpis .tile.critical .value::after,
+:root[data-style="blueprint"] .kpis .tile.serious .value::after,
+:root[data-style="blueprint"] .kpis .tile.warning .value::after,
+:root[data-style="blueprint"] .kpis .tile.good .value::after {
+  margin-left: 8px;
+  color: var(--text-secondary);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+:root[data-style="blueprint"] .kpis .tile.critical .value::after { content: "Critical"; }
+:root[data-style="blueprint"] .kpis .tile.serious .value::after { content: "Serious"; }
+:root[data-style="blueprint"] .kpis .tile.warning .value::after { content: "Warning"; }
+:root[data-style="blueprint"] .kpis .tile.good .value::after { content: "Good"; }
+
+/* ------------------------------------------------------------------ tables: plain sans body, ruled caps header */
+:root[data-style="blueprint"] table.data { font-family: var(--bp-sans); }
+:root[data-style="blueprint"] table.data th {
+  background: var(--surface-1);
+  color: var(--text-secondary);
+  font-family: var(--bp-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  border-bottom: 0;
+  box-shadow: inset 0 -1px 0 var(--bp-line), inset 0 -3px 0 var(--surface-1), inset 0 -4px 0 var(--bp-line-soft);
+  padding-bottom: 7px;
+}
+:root[data-style="blueprint"] table.data tbody tr { transition: background-color 0.15s ease; }
+:root[data-style="blueprint"] table.data tbody tr.selected,
+:root[data-style="blueprint"] table.data tbody tr.selected:hover { background: var(--seq-100); }
+:root[data-style="blueprint"] .tabletools .count { font-family: var(--bp-mono); font-size: 10.5px; letter-spacing: 0.04em; }
+:root[data-style="blueprint"] .badge,
+:root[data-style="blueprint"] table.data .badge,
+:root[data-style="blueprint"] .datecell .st { border-radius: 2px; font-weight: 600; }
+:root[data-style="blueprint"] table.data .badge { border-color: var(--bp-line-soft); }
+/* tinted status badges read in primary ink inside tables too (the base "table.data .badge" rule would leave them in
+   secondary ink); the untinted neutral badge keeps secondary ink */
+:root[data-style="blueprint"] table.data .badge.b-good,
+:root[data-style="blueprint"] table.data .badge.b-warning,
+:root[data-style="blueprint"] table.data .badge.b-serious,
+:root[data-style="blueprint"] table.data .badge.b-critical,
+:root[data-style="blueprint"] table.data .badge.b-info,
+:root[data-style="blueprint"] table.data .badge.b-req { color: var(--text-primary); border-color: transparent; }
+:root[data-style="blueprint"] .md th, :root[data-style="blueprint"] .md td { border-color: var(--bp-line-soft); }
+:root[data-style="blueprint"] .md pre,
+:root[data-style="blueprint"] .settings pre,
+:root[data-style="blueprint"] .settings .problems pre { border: 1px dashed var(--bp-line-soft); border-radius: 0; font-family: var(--bp-mono); }
+:root[data-style="blueprint"] .md code { border-radius: 0; }
+
+/* ------------------------------------------------------------------ bars, legends, runway, lists */
+:root[data-style="blueprint"] .legend { font-family: var(--bp-mono); font-size: 11px; }
+:root[data-style="blueprint"] .legend .sw { border-radius: 0; }
+:root[data-style="blueprint"] .bars .bval { font-family: var(--bp-mono); font-size: 11px; }
+:root[data-style="blueprint"] .runway .axis .tick { font-family: var(--bp-mono); font-size: 10px; }
+:root[data-style="blueprint"] .item {
+  border: 1px solid var(--grid);
+  border-left: 2px solid var(--bp-line-soft);
+  border-radius: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+:root[data-style="blueprint"] .item:hover { background: var(--surface-2); border-left-color: var(--bp-line); }
+:root[data-style="blueprint"] .item .when { font-family: var(--bp-mono); font-size: 11px; }
+
+/* ------------------------------------------------------------------ drawer, modal, tooltip, toasts */
+:root[data-style="blueprint"] .overlay { background: var(--bp-scrim); }
+:root[data-style="blueprint"] .drawer { border-left: 3px double var(--bp-line); }
+:root[data-style="blueprint"] .drawer .dhead {
+  border-bottom: 0;
+  background:
+    linear-gradient(var(--bp-line), var(--bp-line)) left bottom 3px / 100% 1px no-repeat,
+    linear-gradient(var(--bp-line), var(--bp-line)) left bottom / 1px 7px no-repeat,
+    linear-gradient(var(--bp-line), var(--bp-line)) right bottom / 1px 7px no-repeat;
+  padding-bottom: 14px;
+}
+:root[data-style="blueprint"] .drawer .dhead h3,
+:root[data-style="blueprint"] .modal h3 {
+  font-family: var(--bp-mono);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+:root[data-style="blueprint"] .dsec h4 { font-family: var(--bp-mono); font-size: 10.5px; letter-spacing: 0.1em; color: var(--text-secondary); }
+:root[data-style="blueprint"] .modal { background: var(--bp-scrim); }
+:root[data-style="blueprint"] .modal .box {
+  border: 1px solid var(--bp-line);
+  border-radius: 0;
+  box-shadow: inset 0 0 0 2px var(--surface-1), inset 0 0 0 3px var(--bp-line-soft), var(--shadow);
+}
+:root[data-style="blueprint"] .tooltip {
+  border-radius: 0;
+  border: 1px solid var(--bp-line-soft);
+}
+:root[data-style="blueprint"] .tooltip .tv { font-family: var(--bp-mono); font-size: 12.5px; }
+:root[data-style="blueprint"] .toast { border-radius: 0; font-family: var(--bp-mono); font-size: 12px; }
+:root[data-style="blueprint"] .toast.err { background: var(--bp-err-bg); color: #ffffff; }
+
+/* ------------------------------------------------------------------ hero widget: the drawing's title block
+   hero.js reads --hero-ink, --hero-ink-2 and --hero-callout-*; the frame is heavier (a 2px rule outside the double
+   rule) and a small title-block cell sits in the lower right corner. */
+:root[data-style="blueprint"] .widget.widget-hero {
+  --hero-ink: var(--text-primary);
+  --hero-ink-2: var(--text-secondary);
+  --hero-callout-bg: var(--surface-2);
+  --hero-callout-ring: var(--bp-line-soft);
+  --hero-callout-ring-hover: var(--bp-line);
+  padding: 20px 22px 36px;
+  border: 2px solid var(--bp-line);
+  box-shadow: inset 0 0 0 3px var(--surface-1), inset 0 0 0 4px var(--bp-line);
+}
+:root[data-style="blueprint"] .widget.widget-hero::before { top: -9px; right: -9px; bottom: -9px; left: -9px; }
+:root[data-style="blueprint"] .widget.widget-hero::after {
+  content: "SAM \00B7  DWG 01 \00B7  REV A \00B7  SCALE NTS";
+  content: "SAM \00B7  DWG 01 \00B7  REV A \00B7  SCALE NTS" / "";
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  padding: 3px 10px;
+  border-top: 1px solid var(--bp-line);
+  border-left: 1px solid var(--bp-line);
+  color: var(--text-muted);
+  font: 600 10px/1.4 var(--bp-mono);
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+:root[data-style="blueprint"] .widget.widget-hero .whead { background: none; padding-bottom: 0; }
+:root[data-style="blueprint"] .widget-hero .hero:not(.tile) { gap: 12px; }
+:root[data-style="blueprint"] .widget-hero .hero-eyebrow {
+  font-family: var(--bp-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--text-secondary);
+}
+:root[data-style="blueprint"] .widget-hero .hero-title {
+  padding-bottom: 10px;
+  font-family: var(--bp-mono);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background:
+    linear-gradient(var(--bp-line), var(--bp-line)) left bottom 3px / 100% 1px no-repeat,
+    linear-gradient(var(--bp-line), var(--bp-line)) left bottom / 1px 7px no-repeat,
+    linear-gradient(var(--bp-line), var(--bp-line)) right bottom / 1px 7px no-repeat;
+}
+:root[data-style="blueprint"] .widget-hero .hero-sub { margin-top: 0; color: var(--text-secondary); }
+:root[data-style="blueprint"] .widget-hero .hero-callout { border-radius: 0; border-style: dashed; transition: border-color 0.15s ease; }
+:root[data-style="blueprint"] .widget-hero .hero-callout:hover { border-style: solid; }
+:root[data-style="blueprint"] .widget-hero .hero-callout .hc-label {
+  font-family: var(--bp-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ------------------------------------------------------------------ motion */
+@media (prefers-reduced-motion: reduce) {
+  :root[data-style="blueprint"] *,
+  :root[data-style="blueprint"] *::before,
+  :root[data-style="blueprint"] *::after { transition: none !important; animation: none !important; }
+}
+
+/* ------------------------------------------------------------------ print: plain paper, no grid
+   The balloons keep their status discs on paper (a glyph on no disc loses its meaning). */
+@media print {
+  :root[data-style="blueprint"] body { background: #ffffff; background-image: none; }
+  :root[data-style="blueprint"] .widget::before { display: none; }
+  :root[data-style="blueprint"] .kpis .tile { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ------------------------------------------------------------------ forced colors (Windows contrast themes):
+   the system repaints colors; drop the paper grid and the decorative corner ticks */
+@media (forced-colors: active) {
+  :root[data-style="blueprint"] body { background-image: none; }
+  :root[data-style="blueprint"] .widget::before,
+  :root[data-style="blueprint"] .settings .card::before,
+  :root[data-style="blueprint"] .widget.widget-hero::after { display: none; }
+}
