@@ -91,7 +91,7 @@ def test_resolver_matches_the_workbook_on_disk(demo, today):
     import portfolio_resolve as pr
 
     rows = {r["title"]: r for r in pr.resolve(pr.load(), today)}
-    path = glob.glob(os.path.join(demo.out, "tracker", "CURRENT*.xlsx"))[0]
+    path = glob.glob(os.path.join(demo.out, "tracker", "Renewals Tracker FY*.xlsx"))[0]
     wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
     try:
         sheet = list(wb[pr.TRACKER_SHEET].iter_rows(values_only=True))

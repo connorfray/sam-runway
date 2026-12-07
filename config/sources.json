@@ -11,7 +11,7 @@
       "group": "core",
       "enabled": true,
       "path": "demo/tracker",
-      "glob": "CURRENT*Renewals*Tracker*.xlsx",
+      "glob": "Renewals*Tracker*FY*.xlsx",
       "pick": "newest",
       "stale_after_days": 21,
       "alert_when_stale": true,

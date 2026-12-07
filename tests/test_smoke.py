@@ -72,8 +72,8 @@ def test_tracker_workbook_layout(demo, today):
     from server import util
 
     fy = util.fy_label(util.current_fiscal_year(TODAY, 7))     # the label of the fiscal year the fixed day falls in
-    files = glob.glob(os.path.join(demo.out, "tracker", "FY* Renewals Tracker_*.xlsx"))
-    assert [os.path.basename(f) for f in files] == [f"{fy} Renewals Tracker_{today.month}.{today.day}.{today.year % 100}.xlsx"]
+    files = glob.glob(os.path.join(demo.out, "tracker", "Renewals Tracker FY*_*.xlsx"))
+    assert [os.path.basename(f) for f in files] == [f"Renewals Tracker {fy}_{today.isoformat()}.xlsx"]
     wb = openpyxl.load_workbook(files[0], read_only=True)
     assert wb.sheetnames == ["Renewals", "Dashboard", "PO History"]
     header = [c for c in next(wb["Renewals"].iter_rows(min_row=1, max_row=1, values_only=True))]

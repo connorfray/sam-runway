@@ -132,7 +132,7 @@ DOCTRINE_RX = re.compile(r"\bD\d{1,2}\b")
 # every title in the notes and from options.stop_words are added at load time.
 DEFAULT_STOP_WORDS = set("""Customer Agreement Order Form Forms Product Descriptions Administrative Users Data
 Learning Total Invoice Solution Support Underlying General Terms Known Folder Move Platform API Monthly Status
-Board Standing Committees Title Managed Titles Working Renewals Enterprise Premium Standard Commercial Special
+Board Standing Committees Title Managed Titles Renewals Working Tracker Enterprise Premium Standard Commercial Special
 Extra Usage Compliance Playbook Privacy Leadership License Request Access Software Management Library Admin
 Console User Sync Tool High Water Marks Student Use Benefit Unified Credits Public Field Sales Reduction Option
 Extend Professional Media Cloud Success Plans Experience Count Date Associate Strategic Sourcing Manager Senior

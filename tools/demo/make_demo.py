@@ -19,7 +19,7 @@ set on purpose (newest file per folder, files newer than a brief); a copy made b
 (a fresh clone, for example) should be regenerated.
 
 What is written under the output folder:
-    tracker/          the working renewals workbook, and earlier versions under tracker/Archive
+    tracker/          the renewals tracker workbook, and earlier versions under tracker/Archive
     servicenow/       the ServiceNow contract export (parents and yearly children), an earlier one under Archive
     contract_matrix/  the contract matrix workbook (seven sheets)
     vendor_library/   one folder per vendor with placeholder documents, and the vendor briefs
@@ -86,9 +86,9 @@ def sources_config(base: str = "demo", company: dict | None = None) -> dict:
         "roots": [base],
         "sources": [
             {"id": "renewals", "type": "renewals_sheet", "label": "Renewals tracker (Excel workbook)", "short": "Renewals tracker",
-             "group": "core", "enabled": True, "path": p("tracker"), "glob": "CURRENT*Renewals*Tracker*.xlsx",
+             "group": "core", "enabled": True, "path": p("tracker"), "glob": "Renewals*Tracker*FY*.xlsx",
              "pick": "newest", "stale_after_days": 21, "alert_when_stale": True, "options": {"sheet": "Renewals"},
-             "note": "Only the file named CURRENT in this folder is read (not its subfolders)."},
+             "note": "The newest tracker file in this folder is read (not its subfolders)."},
             {"id": "sn", "type": "sn_contracts", "label": "ServiceNow parent contracts (contract export)", "short": "ServiceNow",
              "group": "core", "enabled": True, "path": p("servicenow"), "glob": "ast_contract*.csv", "pick": "newest",
              "stale_after_days": 45, "options": {"parents_only": True}},
@@ -209,7 +209,7 @@ def generate(out: str, today: dt.date, seed: int = DEFAULT_SEED, snapshots: bool
     tracker_files = []
     for day, rows in versions:
         current = day == today
-        path = os.path.join(tracker_dir if current else os.path.join(tracker_dir, "Archive"), core.tracker_name(P, day, current))
+        path = os.path.join(tracker_dir if current else os.path.join(tracker_dir, "Archive"), core.tracker_name(P, day))
         core.write_tracker(P, rows, day, path)
         tracker_files.append((day, path))
     tracker_path = tracker_files[-1][1]

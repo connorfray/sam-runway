@@ -80,9 +80,10 @@ def tracker_headers(fy_label: str) -> list[str]:
             "Procurement Assignee", "SAM Owner", "Procurement Case #", "Notes / Next Steps", "Updated in SN?"]
 
 
-def tracker_name(P, day: dt.date, current: bool = True) -> str:
+def tracker_name(P, day: dt.date) -> str:
+    """Renewals Tracker FY27_2026-12-07.xlsx: the same name for the current workbook and its archived versions."""
     fy = io.fy_label(io.fy_of(day, P.fy_month))
-    return f"{'' if current else ''}{fy} Renewals Tracker_{io.mdy(day).replace('/', '.')}.xlsx"
+    return f"Renewals Tracker {fy}_{day.isoformat()}.xlsx"
 
 
 def tracker_cells(P, t, day: dt.date) -> list:

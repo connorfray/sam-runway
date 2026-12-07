@@ -107,7 +107,7 @@ def tracker_path(state) -> str:
     path = paths[0]
     src = next((s for s in state.sources.get("sources", []) if s.get("id") == "renewals"), {}) or {}
     folder = os.path.dirname(path)
-    others = [p for p in glob.glob(os.path.join(folder, src.get("glob") or "CURRENT*Renewals*Tracker*.xlsx"))
+    others = [p for p in glob.glob(os.path.join(folder, src.get("glob") or "Renewals*Tracker*FY*.xlsx"))
               if os.path.normcase(p) != os.path.normcase(path) and not os.path.basename(p).startswith("~$")]
     if others:
         names = ", ".join(os.path.basename(p) for p in others[:3])

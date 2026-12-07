@@ -38,7 +38,7 @@ Decisions made while turning a private, single-team dashboard into the public SA
 
 - **One shared fictional company.** All demo data comes from `tools/demo/company.json` (Larkfield Group), the same file the other SAM family demos use. No other vendor or people names are invented by the generator; a few extra products were added under listed vendors to reach 74 titles.
 - **`demo/` is generated, not committed.** Dates are relative to the day the generator runs and file modified times carry meaning, and git preserves neither. `docs/demo/index.html` is a committed standalone snapshot for static hosting; rebuild it with `server/app.py build` and copy `snapshot/SAM_Runway_latest.html` over it.
-- **The demo tracker is a plain workbook** (`demo/tracker/FY<yy> Renewals Tracker_<m>.<d>.<yy>.xlsx`, sheet `Renewals`) so other tools can read it as a renewal-dates feed.
+- **The demo tracker is a plain workbook** (`demo/tracker/Renewals Tracker FY<yy>_<YYYY-MM-DD>.xlsx`, sheet `Renewals`; earlier versions under `demo/tracker/Archive`) so other tools can read it as a renewal-dates feed.
 
 ## One story with SAM Daybook
 

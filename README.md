@@ -75,7 +75,7 @@ Remove or disable (`"enabled": false`) the sources you do not have. The dashboar
 
 | Loader type | Reads |
 |---|---|
-| `renewals_sheet` | The renewals tracker workbook: one row per title with dates, notice columns, PO status and dollars. File name pattern `FY27 Renewals Tracker_3.14.27.xlsx` |
+| `renewals_sheet` | The renewals tracker workbook: one row per title with dates, notice columns, PO status and dollars. File name pattern `Renewals Tracker FY27_2027-03-14.xlsx` |
 | `sn_contracts`, `sn_child_contracts` | A ServiceNow `ast_contract` CSV export: parent contracts, and one child contract per year with `yearly_cost` for spend |
 | `contract_matrix` | A workbook of deep contract reads: agreements, pricing lines, clauses, deadlines, contacts, open gaps, runs |
 | `vendor_folders`, `vendor_briefs` | A folder tree with one folder per vendor, and renewal briefs in markdown inside them |

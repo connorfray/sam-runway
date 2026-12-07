@@ -1,8 +1,8 @@
-"""Working renewals tracker workbook (FYxx Renewals Tracker*.xlsx): one record per title.
+"""Renewals tracker workbook (Renewals Tracker FYxx*.xlsx): one record per title.
 
 Source config example:
     {"id": "renewals", "type": "renewals_sheet", "label": "Renewals tracker",
-     "path": "demo/tracker", "glob": "CURRENT*Renewals*Tracker*.xlsx", "pick": "newest",
+     "path": "demo/tracker", "glob": "Renewals*Tracker*FY*.xlsx", "pick": "newest",
      "also_paths": ["demo/inbox"],
      "options": {"sheet": "Renewals", "owner_fixes": {"Whitlok": "Whitlock"}}}
 
@@ -10,8 +10,8 @@ File discovery
     "path" is a folder (searched with "glob", default "*.xlsx") or one explicit file (which pins the source).
     "also_paths" (optional, one path or a list) are further folders or files searched the same way. Every match
     whose name parses as
-        FY<yy> Renewals Tracker[_<m>.<d>.<yy> | _v<n> | (<n>)][ (<n>)][_<tag>].xlsx
-    (for example "FY27 Renewals Tracker_3.14.27.xlsx"; spaces and underscores are interchangeable)
+        Renewals Tracker FY<yy>[_<YYYY-MM-DD> | _v<n> | (<n>)][ (<n>)][_<tag>].xlsx
+    (for example "Renewals Tracker FY27_2027-03-14.xlsx"; spaces and underscores are interchangeable)
     is ranked by fiscal year, then by the later of the date in the name and the workbook's last-saved date, then
     by file modified time. The first candidate that has the wanted sheet with "Title" and "End Date" in row 1
     wins. Files starting "~$" are ignored. When no name parses, the newest match is used with a warning.
@@ -81,11 +81,11 @@ from .. import util
 
 TYPE = "renewals_sheet"
 
-# "FY27 Renewals Tracker_3.14.27.xlsx" and its variants: the CURRENT prefix is optional, a browser
-# copy suffix " (1)" may follow the date, and a tag such as "_edited" marks a derived copy (an edited export).
+# "Renewals Tracker FY27_2027-03-14.xlsx" and its variants: a version "_v2" or a number "(2)" may stand in for the
+# date, a browser copy suffix " (1)" may follow it, and a tag such as "_edited" marks a derived copy (an edited export).
 NAME_RX = re.compile(
-    r"^(?:CURRENT[ _]-[ _])?FY(?P<fy>\d{2})[ _]Renewals[ _]Tracker"
-    r"(?:[ _]*(?:(?P<m>\d{1,2})\.(?P<d>\d{1,2})\.(?P<y>\d{2})|v(?P<v>\d+)|\((?P<n>\d+)\)))?"
+    r"^Renewals[ _]Tracker[ _]FY(?P<fy>\d{2})"
+    r"(?:[ _]*(?:(?P<date>\d{4}-\d{2}-\d{2})|v(?P<v>\d+)|\((?P<n>\d+)\)))?"
     r"(?:[ _]*\((?P<copy>\d+)\))?(?:[ _](?P<tag>[A-Za-z][A-Za-z0-9 _-]*?))?\.xlsx$",
     re.I,
 )
@@ -159,9 +159,9 @@ def _parse_name(path: str) -> dict | None:
     if not m:
         return None
     info: dict[str, Any] = {"path": path, "fy": int(m.group("fy")), "date": None, "v": None, "n": None}
-    if m.group("m"):
+    if m.group("date"):
         try:
-            info["date"] = _dt.date(2000 + int(m.group("y")), int(m.group("m")), int(m.group("d"))).isoformat()
+            info["date"] = _dt.date.fromisoformat(m.group("date")).isoformat()
         except ValueError:
             info["date"] = None
     info["tag"] = m.group("tag")
@@ -254,7 +254,7 @@ def discover_file(source: dict, sheet: str, warnings: list[str]) -> tuple[str, d
 
     parsed = [i for i in (_parse_name(p) for p in hits) if i]
     if not parsed:
-        warnings.append("no file name matched the FYxx Renewals Tracker pattern; using newest match")
+        warnings.append("no file name matched the Renewals Tracker FYxx pattern; using newest match")
         hits.sort(key=os.path.getmtime, reverse=True)
         return hits[0], None, [{"file": os.path.basename(p), "folder": os.path.dirname(p), "picked": p == hits[0]}
                                for p in hits]
