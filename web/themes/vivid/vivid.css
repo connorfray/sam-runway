@@ -216,6 +216,23 @@
 :root[data-style="vivid"] .topbar .btn:hover { background: var(--vv-glass-hover); border-color: rgba(255, 255, 255, 0.55); color: var(--brand-ink); }
 :root[data-style="vivid"] .topbar .btn.active { background: #ffffff; border-color: #ffffff; color: #0b3a75; }
 :root[data-style="vivid"] .topbar .btn.ghost { min-width: 32px; padding-left: 9px; padding-right: 9px; }
+/* the "Data read" chip sits on the gradient too: white ink on glass like the buttons, in day and night. The base rule
+   in styles.css draws it in --text-secondary for a plain header, which was unreadable on the banner. Each state keeps
+   its own icon shape and word; the icon colors are light tints that hold 3:1 or better on the gradient. */
+:root[data-style="vivid"] .topbar .datachip {
+  border: 1px solid var(--vv-glass-line);
+  background: var(--vv-glass);
+  color: var(--brand-ink);
+  font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+:root[data-style="vivid"] .topbar .datachip:hover { background: var(--vv-glass-hover); border-color: rgba(255, 255, 255, 0.55); color: var(--brand-ink); }
+:root[data-style="vivid"] .topbar .datachip.ok .ico { color: #a7f3d0; }
+:root[data-style="vivid"] .topbar .datachip.warn { border-color: #fde68a; background: rgba(253, 230, 138, 0.22); }
+:root[data-style="vivid"] .topbar .datachip.warn .ico { color: #fde68a; }
+:root[data-style="vivid"] .topbar .datachip.bad { border-color: #fecaca; background: rgba(254, 202, 202, 0.24); }
+:root[data-style="vivid"] .topbar .datachip.bad .ico { color: #fecaca; }
+:root[data-style="vivid"] .topbar .datachip.new { border-color: #ffffff; background: rgba(255, 255, 255, 0.18); }
 :root[data-style="vivid"] .topbar select.style-pick {
   -webkit-appearance: none;
   appearance: none;
