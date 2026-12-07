@@ -72,6 +72,8 @@ CACHE_FILE = os.path.join(util.CACHE_DIR, "datasets.json")
 STATUS_FILE = os.path.join(util.CACHE_DIR, "last_refresh.json")
 PUBLISH_STATUS_FILE = os.path.join(util.CACHE_DIR, "publish_status.json")  # the last publish, from any process
 VERSION = "1.0.0"
+APP_ID = "sam-runway"  # what /api/ping answers in "app", so a sibling tool can tell which program holds the port
+DEMO_DIR = os.path.join(util.APP_DIR, "demo")  # where tools/demo/make_demo.py writes the made-up sources
 _STARTED = str(int(time.time()))  # tells one server run from the next in status "data_version"
 _WATCH_MEM: dict = {}  # the file watcher's memory between checks (server/watcher.py)
 
@@ -109,6 +111,28 @@ def tracker_write_enabled(config: dict | None) -> bool:
     """True only when dashboard.json has "tracker_write": {"enabled": true}. Everything that edits the tracker
     workbook, writes sync results into it, or saves an uploaded ServiceNow export next to the sources asks this."""
     return tracker_sync.write_enabled(config)
+
+
+def source_profile(sources_doc: dict | None) -> str:
+    """"demo" when every configured source path (path and also_paths, enabled or not) sits inside the app's demo
+    folder, else "real". A config with no source path at all is "real": nothing says it is the demo."""
+    paths: list[str] = []
+    for src in (sources_doc or {}).get("sources") or []:
+        if not isinstance(src, dict):
+            continue
+        extra = src.get("also_paths") or []
+        extra = [extra] if isinstance(extra, str) else list(extra)
+        paths += [str(p) for p in [src.get("path")] + extra if p]
+    if not paths:
+        return "real"
+    return "demo" if all(util.is_under(p, [DEMO_DIR]) for p in paths) else "real"
+
+
+def ping_payload() -> dict:
+    """GET /api/ping: which program this is and which data it reads. No file is read and no refresh starts."""
+    with STATE.lock:
+        sources = STATE.sources
+    return {"app": APP_ID, "version": VERSION, "profile": source_profile(sources)}
 
 
 def _norm_roots(roots) -> list[str]:
@@ -1140,6 +1164,8 @@ class Handler(BaseHTTPRequestHandler):
                     return self._send_json({"status": STATE.status_payload(), "datasets": STATE.datasets})
             if u.path == "/api/status":
                 return self._send_json(STATE.status_payload())
+            if u.path == "/api/ping":
+                return self._send_json(ping_payload())
             if u.path in ("/api/title", "/api/titles"):
                 # read-only lookups for questions about titles; see server/title_facts.py
                 with STATE.lock:

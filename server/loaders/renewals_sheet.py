@@ -34,13 +34,16 @@ Workbook layout
         Non-renewal Notice By                date
         Previous $                           number (last fiscal year's annual cost)
         FY<yy> $                             number (this fiscal year's cost; the header carries the year,
-                                             for example "FY27 $")
+                                             for example "FY27 $"; "Renewal $" is read when no such header
+                                             is there)
         Procurement Assignee, SAM Owner      text
         Procurement Case #                   text or number (also "Intake Ticket", "Ticket #")
         Notes / Next Steps                   free text; m/d/yy dates in it date the latest note
         Updated in SN?                       Yes | No
         Contract #                           optional
-    Alternative header spellings are listed in COLUMNS below. Missing optional columns load as null with a warning.
+    Alternative header spellings are listed in COLUMNS below, among them SAM Daybook's own names (Quarter Due,
+    Business Owner, Buyer, Contract Owner, Ticket Updated?, Renewal $), so a tracker kept in that format loads
+    as is. Missing optional columns load as null with a warning.
     Optional sheet "Dashboard": cell B2 (a date) is a fallback as-of date.
     Optional PO history sheets: any other sheet with a "Title" column and one or more "FY<yy> PO" columns; the
     newest year's PO numbers become each title's previous POs.
@@ -108,11 +111,13 @@ STATUS_ORDER = ["Overdue / Lapsed", "Within 30 days", "Within 60 days", "Within 
                 "Within 120 days", "Within 180 days", "Beyond 180 days", "No end date",
                 PO_REQ, "PO Issued", "Not Renewing"]
 
-# output key -> list of acceptable header names (compared case- and space-insensitively)
+# output key -> list of acceptable header names (compared case- and space-insensitively). The first name is this
+# app's own; SAM Daybook's tracker names six columns differently (Quarter Due, Business Owner, Buyer, Contract
+# Owner, Ticket Updated?, and Renewal $ for the year's dollars: see FY_DOLLAR_ALIASES), and those are read too.
 COLUMNS: dict[str, list[str]] = {
     "raw_renewal_status": ["Renewal Status", "Renewal Window", "Status"],
-    "raw_fy_qtr_due": ["FY Qtr Due"],
-    "service_owner": ["Service Owner", "SERVICE OWNER"],
+    "raw_fy_qtr_due": ["FY Qtr Due", "Quarter Due"],
+    "service_owner": ["Service Owner", "SERVICE OWNER", "Business Owner"],
     "title": ["Title", "TITLE"],
     "reseller": ["Reseller", "RESELLER (IF APPLICABLE)"],
     "po": ["PO"],
@@ -124,14 +129,15 @@ COLUMNS: dict[str, list[str]] = {
                         "Non-renewal Notice Required?"],
     "notice_by": ["Non-renewal Notice By", "Notice By"],
     "previous_dollars": ["Previous $", "Previous Annual", "Previous"],
-    "procurement_assignee": ["Procurement Assignee", "Procurement Asignee", "Procurement"],
-    "sam_owner": ["SAM Owner"],
+    "procurement_assignee": ["Procurement Assignee", "Procurement Asignee", "Procurement", "Buyer"],
+    "sam_owner": ["SAM Owner", "Contract Owner"],
     "intake_ticket": ["Procurement Case #", "Procurement Case", "Intake Ticket", "Intake Ticket?", "Ticket #"],
     "notes": ["Notes / Next Steps", "Notes", "NOTES"],
-    "updated_in_sn": ["Updated in SN?", "Updated in SN"],
+    "updated_in_sn": ["Updated in SN?", "Updated in SN", "Ticket Updated?"],
     "contract_number": ["Contract #", "Contract Number"],
 }
-
+# the year's dollars when no "FY<yy> $" header is there (SAM Daybook's name for the column); it carries no year
+FY_DOLLAR_ALIASES = ["Renewal $"]
 
 
 def owner_fixes(opts: dict | None) -> list[tuple[re.Pattern, str]]:
@@ -572,6 +578,8 @@ def load(source: dict, ctx) -> LoadResult:
         if m:
             fy_col, fy_from_header = i, int(m.group(1))
             break
+    if fy_col is None:
+        fy_col = next((by_key[_hkey(n)] for n in FY_DOLLAR_ALIASES if _hkey(n) in by_key), None)
     col["fy_dollars"] = fy_col
     if col["title"] is None or col["end_date"] is None:
         raise ValueError(f"{fname}: sheet {sheet!r} lacks Title / End Date headers: {list(header)}")
@@ -651,7 +659,7 @@ def load(source: dict, ctx) -> LoadResult:
             # Previous $ as it stands: kept equal to ServiceNow's last-fiscal-year spend by the tracker sync, or edited
             "tracker_previous": util.to_number(cell(r, "previous_dollars")),
             "fy_dollars_est": fyd,
-            "fy_dollars_basis": f"{fy_label} $" if fyd is not None else None,
+            "fy_dollars_basis": ((f"{fy_label} $" if fy_label else _text(header[fy_col])) if fyd is not None else None),
             "procurement_assignee": assignee,
             "sam_owner": sam_owner,
             "intake_ticket": _intake(cell(r, "intake_ticket")),

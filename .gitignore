@@ -4,10 +4,10 @@ __pycache__/
 *.pyc
 .pytest_cache/
 
-# written at run time
-data/
-snapshot/
-demo/
+# written at run time (the generated demo sources: only demo/ at the top, not tools/demo or docs/demo)
+/data/
+/snapshot/
+/demo/
 
 # config backups written by the app
 config/*.bak

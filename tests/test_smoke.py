@@ -319,3 +319,83 @@ def test_generator_is_deterministic(demo, today, run):
             with open(os.path.join(demo.out, rel), encoding="utf-8") as fh:
                 text = fh.read()
             assert chr(0x2014) not in text and chr(0x2013) not in text, rel
+
+
+# ---------------------------------------------------------------- (g) the family: ping, and a sibling's tracker
+def test_source_profile_is_demo_only_inside_the_demo_folder(demo):
+    import make_demo
+    from server import app
+
+    shipped = json.load(open(os.path.join(APP_DIR, "config", "sources.json"), encoding="utf-8"))
+    assert app.source_profile(shipped) == "demo"                       # the shipped config points at demo/
+    assert app.source_profile(make_demo.sources_config("demo")) == "demo"
+    assert app.source_profile(make_demo.sources_config(os.path.join(APP_DIR, "demo"))) == "demo"
+    assert app.source_profile(make_demo.sources_config(demo.out)) == "real"   # the same files anywhere else
+    one_outside = make_demo.sources_config("demo")
+    one_outside["sources"][0]["also_paths"] = [os.path.join(demo.base, "inbox")]
+    assert app.source_profile(one_outside) == "real"
+    lookalike = make_demo.sources_config("demo")
+    lookalike["sources"][1]["path"] = "demo2/servicenow"
+    assert app.source_profile(lookalike) == "real"
+    assert app.source_profile({}) == "real" and app.source_profile({"sources": []}) == "real"
+
+
+def test_api_ping_answers_app_version_and_profile(monkeypatch):
+    """GET /api/ping over HTTP on a free port: no data is loaded and nothing is refreshed for it."""
+    import threading
+    import urllib.request
+
+    import make_demo
+    from server import app
+
+    monkeypatch.setattr(app.STATE, "sources", make_demo.sources_config("demo"))
+    httpd = app.DashboardServer(("127.0.0.1", 0), app.Handler)
+    port = httpd.server_address[1]
+    thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+    thread.start()
+    try:
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/ping", timeout=10) as resp:
+            assert resp.status == 200
+            assert json.loads(resp.read().decode("utf-8")) == {"app": "sam-runway", "version": app.VERSION, "profile": "demo"}
+        monkeypatch.setattr(app.STATE, "sources", make_demo.sources_config(os.path.join(os.path.dirname(APP_DIR), "elsewhere")))
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/ping", timeout=10) as resp:
+            assert json.loads(resp.read().decode("utf-8"))["profile"] == "real"
+    finally:
+        httpd.shutdown()
+        httpd.server_close()
+        thread.join(timeout=10)
+
+
+def test_tracker_with_sam_daybook_headers_loads_every_column(tmp_path, today):
+    """SAM Daybook names six tracker columns differently; a tracker in that format loads with none of them empty."""
+    from server.loaders import LoadContext, renewals_sheet
+
+    headers = ["Renewal Status", "Quarter Due", "Business Owner", "Title", "Reseller", "PO", "PO Issued?", "Start Date",
+               "End Date", "Notice Required for Non-renewal?", "Non-renewal Notice By", "Previous $", "Renewal $", "Buyer",
+               "Contract Owner", "Intake Ticket", "Notes / Next Steps", "Ticket Updated?"]
+    end = today + dt.timedelta(days=50)
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.title = "Renewals"
+    ws.append(headers)
+    ws.append(["Within 60 days", "FY27 Q3", "Tomas Reyes", "Brightwater ERP Cloud", "Brightwater Software", "PO-1048201", "Yes",
+               dt.datetime(2026, 4, 2), dt.datetime(end.year, end.month, end.day), "Yes",
+               dt.datetime(2027, 3, 2), 402880.82, 436720, "Priya Raman", "Dana Whitlock", "PRC0030420",
+               "Options under review", "No"])
+    path = str(tmp_path / "Renewals_Tracker_DEMO.xlsx")
+    wb.save(path)
+    wb.close()
+    ctx = LoadContext(config={"fiscal_year_start_month": 7}, roots=[str(tmp_path)], previous={}, today=TODAY)
+    res = renewals_sheet.load({"id": "renewals", "type": "renewals_sheet", "path": path, "options": {"sheet": "Renewals"}}, ctx)
+    (rec,) = res.datasets[""]
+    assert rec["raw_fy_qtr_due"] == "FY27 Q3" and rec["service_owner"] == "Tomas Reyes"
+    assert rec["procurement_assignee"] == "Priya Raman" and rec["sam_owner"] == "Dana Whitlock"
+    assert rec["updated_in_sn"] == "No" and rec["fy_dollars"] == 436720 and rec["fy_dollars_basis"] == "Renewal $"
+    assert rec["intake_ticket"] == "PRC0030420" and rec["tracker_previous"] == 402880.82
+    assert rec["end_date"] == end.isoformat() and rec["notice_by"] == "2027-03-02" and rec["po_issued"] == "Yes"
+    found = res.meta["extra"]["columns_found"]
+    assert not [k for k, v in found.items() if v is None and k not in ("contract_number", "po_prev")], found
+    assert not [w for w in res.meta["warnings"] if "columns not found" in w]
+    # this app's own header still wins when a sheet has both
+    assert renewals_sheet.COLUMNS["service_owner"][0] == "Service Owner"
+    assert renewals_sheet.COLUMNS["raw_fy_qtr_due"][0] == "FY Qtr Due"

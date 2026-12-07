@@ -38,6 +38,20 @@ Decisions made while turning a private, single-team dashboard into the public SA
 - **`demo/` is generated, not committed.** Dates are relative to the day the generator runs and file modified times carry meaning, and git preserves neither. `docs/demo/index.html` is a committed standalone snapshot for static hosting; rebuild it with `server/app.py build` and copy `snapshot/SAM_Runway_latest.html` over it.
 - **The demo tracker is a plain workbook** (`demo/tracker/FY<yy> Renewals Tracker_<m>.<d>.<yy>.xlsx`, sheet `Renewals`) so other tools can read it as a renewal-dates feed.
 
+## One story with SAM Daybook
+
+An integration check found that SAM Daybook's demo and this one named the same 15 titles with different dates, amounts and statuses (Tessaly CRM ended on a different day at a different price, with a PO in one demo and open in the other). These choices make the two demos one story; `docs/FAMILY.md` has the cross-check.
+
+- **This generator is the single source of truth.** It writes `tools/demo/portfolio.json`, the per-title facts behind the tracker with no dates in them (days to the term end, notice days, term length, amounts, ServiceNow terms for Previous $, PO and requisition numbers, owners, the fixed tracker notes). The facts are the same whatever day the demo is built (a test builds them on fourteen days from July 2026 to June 2028), so the file is committed and only changes when the plan does. Dates would have made the file go stale every day.
+- **The date rules travel with the facts.** `tools/demo/portfolio_resolve.py` (standard library only) turns the facts into one day's tracker rows and cells. Other demos carry an unchanged copy of it rather than their own reading of the rules, and a test here checks it against the generator's own tracker cells on those fourteen days.
+- **Generated tracker notes are not shared.** About half the titles get a routine note picked at random ("Renewal quote requested from the vendor..."). Only the fixed, story-bearing notes are in `portfolio.json`; a copy built from the file leaves the other Notes cells empty. Dates, amounts and statuses are unaffected.
+- **`portfolio.json` is written only by a default run** (default seed, output into `demo/`). SAM Daybook's tests run this generator into a temp folder, and a test must not write into a sibling repository.
+- **`company.json` lists every product either demo uses**, including the three department contracts as `<product> (<department>)`, and is byte-identical in `tools/demo/`, in SAM Daybook's `scripts/demo/` and in the shared `sam-demo-company` folder. A test fails when a tracker title is not a product of its vendor, or a product is neither on the tracker nor on the deliberate off-tracker list.
+- **`GET /api/ping`** answers `{"app": "sam-runway", "version", "profile"}` with no file read, so a sibling can tell which program holds a port. `profile` is `demo` only when every configured source path (enabled or not, `also_paths` too) sits inside the app's own `demo/` folder; anything else, or no path at all, is `real`, so a real config is never mistaken for the demo.
+- **SAM Daybook's tracker headers are aliases.** `Quarter Due`, `Business Owner`, `Buyer`, `Contract Owner` and `Ticket Updated?` are extra spellings of this app's columns; `Renewal $` stands for the year's dollars only when there is no `FY<yy> $` header, and the basis label then reads "Renewal $" because the header names no year. This app's own header wins when a sheet has both.
+- **`.gitignore` is anchored.** It said `demo/`, which also ignored `tools/demo/` and `docs/demo/`, so the first commit left out the demo generator and the demo snapshot and a fresh clone could not build the demo. It now ignores `/demo/`, `/data/` and `/snapshot/` at the top only.
+- **`.gitattributes` covers the three shared files only** (`eol=lf`), so a byte comparison with the other repositories holds on any PC. Every other file keeps the repository's usual line-end handling, so nothing else is rewritten.
+
 ## Kept on purpose, and why the scanner may still flag them
 
 - "REQ in Progress" (a tracker status), "service owner" (a tracker column), "(name)" (the redaction token and JavaScript parameters): generic words.
@@ -52,3 +66,4 @@ Decisions made while turning a private, single-team dashboard into the public SA
 - **Spend treemap grouping.** Two Spend widgets group by the tracker's reseller column under the label "Vendor", so resellers and the purchasing-card label appear next to vendors. This matches the original; a `vendor_group` field exists if a cleaner grouping is wanted.
 - **Sweep column names.** The notice-sweep workbook keeps terse headers ("J after", "K after", "Basis (paper)") that refer to tracker columns. Renaming them needs the generator and the config changed together.
 - **Other platforms.** Only Windows was tested.
+- **The shared company folder has no history.** `sam-demo-company/company.json` is the family's master copy but is not in any repository; the copies in the two demos are. Consider putting it under version control or naming one demo's copy the master.

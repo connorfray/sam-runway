@@ -1,0 +1,5 @@
+# The files the other SAM family demos carry as unchanged copies keep LF line ends in every checkout, so a
+# byte for byte comparison between the repositories holds whatever core.autocrlf is on the PC.
+tools/demo/company.json text eol=lf
+tools/demo/portfolio.json text eol=lf
+tools/demo/portfolio_resolve.py text eol=lf

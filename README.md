@@ -25,7 +25,11 @@ python -m venv .venv
 
 On Windows you can also double-click **Start Dashboard.bat** after generating the demo.
 
-`make_demo.py` is a seeded generator: it writes a fictional mid-size company's portfolio (74 tracker titles across 45 vendors) as source files in the same formats the loaders read, with every date placed relative to the day you run it, so the demo always looks current. Run it again any time; it rewrites only `demo/` and its own snapshot history under `data/snapshots/`. Options: `--today YYYY-MM-DD`, `--seed N`, `--out DIR`, `--no-snapshots`.
+`make_demo.py` is a seeded generator: it writes a fictional mid-size company's portfolio (74 tracker titles across 45 vendors) as source files in the same formats the loaders read, with every date placed relative to the day you run it, so the demo always looks current. Run it again any time; it rewrites only `demo/`, its own snapshot history under `data/snapshots/` and `tools/demo/portfolio.json` (below). Options: `--today YYYY-MM-DD`, `--seed N`, `--out DIR`, `--no-snapshots`.
+
+### One story across the SAM family
+
+The demo is the single source of truth for the family's fictional portfolio. Beside the demo files, a run with the default seed into `demo/` writes `tools/demo/portfolio.json`: the per-title facts (days to the term end, notice days, amounts, PO state, owners) with no dates in them, so the file is the same whatever day it is built and is committed. `tools/demo/portfolio_resolve.py` (standard library only) turns those facts into the tracker rows of any day. SAM Daybook carries unchanged copies of both files and of `company.json` and builds its own demo tracker from them, so the two demos show the same term ends, notice dates, amounts and statuses on the same day. A test fails when the committed file no longer matches the generator; see `docs/FAMILY.md`.
 
 | Command | What it does |
 |---|---|
@@ -36,6 +40,8 @@ On Windows you can also double-click **Start Dashboard.bat** after generating th
 | `server/app.py title <query>` and `titles [filters]` | look up one title, or list titles, from the merged data on the command line |
 
 If port 8765 is in use, the server tries the next nine ports and says which one it took.
+
+`GET /api/ping` answers `{"app": "sam-runway", "version": "1.0.0", "profile": "demo"}` without reading any file, so another program (a SAM Daybook, a script) can tell which program holds a port and whether it shows the demo. `profile` is `demo` when every source path in `config/sources.json` points inside the app's own `demo/` folder, and `real` otherwise.
 
 ## The views
 
@@ -214,7 +220,7 @@ It also shows seats on disabled accounts, people holding both a Standard and a P
 .venv\Scripts\python -m pytest -q
 ```
 
-The smoke suite generates the demo into a temp folder with a fixed date, runs the loaders and the model in-process, and asserts that the key datasets are populated and a few business rules hold: tracker status windows and the confirm/overdue rule, fiscal-year proration by days, the check-scope flag, the seat cost projection, the purchasing-card helper, and that the generator is deterministic.
+The smoke suite generates the demo into a temp folder with a fixed date, runs the loaders and the model in-process, and asserts that the key datasets are populated and a few business rules hold: tracker status windows and the confirm/overdue rule, fiscal-year proration by days, the check-scope flag, the seat cost projection, the purchasing-card helper, and that the generator is deterministic. `tests/test_portfolio.py` checks that the committed `tools/demo/portfolio.json` is what the generator writes and that `portfolio_resolve.py` gives the generator's own tracker cells on many days; other tests cover `/api/ping` and a tracker with SAM Daybook's headers.
 
 ## Files
 
@@ -229,11 +235,11 @@ server/loaders/           one module per source type
 server/privacy.py         the name and email pass
 web/                      the browser app (no build step); web/widgets/ has one file per widget type
 web/themes/               the Vivid, Pixel, Editorial and Blueprint styles
-tools/demo/               the demo generator and the fictional company it draws from
+tools/demo/               the demo generator, the fictional company it draws from, and the shared portfolio files
 tools/file_review/        the document review pipeline
 tools/pixel/              sources and build scripts for the Pixel style and its font
 tests/                    smoke tests
-docs/                     widget contract, design notes, Entra export how-to, DECISIONS.md, demo snapshot, screenshots
+docs/                     widget contract, design notes, Entra export how-to, DECISIONS.md, FAMILY.md, demo snapshot, screenshots
 data/, snapshot/, demo/   written at run time (git-ignored)
 ```
 
@@ -241,7 +247,7 @@ data/, snapshot/, demo/   written at run time (git-ignored)
 
 - Built and tested on Windows with Python 3.12. The server and loaders are plain standard-library Python plus openpyxl and should run elsewhere, but opening files from the browser, the Excel lock handling and the launchers are Windows-oriented, and other platforms are untested.
 - One user, one machine. There is no login and no multi-user server; sharing is done with the standalone snapshot.
-- The loaders expect the documented layouts. A tracker with different headers needs its columns renamed or a small loader of its own.
+- The loaders expect the documented layouts. A tracker with different headers needs its columns renamed or a small loader of its own. SAM Daybook's own tracker headers (Quarter Due, Business Owner, Buyer, Contract Owner, Ticket Updated?, Renewal $) are read as they are.
 - Title matching across sources is by name with typo tolerance and a few hints. It is good, not perfect; the Hygiene view shows what did not link.
 - File modified times drive some signals (newest file in a folder, files newer than a brief). Tools that reset them (a fresh git clone, some sync clients) blur those signals.
 - The privacy pass is pattern matching, not a guarantee.
